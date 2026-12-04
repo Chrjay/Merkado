@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { useI18n } from '../components/i18nContext';
 import { db, type ServerSale } from '../lib/db';
 import type { OutboxRow } from '../types/events';
 
@@ -9,6 +10,7 @@ export interface ClockCheckState {
 const TEN_MIN_MS = 10 * 60 * 1000;
 
 export function useClockCheck(): ClockCheckState {
+  const { t } = useI18n();
   const skew = useLiveQuery(() => db.meta.get('server_skew_ms'), [], undefined)?.value;
   const outbox =
     useLiveQuery(() => db.outbox.toArray(), [], [] as OutboxRow[]) ?? [];
@@ -19,7 +21,7 @@ export function useClockCheck(): ClockCheckState {
   if (typeof skew === 'number' && Math.abs(skew) > TEN_MIN_MS) {
     const mins = Math.round(Math.abs(skew) / 60000);
     return {
-      warning: `Mali ang oras ng telepono (${mins} min layo sa server). Ayusin ang oras.`,
+      warning: t.clock.skew(mins),
     };
   }
 
@@ -41,7 +43,7 @@ export function useClockCheck(): ClockCheckState {
       .at(-1);
     const newestOverall = saleStamps.at(-1);
     if (newestOutbox && newestOverall && newestOutbox < newestOverall) {
-      return { warning: 'May bentang mas luma ang petsa kaysa sa nauna. Suriin ang oras.' };
+      return { warning: t.clock.backwards };
     }
   }
 

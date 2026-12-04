@@ -1,6 +1,7 @@
 .screen {
   /* Room for the sticky checkout panel above the tab bar */
   padding-bottom: calc(var(--tabbar-h) + var(--s-3) + env(safe-area-inset-bottom));
+  gap: var(--s-4);
 }
 
 .checkout {
@@ -14,14 +15,43 @@
   gap: var(--s-3);
   background: var(--surface);
   border-top: 1px solid var(--border);
-  box-shadow: 0 -8px 24px oklch(0.21 0.01 70 / 0.06);
+  box-shadow: 0 -8px 24px oklch(0.21 0.01 70 / 0.08);
+}
+
+.drawer {
+  max-height: 36vh;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--s-3);
 }
 
 .totalRow {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--s-3);
+}
+
+.cartToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 40px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  background: var(--surface-sunk);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.cartToggle:disabled {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0;
+  color: var(--text-muted);
+  opacity: 1;
 }
 
 .total {

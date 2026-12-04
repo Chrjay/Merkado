@@ -1,3 +1,8 @@
+.screen {
+  padding-bottom: calc(var(--tabbar-h) + var(--s-3) + env(safe-area-inset-bottom));
+  gap: var(--s-4);
+}
+
 .dayActions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -94,6 +99,18 @@
 .checkRow[data-done='true'] {
   cursor: default;
   background: var(--surface-sunk);
+}
+
+.checkRow[data-ticked='true'] {
+  background: var(--primary-soft);
+}
+
+.clearBtn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 600;
 }
 
 @media (hover: hover) {

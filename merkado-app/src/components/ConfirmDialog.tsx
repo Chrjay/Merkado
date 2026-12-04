@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import ui from '../styles/ui.module.css';
+import { useI18n } from './i18nContext';
 import styles from './Dialog.module.css';
 
 interface ConfirmDialogProps {
@@ -18,11 +19,12 @@ export function ConfirmDialog({
   title,
   message,
   confirmLabel,
-  cancelLabel = 'Huwag na',
+  cancelLabel,
   danger = false,
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const { t } = useI18n();
   const ref = useRef<HTMLDialogElement>(null);
   const [busy, setBusy] = useState(false);
 
@@ -60,7 +62,7 @@ export function ConfirmDialog({
           {message && <div className={styles.message}>{message}</div>}
           <div className={styles.actions}>
             <button type="button" className={`${ui.btn} ${ui.secondary}`} onClick={onCancel} autoFocus>
-              {cancelLabel}
+              {cancelLabel ?? t.cancel}
             </button>
             <button
               type="button"

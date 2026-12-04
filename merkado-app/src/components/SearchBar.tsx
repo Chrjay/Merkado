@@ -1,5 +1,6 @@
 import { Search, X } from 'lucide-react';
 import ui from '../styles/ui.module.css';
+import { useI18n } from './i18nContext';
 import styles from './SearchBar.module.css';
 
 interface SearchBarProps {
@@ -9,20 +10,16 @@ interface SearchBarProps {
   label?: string;
 }
 
-export function SearchBar({
-  value,
-  onChange,
-  placeholder = 'Maghanap ng produkto...',
-  label = 'Maghanap ng produkto',
-}: SearchBarProps) {
+export function SearchBar({ value, onChange, placeholder, label }: SearchBarProps) {
+  const { t } = useI18n();
   return (
     <div className={styles.wrap}>
       <Search size={20} className={styles.icon} aria-hidden />
       <input
         type="search"
         className={`${ui.input} ${styles.input}`}
-        aria-label={label}
-        placeholder={placeholder}
+        aria-label={label ?? t.searchLabel}
+        placeholder={placeholder ?? t.searchPlaceholder}
         autoComplete="off"
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -31,7 +28,7 @@ export function SearchBar({
         <button
           type="button"
           className={styles.clear}
-          aria-label="Burahin ang hanap"
+          aria-label={t.clearSearch}
           onClick={() => onChange('')}
         >
           <X size={20} aria-hidden />

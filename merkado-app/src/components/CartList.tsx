@@ -3,6 +3,7 @@ import type { Cart } from '../lib/cart';
 import type { Product } from '../lib/db';
 import ui from '../styles/ui.module.css';
 import { formatPeso } from './format';
+import { useI18n } from './i18nContext';
 import styles from './CartList.module.css';
 
 interface CartListProps {
@@ -13,14 +14,15 @@ interface CartListProps {
 }
 
 export function CartList({ cart, products, onChange, onEditQty }: CartListProps) {
+  const { t } = useI18n();
   const lines = products.filter((p) => (cart[p.product_id] ?? 0) > 0);
 
   if (lines.length === 0) {
-    return <p className={ui.empty}>Pindutin ang produkto para idagdag.</p>;
+    return <p className={ui.empty}>{t.benta.cartEmpty}</p>;
   }
 
   return (
-    <ul className={styles.list} aria-label="Listahan ng benta">
+    <ul className={styles.list} aria-label={t.benta.cartLabel}>
       {lines.map((p) => {
         const qty = cart[p.product_id];
         const lineTotal = p.price === null ? null : p.price * qty;
@@ -29,14 +31,14 @@ export function CartList({ cart, products, onChange, onEditQty }: CartListProps)
             <div className={styles.info}>
               <span className={styles.name}>{p.product}</span>
               <span className={`${ui.muted} tabular`}>
-                {p.price === null ? 'Walang presyo' : `${formatPeso(p.price)} × ${qty}`}
+                {p.price === null ? t.noPrice : `${formatPeso(p.price)} × ${qty}`}
               </span>
             </div>
             <div className={styles.stepper}>
               <button
                 type="button"
                 className={`${ui.btn} ${ui.secondary} ${ui.iconBtn}`}
-                aria-label={qty === 1 ? `Alisin ang ${p.product}` : `Bawasan ang ${p.product}`}
+                aria-label={qty === 1 ? t.benta.removeItem(p.product) : t.benta.decreaseItem(p.product)}
                 onClick={() => onChange(p.product_id, qty - 1)}
               >
                 {qty === 1 ? <Trash2 size={20} aria-hidden /> : <Minus size={20} aria-hidden />}
@@ -44,7 +46,7 @@ export function CartList({ cart, products, onChange, onEditQty }: CartListProps)
               <button
                 type="button"
                 className={`${styles.qty} tabular`}
-                aria-label={`Dami ng ${p.product}: ${qty}. Pindutin para palitan.`}
+                aria-label={t.benta.qtyEditAria(p.product, qty)}
                 onClick={() => onEditQty(p)}
               >
                 {qty}
@@ -52,7 +54,7 @@ export function CartList({ cart, products, onChange, onEditQty }: CartListProps)
               <button
                 type="button"
                 className={`${ui.btn} ${ui.secondary} ${ui.iconBtn}`}
-                aria-label={`Dagdagan ang ${p.product}`}
+                aria-label={t.benta.increaseItem(p.product)}
                 onClick={() => onChange(p.product_id, qty + 1)}
               >
                 <Plus size={20} aria-hidden />

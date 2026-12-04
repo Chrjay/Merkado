@@ -1,5 +1,6 @@
 import { Banknote, HandCoins, Smartphone, type LucideIcon } from 'lucide-react';
 import type { Payment } from '../types/events';
+import { useI18n } from './i18nContext';
 import styles from './PaymentButtons.module.css';
 
 const OPTIONS: { value: Payment; Icon: LucideIcon }[] = [
@@ -14,8 +15,9 @@ interface PaymentButtonsProps {
 }
 
 export function PaymentButtons({ value, onChange }: PaymentButtonsProps) {
+  const { t } = useI18n();
   return (
-    <div className={styles.group} role="group" aria-label="Paraan ng bayad">
+    <div className={styles.group} role="group" aria-label={t.payment.groupLabel}>
       {OPTIONS.map(({ value: option, Icon }) => (
         <button
           key={option}
@@ -26,7 +28,7 @@ export function PaymentButtons({ value, onChange }: PaymentButtonsProps) {
           onClick={() => onChange(option)}
         >
           <Icon size={24} strokeWidth={2.25} aria-hidden />
-          <span>{option}</span>
+          <span>{t.payment.labels[option]}</span>
         </button>
       ))}
     </div>

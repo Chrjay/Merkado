@@ -1,14 +1,15 @@
 import { CloudSun, PackageCheck, ReceiptText, Settings, ShoppingBasket, type LucideIcon } from 'lucide-react';
+import { useI18n } from './i18nContext';
 import styles from './TabBar.module.css';
 
 export type TabId = 'benta' | 'araw' | 'stock' | 'ngayon' | 'settings';
 
-const TABS: { id: TabId; label: string; Icon: LucideIcon }[] = [
-  { id: 'benta', label: 'Benta', Icon: ShoppingBasket },
-  { id: 'araw', label: 'Araw', Icon: CloudSun },
-  { id: 'stock', label: 'Stock', Icon: PackageCheck },
-  { id: 'ngayon', label: 'Ngayon', Icon: ReceiptText },
-  { id: 'settings', label: 'Settings', Icon: Settings },
+const TABS: { id: TabId; Icon: LucideIcon }[] = [
+  { id: 'benta', Icon: ShoppingBasket },
+  { id: 'araw', Icon: CloudSun },
+  { id: 'stock', Icon: PackageCheck },
+  { id: 'ngayon', Icon: ReceiptText },
+  { id: 'settings', Icon: Settings },
 ];
 
 interface TabBarProps {
@@ -19,11 +20,13 @@ interface TabBarProps {
 }
 
 export function TabBar({ current, onSelect, unsentCount }: TabBarProps) {
+  const { t } = useI18n();
   return (
-    <nav className={styles.bar} aria-label="Mga screen">
+    <nav className={styles.bar} aria-label={t.tabs.navLabel}>
       <ul className={styles.list}>
-        {TABS.map(({ id, label, Icon }) => {
+        {TABS.map(({ id, Icon }) => {
           const active = id === current;
+          const label = t.tabs[id];
           return (
             <li key={id}>
               <button
@@ -35,7 +38,7 @@ export function TabBar({ current, onSelect, unsentCount }: TabBarProps) {
                 <span className={styles.iconWrap}>
                   <Icon size={24} strokeWidth={active ? 2.5 : 2} aria-hidden />
                   {id === 'ngayon' && unsentCount > 0 && (
-                    <span className={`${styles.count} tabular`} aria-label={`${unsentCount} hindi pa naipadala`}>
+                    <span className={`${styles.count} tabular`} aria-label={t.tabs.unsentAria(unsentCount)}>
                       {unsentCount > 99 ? '99+' : unsentCount}
                     </span>
                   )}

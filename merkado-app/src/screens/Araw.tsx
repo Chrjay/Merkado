@@ -4,10 +4,13 @@ import { useOutbox } from '../hooks/useOutbox';
 import { useProducts } from '../hooks/useProducts';
 import { saveDayEvent } from '../lib/events';
 import { manilaDate } from '../lib/time';
+import { CategoryChips } from '../components/CategoryChips';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { markLogged, useLoggedToday } from '../components/dayLog';
-import { SearchBar } from '../components/SearchBar';
 import { filterProducts } from '../components/filterProducts';
+import { useI18n } from '../components/i18nContext';
+import { availableCategories, filterByCategory, type CategoryId } from '../components/productCategories';
+import { SearchBar } from '../components/SearchBar';
 import { useToast } from '../components/toastContext';
 import ui from '../styles/ui.module.css';
 import styles from './Araw.module.css';
@@ -15,6 +18,7 @@ import styles from './Araw.module.css';
 export function Araw() {
   const { products } = useProducts();
   const { pending, rejected } = useOutbox();
+  const { t } = useI18n();
   const toast = useToast();
   const today = manilaDate();
   const local = useLoggedToday(today);
@@ -29,10 +33,13 @@ export function Araw() {
 
   const [ticked, setTicked] = useState<Set<number>>(new Set());
   const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<CategoryId>('all');
   const [confirmClosed, setConfirmClosed] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  const filtered = filterProducts(products, query);
+  const categories = availableCategories(products);
+  const filtered = filterProducts(filterByCategory(products, category), query);
+  const isFiltering = query.trim() !== '' || category !== 'all';
 
   function toggle(id: number) {
     setTicked((prev) => {
@@ -50,7 +57,7 @@ export function Araw() {
       navigator.vibrate?.(30);
       toast(success);
     } catch (err) {
-      toast(`Hindi na-save: ${err instanceof Error ? err.message : String(err)}`, 'error');
+      toast(t.notSaved(err instanceof Error ? err.message : String(err)), 'error');
     } finally {
       setBusy(false);
     }
@@ -63,15 +70,17 @@ export function Araw() {
         markLogged(today, `stockout:${id}`);
       }
       setTicked(new Set());
-    }, 'Naitala na ang ubos!');
+      setQuery('');
+      setCategory('all');
+    }, t.araw.stockoutToast);
 
   const rainyLogged = logged.has('rainy');
   const closedLogged = logged.has('closed');
 
   return (
-    <div className={ui.screen}>
+    <div className={`${ui.screen} ${styles.screen}`}>
       <header className={ui.header}>
-        <h1 className={ui.title}>Araw</h1>
+        <h1 className={ui.title}>{t.araw.title}</h1>
       </header>
 
       <div className={styles.dayActions}>
@@ -84,12 +93,12 @@ export function Araw() {
             run(async () => {
               await saveDayEvent('rainy');
               markLogged(today, 'rainy');
-            }, 'Naitala na: umuulan ngayon.')
+            }, t.araw.rainyToast)
           }
         >
           {rainyLogged ? <Check size={28} strokeWidth={2.5} aria-hidden /> : <CloudRain size={28} aria-hidden />}
-          <span className={styles.dayLabel}>Umuulan ngayon</span>
-          {rainyLogged && <span className={styles.dayState}>Naitala na ngayong araw</span>}
+          <span className={styles.dayLabel}>{t.araw.rainy}</span>
+          {rainyLogged && <span className={styles.dayState}>{t.araw.loggedToday}</span>}
         </button>
 
         <button
@@ -100,8 +109,8 @@ export function Araw() {
           onClick={() => setConfirmClosed(true)}
         >
           {closedLogged ? <Check size={28} strokeWidth={2.5} aria-hidden /> : <DoorClosed size={28} aria-hidden />}
-          <span className={styles.dayLabel}>Sarado ngayon</span>
-          {closedLogged && <span className={styles.dayState}>Naitala na ngayong araw</span>}
+          <span className={styles.dayLabel}>{t.araw.closed}</span>
+          {closedLogged && <span className={styles.dayState}>{t.araw.loggedToday}</span>}
         </button>
       </div>
 
@@ -109,37 +118,57 @@ export function Araw() {
         <div className={styles.sectionHead}>
           <PackageX size={22} aria-hidden className={styles.sectionIcon} />
           <h2 id="ubos-title" className={ui.sectionTitle}>
-            Ubos na
+            {t.araw.stockoutTitle}
           </h2>
         </div>
-        <p className={ui.muted}>Markahan ang mga produktong naubos ngayon.</p>
+        <p className={ui.muted}>{t.araw.stockoutHelp}</p>
 
         {products.length === 0 ? (
-          <p className={ui.empty}>Wala pang produkto.</p>
+          <p className={ui.empty}>{t.noProducts}</p>
         ) : (
           <>
-            <SearchBar value={query} onChange={setQuery} />
+            <div className={ui.stickyControls}>
+              <SearchBar value={query} onChange={setQuery} />
+              <CategoryChips options={categories} value={category} onChange={setCategory} />
+              {isFiltering && (
+                <div className={ui.filterMeta}>
+                  <span className="tabular">{t.nOfTotal(filtered.length, products.length)}</span>
+                  <button
+                    type="button"
+                    className={styles.clearBtn}
+                    onClick={() => {
+                      setQuery('');
+                      setCategory('all');
+                    }}
+                  >
+                    {t.showAll}
+                  </button>
+                </div>
+              )}
+            </div>
+
             {filtered.length === 0 ? (
-              <p className={ui.empty}>Walang tugmang produkto.</p>
+              <p className={ui.empty}>{t.noMatchingProducts}</p>
             ) : (
               <ul className={styles.checklist}>
                 {filtered.map((p) => {
                   const done = logged.has(`stockout:${p.product_id}`);
+                  const checked = done || ticked.has(p.product_id);
                   return (
                     <li key={p.product_id}>
-                      <label className={styles.checkRow} data-done={done}>
+                      <label className={styles.checkRow} data-done={done} data-ticked={!done && checked}>
                         <input
                           type="checkbox"
                           className={styles.checkbox}
-                          checked={done || ticked.has(p.product_id)}
+                          checked={checked}
                           disabled={done}
                           onChange={() => toggle(p.product_id)}
                         />
                         <span className={styles.checkName}>
                           {p.product}
-                          <span className={ui.muted}> · {p.unit}</span>
+                          {p.unit !== 'pc' && <span className={ui.muted}> · {p.unit}</span>}
                         </span>
-                        {done && <span className={styles.tag}>Naitala na</span>}
+                        {done && <span className={styles.tag}>{t.araw.loggedTag}</span>}
                       </label>
                     </li>
                   );
@@ -148,7 +177,9 @@ export function Araw() {
             )}
           </>
         )}
+      </section>
 
+      <div className={ui.stickyFooter}>
         <button
           type="button"
           className={`${ui.btn} ${ui.primary} ${ui.large} ${ui.block}`}
@@ -156,22 +187,22 @@ export function Araw() {
           onClick={saveStockouts}
         >
           <Check size={24} strokeWidth={2.5} aria-hidden />
-          {ticked.size > 0 ? `I-save ang ubos (${ticked.size})` : 'I-save ang ubos'}
+          {t.araw.saveStockouts(ticked.size)}
         </button>
-      </section>
+      </div>
 
       <ConfirmDialog
         open={confirmClosed}
-        title="Sarado ang tindahan ngayon?"
-        message="Itatala na hindi bukas ang tindahan ngayong araw."
-        confirmLabel="Oo, sarado"
+        title={t.araw.closedDialogTitle}
+        message={t.araw.closedDialogMessage}
+        confirmLabel={t.araw.closedDialogConfirm}
         onCancel={() => setConfirmClosed(false)}
         onConfirm={async () => {
           setConfirmClosed(false);
           await run(async () => {
             await saveDayEvent('closed');
             markLogged(today, 'closed');
-          }, 'Naitala na: sarado ngayon.');
+          }, t.araw.closedToast);
         }}
       />
     </div>

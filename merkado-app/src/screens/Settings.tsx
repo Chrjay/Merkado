@@ -7,6 +7,8 @@ import { getDeviceId, setDeviceId } from '../lib/events';
 import { configError } from '../lib/supabase';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { formatTimestamp } from '../components/format';
+import { useI18n } from '../components/i18nContext';
+import { LangToggle } from '../components/LangToggle';
 import { useToast } from '../components/toastContext';
 import ui from '../styles/ui.module.css';
 import styles from './Settings.module.css';
@@ -17,6 +19,7 @@ export function Settings() {
   const { session, signOut } = useAuth();
   const { products, refresh, lastRefreshed } = useProducts();
   const { unsentCount } = useOutbox();
+  const { t } = useI18n();
   const toast = useToast();
 
   const [device, setDevice] = useState('');
@@ -42,9 +45,9 @@ export function Settings() {
     try {
       await setDeviceId(device);
       setSavedDevice(device);
-      toast('Naitala na ang pangalan ng phone.');
+      toast(t.settings.deviceSavedToast);
     } catch (err) {
-      toast(`Hindi na-save: ${err instanceof Error ? err.message : String(err)}`, 'error');
+      toast(t.notSaved(err instanceof Error ? err.message : String(err)), 'error');
     }
   }
 
@@ -52,14 +55,14 @@ export function Settings() {
     setRefreshing(true);
     const res = await refresh();
     setRefreshing(false);
-    if (res.ok) toast('Na-refresh na ang produkto.');
-    else toast(`Hindi na-refresh: ${res.error ?? 'walang signal'}`, 'error');
+    if (res.ok) toast(t.settings.refreshedToast);
+    else toast(t.settings.refreshFailed(res.error ?? t.settings.noSignal), 'error');
   }
 
   return (
     <div className={ui.screen}>
       <header className={ui.header}>
-        <h1 className={ui.title}>Settings</h1>
+        <h1 className={ui.title}>{t.settings.title}</h1>
       </header>
 
       {configError && (
@@ -70,10 +73,16 @@ export function Settings() {
       )}
 
       <section className={`${ui.section} ${styles.group}`}>
+        <h2 className={ui.sectionTitle}>{t.settings.languageTitle}</h2>
+        <p className={ui.muted}>{t.settings.languageHelp}</p>
+        <LangToggle block />
+      </section>
+
+      <section className={`${ui.section} ${styles.group}`}>
         <label className={ui.field}>
-          <span className={ui.label}>Pangalan ng phone</span>
+          <span className={ui.label}>{t.settings.deviceLabel}</span>
           <span className={ui.muted} id="device-help">
-            Letters, numbers, - at _ lang. Halimbawa: phone-1.
+            {t.settings.deviceHelp}
           </span>
           <div className={styles.inline}>
             <input
@@ -92,17 +101,17 @@ export function Settings() {
               disabled={!deviceValid || device === savedDevice}
             >
               <Check size={20} aria-hidden />
-              I-save
+              {t.save}
             </button>
           </div>
         </label>
       </section>
 
       <section className={`${ui.section} ${styles.group}`}>
-        <h2 className={ui.sectionTitle}>Produkto</h2>
+        <h2 className={ui.sectionTitle}>{t.settings.productsTitle}</h2>
         <p className={ui.muted}>
-          {products.length} produkto sa phone.
-          {lastRefreshed !== null && ` Huling refresh: ${formatTimestamp(lastRefreshed)}.`}
+          {t.settings.productsOnPhone(products.length)}
+          {lastRefreshed !== null && t.settings.lastRefresh(formatTimestamp(lastRefreshed))}
         </p>
         <button
           type="button"
@@ -111,12 +120,12 @@ export function Settings() {
           disabled={refreshing || !session}
         >
           <RefreshCw size={20} aria-hidden className={refreshing ? styles.spin : undefined} />
-          I-refresh ang produkto
+          {t.settings.refreshBtn}
         </button>
       </section>
 
       <section className={`${ui.section} ${styles.group}`}>
-        <h2 className={ui.sectionTitle}>Account</h2>
+        <h2 className={ui.sectionTitle}>{t.settings.accountTitle}</h2>
         {session?.user.email && <p className={styles.email}>{session.user.email}</p>}
         <button
           type="button"
@@ -124,23 +133,19 @@ export function Settings() {
           onClick={() => setConfirmLogout(true)}
         >
           <LogOut size={20} aria-hidden />
-          Mag-logout
+          {t.settings.logoutBtn}
         </button>
       </section>
 
       <p className={`${ui.muted} ${styles.version}`}>
-        MerkaDo Tindahan · bersyon <span className="tabular">{APP_VERSION}</span>
+        {t.settings.versionPrefix} <span className="tabular">{APP_VERSION}</span>
       </p>
 
       <ConfirmDialog
         open={confirmLogout}
-        title="Mag-logout?"
-        message={
-          unsentCount > 0
-            ? `May ${unsentCount} pang hindi naipadala. Mananatili ito sa phone at ipapadala pagka-login ulit.`
-            : 'Kailangang mag-login ulit para makapagtala.'
-        }
-        confirmLabel="Mag-logout"
+        title={t.settings.logoutTitle}
+        message={unsentCount > 0 ? t.settings.logoutUnsent(unsentCount) : t.settings.logoutMessage}
+        confirmLabel={t.settings.logoutBtn}
         danger
         onCancel={() => setConfirmLogout(false)}
         onConfirm={async () => {

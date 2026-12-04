@@ -62,3 +62,29 @@ test('no horizontal scroll from 360 to 640 px', async ({ page }) => {
     }
   }
 });
+
+test('language switcher toggles between Tagalog and English across screens', async ({ page }) => {
+  await stubSupabase(page);
+  await page.goto('/');
+
+  // Toggle to English on Login screen
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Log in' })).toBeVisible();
+
+  // Log in and verify English UI across tabs
+  await page.getByLabel('Email').fill('tindera@example.com');
+  await page.getByLabel('Password').fill('e2e-password');
+  await page.getByRole('button', { name: 'Log in' }).click();
+
+  const nav = page.getByRole('navigation', { name: 'Screens' });
+  await expect(nav).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sales', level: 1 })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Credit', exact: true })).toBeVisible();
+
+  // Switch back to Tagalog in Settings and verify persistence
+  await nav.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Tagalog', exact: true }).click();
+  await expect(page.getByRole('navigation', { name: 'Mga screen' })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Mga screen' }).getByRole('button', { name: 'Benta' }).click();
+  await expect(page.getByRole('heading', { name: 'Benta', level: 1 })).toBeVisible();
+});

@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import type { Product } from '../lib/db';
 import { formatPeso } from './format';
+import { useI18n } from './i18nContext';
 import styles from './ProductGrid.module.css';
 
 const LONG_PRESS_MS = 500;
@@ -14,6 +15,7 @@ interface ProductButtonProps {
 }
 
 export function ProductButton({ product, qty, onTap, onLongPress }: ProductButtonProps) {
+  const { t } = useI18n();
   const timer = useRef<number | undefined>(undefined);
   const start = useRef<{ x: number; y: number } | null>(null);
   const longPressed = useRef(false);
@@ -28,7 +30,7 @@ export function ProductButton({ product, qty, onTap, onLongPress }: ProductButto
       type="button"
       className={styles.product}
       data-selected={qty > 0}
-      aria-label={`${product.product}, ${product.unit}${qty > 0 ? `, ${qty} sa listahan` : ''}`}
+      aria-label={`${product.product}, ${product.unit}${qty > 0 ? t.benta.tileInCart(qty) : ''}`}
       aria-describedby="grid-help"
       onPointerDown={(e) => {
         if (e.button !== 0) return;
@@ -65,9 +67,9 @@ export function ProductButton({ product, qty, onTap, onLongPress }: ProductButto
       <span className={styles.name}>{product.product}</span>
       <span className={styles.foot}>
         <span className={styles.meta}>
-          <span className={styles.unit}>{product.unit}</span>
+          {product.unit !== 'pc' && <span className={styles.unit}>{product.unit}</span>}
           <span className={`${styles.price} tabular`}>
-            {product.price === null ? 'Walang presyo' : formatPeso(product.price)}
+            {product.price === null ? t.noPrice : formatPeso(product.price)}
           </span>
         </span>
         {qty > 0 && (

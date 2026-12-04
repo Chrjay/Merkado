@@ -198,3 +198,40 @@
   border: 1px dashed var(--border);
   border-radius: var(--r-lg);
 }
+
+.stickyControls {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  margin-inline: calc(-1 * var(--s-4));
+  padding: var(--s-2) var(--s-4) var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  background: color-mix(in oklch, var(--bg) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid color-mix(in oklch, var(--border) 60%, transparent);
+}
+
+.filterMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.stickyFooter {
+  position: sticky;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  z-index: 10;
+  margin-inline: calc(-1 * var(--s-4));
+  padding: var(--s-3) var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -8px 24px oklch(0.21 0.01 70 / 0.08);
+}

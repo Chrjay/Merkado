@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import ui from '../styles/ui.module.css';
+import { useI18n } from './i18nContext';
 import styles from './Dialog.module.css';
 
 interface QtyDialogProps {
@@ -46,6 +47,7 @@ function QtyForm({
   onSubmit: (qty: number) => void;
   onCancel: () => void;
 }) {
+  const { t } = useI18n();
   const [value, setValue] = useState(product.qty > 0 ? String(product.qty) : '');
   const qty = Number(value);
   const valid = value !== '' && Number.isInteger(qty) && qty >= 0 && qty <= MAX_QTY;
@@ -62,7 +64,7 @@ function QtyForm({
         {product.name}
       </h2>
       <label className={ui.field}>
-        <span className={ui.label}>Ilan? ({product.unit})</span>
+        <span className={ui.label}>{t.qtyDialog.prompt(product.unit)}</span>
         <input
           className={`${ui.input} ${styles.qtyInput} tabular`}
           inputMode="numeric"
@@ -74,15 +76,15 @@ function QtyForm({
           aria-describedby="qty-help"
         />
         <span id="qty-help" className={ui.muted}>
-          0 para alisin sa listahan.
+          {t.qtyDialog.help}
         </span>
       </label>
       <div className={styles.actions}>
         <button type="button" className={`${ui.btn} ${ui.secondary}`} onClick={onCancel}>
-          Huwag na
+          {t.cancel}
         </button>
         <button type="submit" className={`${ui.btn} ${ui.primary}`} disabled={!valid}>
-          Itakda
+          {t.qtyDialog.set}
         </button>
       </div>
     </form>

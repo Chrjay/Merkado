@@ -5,6 +5,8 @@ import { useOutbox } from './hooks/useOutbox';
 import { useProducts } from './hooks/useProducts';
 import { SyncProvider } from './hooks/useSync';
 import { CartProvider } from './components/CartProvider';
+import { I18nProvider } from './components/I18nProvider';
+import { useI18n } from './components/i18nContext';
 import { TabBar, type TabId } from './components/TabBar';
 import { ToastProvider } from './components/Toast';
 import { UpdatePrompt } from './components/UpdatePrompt';
@@ -53,11 +55,12 @@ function Shell() {
 
 function Gate() {
   const { session, loading } = useAuth();
+  const { t } = useI18n();
   if (loading) {
     return (
       <div className={styles.splash} aria-busy="true">
         <Store size={40} aria-hidden />
-        <span className="visually-hidden">Naglo-load…</span>
+        <span className="visually-hidden">{t.loading}</span>
       </div>
     );
   }
@@ -66,15 +69,17 @@ function Gate() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <SyncProvider>
-        <ToastProvider>
-          <CartProvider>
-            <Gate />
-            <UpdatePrompt />
-          </CartProvider>
-        </ToastProvider>
-      </SyncProvider>
-    </AuthProvider>
+    <I18nProvider>
+      <AuthProvider>
+        <SyncProvider>
+          <ToastProvider>
+            <CartProvider>
+              <Gate />
+              <UpdatePrompt />
+            </CartProvider>
+          </ToastProvider>
+        </SyncProvider>
+      </AuthProvider>
+    </I18nProvider>
   );
 }
