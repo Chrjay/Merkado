@@ -6,6 +6,8 @@ import { saveDayEvent } from '../lib/events';
 import { manilaDate } from '../lib/time';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { markLogged, useLoggedToday } from '../components/dayLog';
+import { SearchBar } from '../components/SearchBar';
+import { filterProducts } from '../components/filterProducts';
 import { useToast } from '../components/toastContext';
 import ui from '../styles/ui.module.css';
 import styles from './Araw.module.css';
@@ -26,8 +28,11 @@ export function Araw() {
   }
 
   const [ticked, setTicked] = useState<Set<number>>(new Set());
+  const [query, setQuery] = useState('');
   const [confirmClosed, setConfirmClosed] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  const filtered = filterProducts(products, query);
 
   function toggle(id: number) {
     setTicked((prev) => {
@@ -112,29 +117,36 @@ export function Araw() {
         {products.length === 0 ? (
           <p className={ui.empty}>Wala pang produkto.</p>
         ) : (
-          <ul className={styles.checklist}>
-            {products.map((p) => {
-              const done = logged.has(`stockout:${p.product_id}`);
-              return (
-                <li key={p.product_id}>
-                  <label className={styles.checkRow} data-done={done}>
-                    <input
-                      type="checkbox"
-                      className={styles.checkbox}
-                      checked={done || ticked.has(p.product_id)}
-                      disabled={done}
-                      onChange={() => toggle(p.product_id)}
-                    />
-                    <span className={styles.checkName}>
-                      {p.product}
-                      <span className={ui.muted}> · {p.unit}</span>
-                    </span>
-                    {done && <span className={styles.tag}>Naitala na</span>}
-                  </label>
-                </li>
-              );
-            })}
-          </ul>
+          <>
+            <SearchBar value={query} onChange={setQuery} />
+            {filtered.length === 0 ? (
+              <p className={ui.empty}>Walang tugmang produkto.</p>
+            ) : (
+              <ul className={styles.checklist}>
+                {filtered.map((p) => {
+                  const done = logged.has(`stockout:${p.product_id}`);
+                  return (
+                    <li key={p.product_id}>
+                      <label className={styles.checkRow} data-done={done}>
+                        <input
+                          type="checkbox"
+                          className={styles.checkbox}
+                          checked={done || ticked.has(p.product_id)}
+                          disabled={done}
+                          onChange={() => toggle(p.product_id)}
+                        />
+                        <span className={styles.checkName}>
+                          {p.product}
+                          <span className={ui.muted}> · {p.unit}</span>
+                        </span>
+                        {done && <span className={styles.tag}>Naitala na</span>}
+                      </label>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </>
         )}
 
         <button

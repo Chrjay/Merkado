@@ -58,18 +58,19 @@ insert into auth.users (id) values
   ('22222222-2222-2222-2222-222222222222');  -- logged in, not a store user
 insert into public.store_users (user_id, role) values
   ('11111111-1111-1111-1111-111111111111', 'owner');
-insert into public.products (product, unit, pack_multiplier, price, sort_order, active)
-values ('Test Inactive Item', 'pc', 1, 1.00, 998, false);
+insert into public.products (product, unit, pack_multiplier, price, sort_order, active) values
+  ('Test Inactive Item', 'pc', 1, 1.00, 998, false),
+  ('Test Pack Item', 'banig', 12, 96.00, 997, true);
 
 do $$
 declare
   v_today date := (now() at time zone 'Asia/Manila')::date;
-  v_pandesal int := (select product_id from public.products where product = 'Pandesal' and unit = 'pc');
+  v_item1 int := (select product_id from public.products where product = 'UFC Banana Catsup 100g' and unit = 'pc');
 begin
   perform set_config('test.today', v_today::text, false);
-  perform set_config('test.pandesal', v_pandesal::text, false);
-  perform set_config('test.egg', (select product_id from public.products where product = 'Egg' and unit = 'pc')::text, false);
-  perform set_config('test.shampoo_banig', (select product_id from public.products where product = 'Shampoo Sachet' and unit = 'banig')::text, false);
+  perform set_config('test.pandesal', v_item1::text, false);
+  perform set_config('test.egg', (select product_id from public.products where product = 'Century Tuna Flakes in Oil Small' and unit = 'pc')::text, false);
+  perform set_config('test.shampoo_banig', (select product_id from public.products where product = 'Test Pack Item' and unit = 'banig')::text, false);
   perform set_config('test.inactive', (select product_id from public.products where product = 'Test Inactive Item')::text, false);
 
   -- Old sales for the 2-day RLS window, inserted directly by the database owner.
@@ -78,9 +79,9 @@ begin
     ('S-OLD-2',  v_today - 2,  '08:00:00', 'Cash', 'phone-1'),
     ('S-OLD-1',  v_today - 1,  '08:00:00', 'Cash', 'phone-1');
   insert into public.sale_items (trans_id, line_no, product_id, qty, unit_price) values
-    ('S-OLD-10', 1, v_pandesal, 1, 3), ('S-OLD-2', 1, v_pandesal, 1, 3), ('S-OLD-1', 1, v_pandesal, 1, 3);
+    ('S-OLD-10', 1, v_item1, 1, 15), ('S-OLD-2', 1, v_item1, 1, 15), ('S-OLD-1', 1, v_item1, 1, 15);
 
-  perform merkado_test.ok((select count(*) from public.products where active) = 25, 'seed: 25 active products (22 pc + 3 packs)');
+  perform merkado_test.ok((select count(*) from public.products where active) = 176, 'seed: 175 active catalog products + 1 active test pack item');
 end
 $$;
 
@@ -120,7 +121,7 @@ begin
   perform merkado_test.ok((select count(*) from reporting.v_sales_log where "Trans_ID" like 'S-T1-%') = 20, 'batch: 20 lines in v_sales_log');
   perform merkado_test.ok((select array_agg(line_no order by line_no) from public.sale_items where trans_id = 'S-T1-01') = array[1,2]::smallint[],
                           'line_no is the 1-based item index');
-  perform merkado_test.ok((select unit_price from public.sale_items where trans_id = 'S-T1-01' and line_no = 1) = 3.00,
+  perform merkado_test.ok((select unit_price from public.sale_items where trans_id = 'S-T1-01' and line_no = 1) = 15.00,
                           'null unit_price falls back to products.price');
 end
 $$;
@@ -318,14 +319,14 @@ begin
                              from reporting.v_sales_log where "Trans_ID" = 'S-PACK'),
                           'pack sale in v_sales_log with Pack_Multiplier 12, unit banig, price 96');
   perform merkado_test.ok((select count(*) from public.day_events where event_id in ('E-SO','E-RAIN','E-CLOSED')) = 3, 'day events in day_events');
-  perform merkado_test.ok((select "Product" = 'Egg' and "Unit" = 'pc' from reporting.v_day_events where "Type" = 'stockout'), 'v_day_events: stockout has product');
+  perform merkado_test.ok((select "Product" = 'Century Tuna Flakes in Oil Small' and "Unit" = 'pc' from reporting.v_day_events where "Type" = 'stockout'), 'v_day_events: stockout has product');
   perform merkado_test.ok((select bool_and("Product" is null and "Unit" is null) from reporting.v_day_events where "Type" in ('rainy','closed'))
                       and (select count(*) from reporting.v_day_events) = 3, 'v_day_events: rainy/closed have null product');
   perform merkado_test.ok((select count(*) from public.stock_counts where event_id like 'E-SC%') = 3, 'stock counts in stock_counts');
-  perform merkado_test.ok((select "Count" = 10 and "Unit" = 'pc' and "Pack_Multiplier" = 1 from reporting.v_stock_latest where "Product" = 'Egg'),
+  perform merkado_test.ok((select "Count" = 10 and "Unit" = 'pc' and "Pack_Multiplier" = 1 from reporting.v_stock_latest where "Product" = 'Century Tuna Flakes in Oil Small'),
                           'v_stock_latest: latest count per product');
   perform merkado_test.ok((select count(*) from reporting.v_stock_latest) = 2, 'v_stock_latest: one row per counted product');
-  perform merkado_test.ok((select count(*) from reporting.v_products) = 26 and (select count(*) from reporting.v_products where not "Active") = 1,
+  perform merkado_test.ok((select count(*) from reporting.v_products) = 177 and (select count(*) from reporting.v_products where not "Active") = 1,
                           'v_products lists all products including inactive');
 end
 $$;
@@ -405,8 +406,8 @@ begin
   end loop;
   perform merkado_test.ok(merkado_test.denied('select nextval(''public.products_product_id_seq'')'), 'owner: products sequence denied');
 
-  perform merkado_test.ok((select count(*) from public.products) = 25 and (select bool_and(active) from public.products),
-                          'owner: sees only the 25 active products');
+  perform merkado_test.ok((select count(*) from public.products) = 176 and (select bool_and(active) from public.products),
+                          'owner: sees only the 176 active products');
   perform merkado_test.ok(exists (select 1 from public.sales where trans_id = 'S-OLD-1')
                       and exists (select 1 from public.sales where trans_id = 'S-T1-03'), 'owner: sees today''s and yesterday''s sales');
   perform merkado_test.ok(not exists (select 1 from public.sales where trans_id in ('S-OLD-2','S-OLD-10')), 'owner: older sales hidden');

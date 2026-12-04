@@ -1,0 +1,37 @@
+.wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  position: absolute;
+  left: var(--s-3);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input {
+  padding-left: calc(var(--s-3) + 20px + var(--s-2));
+  padding-right: var(--target);
+}
+
+.clear {
+  position: absolute;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target);
+  height: var(--target);
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--r-md);
+}
+
+@media (hover: hover) {
+  .clear:hover {
+    color: var(--text);
+  }
+}

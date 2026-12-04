@@ -81,7 +81,7 @@ The notebook runs top to bottom, and each section uses variables from the ones b
 | 4 | ABC / Pareto | Cumulative sales share → A/B/C | `abc_analysis.csv`, `fig_abc_pareto.png` |
 | 5 | Demand type | `classify()`: ADI / CV² → smooth, intermittent, erratic, lumpy | `demand_types.csv`, `fig_demand_types.png` |
 | 6 | Time patterns | Weekday means, heatmap, `acf`, `STL`, `mw()` Mann–Whitney tests, `smf.ols('units ~ C(dow) + payday [+ rainy]')` | `fig_time_patterns.png`, `fig_weekday_heatmap.png` |
-| 7 | Baskets | One-hot by `Trans_ID` (day-level fallback with warning) → `apriori` → `association_rules` → minimum count → `fisher_p()` | `apriori_rules.csv`, `fig_baskets.png` |
+| 7 | Baskets | One-hot by `Trans_ID` (day-level fallback with warning) → `apriori` (`max_len=MAX_RULE_LEN`, default 2) → `association_rules` → minimum count → `fisher_p()` | `apriori_rules.csv`, `fig_baskets.png` |
 | 8 | Stockouts | Lost demand = 7-day rolling mean of in-stock days − actual, on stockout days. With recorded flags, `daily_fc = daily + lost` is the demand series used for forecasting | Table, `daily_fc` |
 | 9 | Weekly batches | Units and sales per week; flags partial weeks and changes above ±30% | `weekly_summary.csv` |
 | 10 | Forecast check | `make_X()`, `fc()`, `croston_sba()`, `backtest()`: rolling origin on `daily_fc`, MAE, bias, MASE | `forecast_1day_mae.csv`, `forecast_7day_mae.csv` |
@@ -98,7 +98,7 @@ The notebook runs top to bottom, and each section uses variables from the ones b
 | `classify(s)` | Daily series → demand type | Syntetos–Boylan cut-offs (ADI 1.32, CV² 0.49) |
 | `croston_sba(y)` | Daily series → daily forecast | Croston with the SBA correction (× (1 − α/2)), α = 0.1 |
 | `make_X(stock)` | Stockout flags → regression feature matrix | Trend, weekday dummies, payday, plus `rainy` and `stockout` when logged; 7 future rows included |
-| `fc(model, train, h, X)` | Model name, history, horizon, features → h-day forecast | One interface for all 5 models; Holt-Winters falls back to the 7-day MA if fitting fails. For future days, rain = past rainy-day share and stockout = 0 (no peeking at the future) |
+| `fc(model, train, h, X)` | Model name, history, horizon, features → h-day forecast | One interface for all 7 models (5 base + TSB + Average, each switchable in Section 0; regression is Ridge and drops the trend term by default, `DROP_TREND_BELOW = 999`); Holt-Winters falls back to the 7-day MA if fitting fails. For future days, rain = past rainy-day share and stockout = 0 (no peeking at the future) |
 | `backtest(y, H, h)` | Series, test window, horizon → MAE, bias, MASE, errors | Re-fits at every origin; MASE is scaled by the naive model's in-sample error |
 | `fisher_p(a, c)` | Rule → one-sided p-value | Is the pair bought together more often than chance? |
 | `events_to_log(sales, events, stock, products)` | DB view frames → log-style DataFrame + stock dict | Pure function in `merkado_db.py`; adds `Stockout_Flag`, `Is_Rainy`, `Store_Open` columns and synthetic rows only when matching day-events exist |
@@ -113,6 +113,8 @@ The notebook runs top to bottom, and each section uses variables from the ones b
 | Holt-Winters | Additive weekly season (`seasonal_periods=7`) | Items with a weekday pattern |
 | Linear regression | Trend + weekday dummies + payday flag, plus rainy and stockout dummies when the log records them | Payday- and weather-sensitive items |
 | Croston (SBA) | Average size ÷ average gap between sales | Intermittent items (most sari-sari SKUs) |
+| TSB | Smooths the chance of a sale every day, times average size | Intermittent items; forecast decays when sales stop (Croston never does) |
+| Average | Mean of the five base models | Hedge when no single model clearly wins |
 
 How the forecasts are judged:
 - **Selection:** each series uses the model with the lowest **7-day-total MAE**, because restocking is a weekly decision.

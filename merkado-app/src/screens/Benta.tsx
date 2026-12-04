@@ -11,6 +11,8 @@ import { formatPeso } from '../components/format';
 import { PaymentButtons } from '../components/PaymentButtons';
 import { ProductGrid } from '../components/ProductGrid';
 import { QtyDialog } from '../components/QtyDialog';
+import { SearchBar } from '../components/SearchBar';
+import { filterProducts } from '../components/filterProducts';
 import { useToast } from '../components/toastContext';
 import ui from '../styles/ui.module.css';
 import styles from './Benta.module.css';
@@ -21,8 +23,10 @@ export function Benta() {
   const toast = useToast();
   const [payment, setPayment] = useState<Payment | null>(null);
   const [editing, setEditing] = useState<Product | null>(null);
+  const [query, setQuery] = useState('');
   const [saving, setSaving] = useState(false);
 
+  const filtered = filterProducts(products, query);
   const total = cartTotal(cart, products);
   const units = cartUnits(cart);
   const canSave = !isEmpty && payment !== null && !saving;
@@ -34,6 +38,7 @@ export function Benta() {
       await saveSale(cart, payment, products);
       setCart({});
       setPayment(null);
+      setQuery('');
       navigator.vibrate?.(30);
       toast('Naitala na!');
     } catch (err) {
@@ -60,12 +65,19 @@ export function Benta() {
           <strong>I-refresh ang produkto</strong>.
         </p>
       ) : (
-        <ProductGrid
-          products={products}
-          cart={cart}
-          onTap={(p) => setCart((c) => addOne(c, p.product_id))}
-          onLongPress={setEditing}
-        />
+        <>
+          <SearchBar value={query} onChange={setQuery} />
+          {filtered.length === 0 ? (
+            <p className={ui.empty}>Walang tugmang produkto.</p>
+          ) : (
+            <ProductGrid
+              products={filtered}
+              cart={cart}
+              onTap={(p) => setCart((c) => addOne(c, p.product_id))}
+              onLongPress={setEditing}
+            />
+          )}
+        </>
       )}
 
       <section className={ui.section} aria-labelledby="cart-title">

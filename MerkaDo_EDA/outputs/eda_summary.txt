@@ -5,5 +5,5 @@
 - ABC: {'A': 14, 'B': 5, 'C': 3}; top 20% of items = 33% of sales.
 - Demand types: {'intermittent': 21, 'lumpy': 1}.
 - Regression: payday +7.9 units/day (p = 0.023), Sat +11.4, Sun +10.3 vs. Mon.
-- Baskets: DAY-LEVEL groups (no Trans_ID): NOT real customer baskets, code test only; single-item share 0.0%; 158 rules kept, 34 significant.
-- Best 7-day model: TOTAL (all products): Holt-Winters (MASE 0.52); Pandesal: Linear regression (MASE 0.78); Egg: Naive (last week) (MASE 1.03); Ice Candy: Holt-Winters (MASE 1.27); Kopiko 3-in-1: Holt-Winters (MASE 0.97); Shampoo Sachet: Holt-Winters (MASE 1.04); Nescafe 3-in-1: Croston (SBA) (MASE 1.14).
+- Baskets: DAY-LEVEL groups (no Trans_ID): NOT real customer baskets, code test only; single-item share 0.0%; 122 rules kept, 12 significant.
+- Chosen 7-day model: TOTAL (all products): Linear regression (MASE 0.43); Pandesal: TSB (MASE 0.89); Egg: Average (MASE 1.03); Ice Candy: Linear regression (MASE 1.24); Kopiko 3-in-1: Linear regression (MASE 0.94); Shampoo Sachet: Linear regression (MASE 0.9); Nescafe 3-in-1: Croston (SBA) (MASE 1.14).

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { useProducts } from '../hooks/useProducts';
 import { saveStockCounts } from '../lib/events';
+import { SearchBar } from '../components/SearchBar';
+import { filterProducts } from '../components/filterProducts';
 import { useToast } from '../components/toastContext';
 import ui from '../styles/ui.module.css';
 import styles from './Stock.module.css';
@@ -10,8 +12,10 @@ export function Stock() {
   const { products } = useProducts();
   const toast = useToast();
   const [values, setValues] = useState<Record<number, string>>({});
+  const [query, setQuery] = useState('');
   const [saving, setSaving] = useState(false);
 
+  const filtered = filterProducts(products, query);
   const filled = Object.entries(values).filter(([, v]) => v !== '');
 
   async function save() {
@@ -21,6 +25,7 @@ export function Stock() {
     try {
       await saveStockCounts(counts);
       setValues({});
+      setQuery('');
       navigator.vibrate?.(30);
       toast('Naitala na ang bilang!');
     } catch (err) {
@@ -42,33 +47,40 @@ export function Stock() {
       {products.length === 0 ? (
         <p className={ui.empty}>Wala pang produkto.</p>
       ) : (
-        <ul className={styles.list}>
-          {products.map((p) => {
-            const id = `count-${p.product_id}`;
-            return (
-              <li key={p.product_id} className={styles.row}>
-                <label htmlFor={id} className={styles.name}>
-                  {p.product}
-                  <span className={ui.muted}>{p.unit}</span>
-                </label>
-                <input
-                  id={id}
-                  className={`${ui.input} ${styles.count} tabular`}
-                  inputMode="numeric"
-                  pattern="[0-9]*"
-                  enterKeyHint="next"
-                  autoComplete="off"
-                  placeholder="0"
-                  value={values[p.product_id] ?? ''}
-                  onChange={(e) => {
-                    const v = e.target.value.replace(/\D/g, '').slice(0, 5);
-                    setValues((prev) => ({ ...prev, [p.product_id]: v }));
-                  }}
-                />
-              </li>
-            );
-          })}
-        </ul>
+        <>
+          <SearchBar value={query} onChange={setQuery} />
+          {filtered.length === 0 ? (
+            <p className={ui.empty}>Walang tugmang produkto.</p>
+          ) : (
+            <ul className={styles.list}>
+              {filtered.map((p) => {
+                const id = `count-${p.product_id}`;
+                return (
+                  <li key={p.product_id} className={styles.row}>
+                    <label htmlFor={id} className={styles.name}>
+                      {p.product}
+                      <span className={ui.muted}>{p.unit}</span>
+                    </label>
+                    <input
+                      id={id}
+                      className={`${ui.input} ${styles.count} tabular`}
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      enterKeyHint="next"
+                      autoComplete="off"
+                      placeholder="0"
+                      value={values[p.product_id] ?? ''}
+                      onChange={(e) => {
+                        const v = e.target.value.replace(/\D/g, '').slice(0, 5);
+                        setValues((prev) => ({ ...prev, [p.product_id]: v }));
+                      }}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </>
       )}
 
       <button

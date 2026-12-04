@@ -19,6 +19,7 @@ MerkaDo_EDA/
 ├── data/
 │   ├── aling-nena-sales-q1-2026.csv          # proxy data (Weeks 1–3)
 │   ├── mock_store_log_template_example.csv   # example of the store-log format
+│   ├── store_products.csv                    # cleaned 175-item partner store catalog
 │   └── store_log.csv                         # MASTER partner store log (you create this)
 ├── outputs/                 # tables and figures, overwritten each run
 └── reports/                 # your saved copy of each week's outputs (week03/, week04/, ...)
@@ -111,7 +112,9 @@ Edit **Section 0. Configuration** only. You don't need to change any other cell.
 | `COLUMN_MAP` | Add any header in your file that differs, e.g. `'Qty Sold': 'Qty'` |
 | `ADD_MOCK_STOCKOUTS` | `False` |
 | `ALIASES` | Spelling variants seen in the log, in lower case: `{'kopiko blk': 'Kopiko Black Twin', ...}` |
-| `CANONICAL_PRODUCTS` | Optional: the store's official product list, if you have one |
+| `CATALOG_PATH` | `'data/store_products.csv'` (auto-loads `CANONICAL_PRODUCTS` and `Category` mapping for the 175 store items) |
+| `CANONICAL_PRODUCTS` | Optional: auto-filled from `CATALOG_PATH` when set |
+| `MIN_SUPPORT_FLOOR` | `0.02` by default; lower to `0.01` or `0.005` on the 175-item store catalog once past 250 multi-item baskets |
 | `PACK_TABLE` | Pack sizes the store sells: `{('Shampoo Sachet', 'banig'): 12, ('Pandesal', 'bag'): 10}` |
 | `SRP_PER_UNIT` | DTI SRP per selling unit. Include only exact brand and size matches from the 11 May 2026 bulletin |
 | `PAYDAY_DAYS` | Keep `{14, 15, 16, 29, 30, 31, 1}` unless the area's paydays differ |
