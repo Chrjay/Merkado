@@ -24,7 +24,8 @@ export type AppEvent =
   | (EventBase & { type: 'stockout'; product_id: number })
   | (EventBase & { type: 'rainy' | 'closed' })
   | (EventBase & { type: 'stock_count'; product_id: number; count: number })
-  | (EventBase & { type: 'void'; trans_id: string });
+  | (EventBase & { type: 'void'; trans_id: string })
+  | (EventBase & { type: 'void_day_event'; event_type: 'rainy' | 'closed' | 'stockout'; product_id?: number });
 
 export interface OutboxRow {
   seq?: number;
@@ -102,6 +103,13 @@ const voidSchema = z.object({
   trans_id: z.string().min(1),
 });
 
+const voidDayEventSchema = z.object({
+  ...baseShape,
+  type: z.literal('void_day_event'),
+  event_type: z.enum(['rainy', 'closed', 'stockout']),
+  product_id: productIdSchema.optional(),
+});
+
 export const appEventSchema: z.ZodType<AppEvent> = z
   .discriminatedUnion('type', [
     saleSchema,
@@ -109,6 +117,7 @@ export const appEventSchema: z.ZodType<AppEvent> = z
     dayEventSchema,
     stockCountSchema,
     voidSchema,
+    voidDayEventSchema,
   ])
   .superRefine((ev, ctx) => {
     if (ev.type === 'sale') {
@@ -120,6 +129,13 @@ export const appEventSchema: z.ZodType<AppEvent> = z
           path: ['items'],
         });
       }
+    }
+    if (ev.type === 'void_day_event' && ev.event_type === 'stockout' && ev.product_id === undefined) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'stockout cancel requires product_id',
+        path: ['product_id'],
+      });
     }
   }) as unknown as z.ZodType<AppEvent>;
 

@@ -1,0 +1,17 @@
+Series,Model,Forecast next 7 days,Past bias,80% range,Suggested stock (units),Backtest weeks,Why this model
+TOTAL (all products),Linear regression,461.4,-21.6,448 to 534,534,22,lowest backtest MAE
+Egg Medium,Linear regression,46.3,-7.5,32 to 66,66,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)"
+Pandesal 1 pc,Linear regression,77.3,17.4,40 to 83,84,22,lowest backtest MAE
+Coke Mismo 295ml,Croston (SBA),8.3,0.2,6 to 11,11,22,lowest backtest MAE
+Nescafe Creamy White 3-in-1,Holt-Winters,14.6,1.6,10 to 16,16,22,lowest backtest MAE
+Kopiko Brown 3-in-1 Sachet,Holt-Winters,13.5,0.6,7 to 18,19,22,lowest backtest MAE
+Lucky Me Pancit Canton Calamansi,Average,11.2,1.0,6 to 20,21,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)"
+Rice Regular 1kg,TSB,3.0,-0.9,2 to 6,7,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)"
+Safeguard Soap 60g,Linear regression,4.7,-0.8,4 to 7,8,22,lowest backtest MAE
+Coke 1.5L,Holt-Winters,1.5,-0.4,1 to 3,4,22,lowest backtest MAE
+Lucky Me Pancit Canton Chilimansi,Linear regression,6.0,-1.5,4 to 13,14,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)"
+Sunsilk Shampoo Sachet,Holt-Winters,11.7,-2.4,9 to 20,21,22,lowest backtest MAE
+Argentina Corned Beef 150g,TSB,1.1,0.6,0 to 2,3,22,lowest backtest MAE
+Downy Fabric Cond Sachet,Linear regression,9.5,1.5,5 to 11,12,22,lowest backtest MAE
+Rice Sinandomeng 1kg,Croston (SBA),1.7,-0.6,1 to 3,4,22,lowest backtest MAE
+Chippy BBQ Small,Linear regression,5.0,-0.6,4 to 7,8,22,lowest backtest MAE

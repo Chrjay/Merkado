@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import {
   saveSale,
   saveDayEvent,
+  cancelDayEvent,
   saveStockCounts,
   voidSale,
   deleteOutboxRow,
@@ -150,6 +151,28 @@ describe('voidSale', () => {
     expect(rows).toHaveLength(1);
     expect(rows[0].event.type).toBe('void');
     if (rows[0].event.type === 'void') expect(rows[0].event.trans_id).toBe('S-ALREADY-SENT');
+  });
+});
+
+describe('cancelDayEvent', () => {
+  it('removes a pending unsent day event from the outbox', async () => {
+    await saveDayEvent('rainy');
+    expect(await db.outbox.count()).toBe(1);
+    const result = await cancelDayEvent('rainy');
+    expect(result).toBe('removed-from-outbox');
+    expect(await db.outbox.count()).toBe(0);
+  });
+
+  it('queues a void_day_event when already synced (not in outbox)', async () => {
+    const result = await cancelDayEvent('stockout', 2);
+    expect(result).toBe('queued');
+    const rows = await db.outbox.toArray();
+    expect(rows).toHaveLength(1);
+    expect(rows[0].event.type).toBe('void_day_event');
+    if (rows[0].event.type === 'void_day_event') {
+      expect(rows[0].event.event_type).toBe('stockout');
+      expect(rows[0].event.product_id).toBe(2);
+    }
   });
 });
 

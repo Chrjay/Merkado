@@ -81,7 +81,7 @@ The notebook runs top to bottom, and each section uses variables from the ones b
 | 4 | ABC / Pareto | Cumulative sales share → A/B/C | `abc_analysis.csv`, `fig_abc_pareto.png` |
 | 5 | Demand type | `classify()`: ADI / CV² → smooth, intermittent, erratic, lumpy | `demand_types.csv`, `fig_demand_types.png` |
 | 6 | Time patterns | Weekday means, heatmap, `acf`, `STL`, `mw()` Mann–Whitney tests, `smf.ols('units ~ C(dow) + payday [+ rainy]')` | `fig_time_patterns.png`, `fig_weekday_heatmap.png` |
-| 7 | Baskets | One-hot by `Trans_ID` (day-level fallback with warning) → `apriori` (`max_len=MAX_RULE_LEN`, default 2) → `association_rules` → minimum count → `fisher_p()` | `apriori_rules.csv`, `fig_baskets.png` |
+| 7 | Baskets | One-hot by `Trans_ID` (day-level fallback with warning; optionally groups size variants by product family via `BASKET_GROUP_SIZES`) → `apriori` (`max_len=MAX_RULE_LEN`, default 2; `min_support = max(MIN_PAIR_BASKETS / n, MIN_SUPPORT_FLOOR)`) → `association_rules` → minimum count → `fisher_p()` → deduplicated `unique_pairs` | `apriori_rules.csv`, `apriori_pairs.csv`, `fig_baskets.png` |
 | 8 | Stockouts | Lost demand = 7-day rolling mean of in-stock days − actual, on stockout days. With recorded flags, `daily_fc = daily + lost` is the demand series used for forecasting | Table, `daily_fc` |
 | 9 | Weekly batches | Units and sales per week; flags partial weeks and changes above ±30% | `weekly_summary.csv` |
 | 10 | Forecast check | `make_X()`, `fc()`, `croston_sba()`, `backtest()`: rolling origin on `daily_fc`, MAE, bias, MASE | `forecast_1day_mae.csv`, `forecast_7day_mae.csv` |

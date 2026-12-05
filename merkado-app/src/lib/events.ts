@@ -143,6 +143,42 @@ export async function voidSale(trans_id: string): Promise<'removed-from-outbox' 
   return 'queued';
 }
 
+export async function cancelDayEvent(
+  eventType: 'stockout' | 'rainy' | 'closed',
+  product_id?: number,
+): Promise<'removed-from-outbox' | 'queued'> {
+  const now = new Date();
+  const today = manilaDate(now);
+  const matching = await db.outbox
+    .where('status')
+    .equals('pending')
+    .filter((r) => {
+      if (r.event.date !== today || r.event.type !== eventType) return false;
+      return r.event.type === 'stockout' ? r.event.product_id === product_id : true;
+    })
+    .toArray();
+
+  const seqs = matching.map((r) => r.seq).filter((s): s is number => s != null);
+  if (seqs.length > 0) {
+    await db.outbox.bulkDelete(seqs);
+    return 'removed-from-outbox';
+  }
+
+  const base = {
+    id: makeId('E', now),
+    date: today,
+    time: manilaTime(now),
+    device_id: await getDeviceId(),
+  };
+  const event: AppEvent =
+    eventType === 'stockout'
+      ? { ...base, type: 'void_day_event', event_type: eventType, product_id: product_id as number }
+      : { ...base, type: 'void_day_event', event_type: eventType };
+  await enqueue(event);
+  fireSync();
+  return 'queued';
+}
+
 export async function deleteOutboxRow(seq: number): Promise<void> {
   await db.outbox.delete(seq);
 }

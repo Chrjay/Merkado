@@ -1,8 +1,17 @@
 Series,Model,Forecast next 7 days,Past bias,80% range,Suggested stock (units),Backtest weeks,Why this model
 TOTAL (all products),Linear regression,199.6,-18.3,189 to 243,244,22,lowest backtest MAE
-Pandesal,TSB,71.8,-16.7,60 to 118,119,22,lowest backtest MAE
+Rice (kilo),Average,3.4,2.1,0 to 5,5,22,lowest backtest MAE
 Egg,Average,24.1,10.5,3 to 32,32,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)"
-Ice Candy,Linear regression,18.2,-2.9,0 to 47,47,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)"
+Sugar (kilo),Holt-Winters,2.5,-0.0,0 to 4,5,22,lowest backtest MAE
+Cellphone Load 100,Linear regression,1.7,-1.0,0 to 5,6,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)"
+Pandesal,TSB,71.8,-16.7,60 to 118,119,22,lowest backtest MAE
+Coke Mismo,Naive (last week),11.0,-0.8,2 to 21,21,22,lowest backtest MAE
+Lucky Me Pancit Canton,Average,13.3,-5.4,10 to 26,26,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)"
 Kopiko 3-in-1,Linear regression,18.2,-4.2,10 to 49,49,22,lowest backtest MAE
+Tasty Bread,Naive (last week),3.0,0.4,2 to 3,3,22,lowest backtest MAE
+Tide Sachet,Linear regression,9.6,-3.6,2 to 32,33,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)"
 Shampoo Sachet,Linear regression,12.1,1.7,0 to 26,26,22,lowest backtest MAE
 Nescafe 3-in-1,Croston (SBA),10.2,-2.1,1 to 24,24,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)"
+Cellphone Load 50,TSB,1.9,0.5,0 to 3,3,22,lowest backtest MAE
+Ice Candy,Linear regression,18.2,-2.9,0 to 47,47,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)"
+Royal Mismo,Croston (SBA),5.1,0.7,2 to 7,7,22,lowest backtest MAE

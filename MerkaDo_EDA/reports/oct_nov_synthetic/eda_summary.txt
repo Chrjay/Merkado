@@ -1,0 +1,9 @@
+- Dataset: Sta. Mesa Oct-Nov 2026 Sari-Sari Store (Synthetic Benchmark)
+- Names: 170 raw -> 170 standard ({'exact': 170}).
+- 2421 rows, 61 days, 170 products; 0 missing values; 0 duplicate rows (removed).
+- 87 unusually high product-days to check; 2 closed and 1 unlogged days.
+- ABC: {'A': 81, 'B': 53, 'C': 36}; top 20% of items = 52% of sales.
+- Demand types: {'intermittent': 163, 'lumpy': 4, 'smooth': 2, 'erratic': 1}.
+- Regression: payday +28.6 units/day (p = 0.000), Sat +29.8, Sun +19.5 vs. Mon.
+- Baskets: transaction baskets; single-item share 57.5%; 34 rules kept, 34 significant.
+- Chosen 7-day model: TOTAL (all products): Linear regression (MASE 0.53); Egg Medium: Linear regression (MASE 2.11); Pandesal 1 pc: Linear regression (MASE 0.91); Coke Mismo 295ml: Croston (SBA) (MASE 0.58); Nescafe Creamy White 3-in-1: Holt-Winters (MASE 0.7); Kopiko Brown 3-in-1 Sachet: Holt-Winters (MASE 0.47); Lucky Me Pancit Canton Calamansi: Average (MASE 1.27); Rice Regular 1kg: TSB (MASE 1.21); Safeguard Soap 60g: Linear regression (MASE 0.66); Coke 1.5L: Holt-Winters (MASE 0.77); Lucky Me Pancit Canton Chilimansi: Linear regression (MASE 1.66); Sunsilk Shampoo Sachet: Holt-Winters (MASE 0.95); Argentina Corned Beef 150g: TSB (MASE 0.88); Downy Fabric Cond Sachet: Linear regression (MASE 0.84); Rice Sinandomeng 1kg: Croston (SBA) (MASE 0.62); Chippy BBQ Small: Linear regression (MASE 0.21).

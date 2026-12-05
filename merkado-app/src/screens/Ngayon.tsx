@@ -62,6 +62,10 @@ export function Ngayon() {
         return `${productName(event.product_id)}: ${event.count}`;
       case 'void':
         return event.trans_id;
+      case 'void_day_event':
+        return event.event_type === 'stockout' && event.product_id !== undefined
+          ? productName(event.product_id)
+          : t.ngayon.eventLabels[event.event_type];
       default:
         return event.date;
     }

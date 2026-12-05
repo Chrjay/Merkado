@@ -1,0 +1,17 @@
+,Naive (last week),7-day MA,Holt-Winters,Linear regression,Croston (SBA),TSB,Average,Best
+TOTAL (all products),28.52,21.72,19.66,17.32,19.64,20.04,19.31,Linear regression
+Egg Medium,4.9,3.8,3.82,3.22,3.67,3.65,3.53,Linear regression
+Pandesal 1 pc,8.82,6.24,7.34,6.92,5.89,6.12,6.34,Croston (SBA)
+Coke Mismo 295ml,1.11,1.14,1.15,1.05,1.09,1.11,1.06,Linear regression
+Nescafe Creamy White 3-in-1,2.04,1.87,1.68,1.68,1.64,1.71,1.75,Croston (SBA)
+Kopiko Brown 3-in-1 Sachet,1.68,1.3,1.56,1.54,1.22,1.25,1.38,Croston (SBA)
+Lucky Me Pancit Canton Calamansi,1.57,1.21,1.32,1.35,1.22,1.2,1.27,TSB
+Rice Regular 1kg,0.75,0.59,0.6,0.59,0.54,0.59,0.62,Croston (SBA)
+Safeguard Soap 60g,0.89,0.79,0.82,0.73,0.76,0.77,0.79,Linear regression
+Coke 1.5L,0.29,0.33,0.3,0.31,0.41,0.33,0.33,Naive (last week)
+Lucky Me Pancit Canton Chilimansi,1.61,1.22,1.17,1.15,1.09,1.09,1.2,Croston (SBA)
+Sunsilk Shampoo Sachet,1.93,1.53,1.44,1.42,1.46,1.44,1.41,Average
+Argentina Corned Beef 150g,0.39,0.33,0.42,0.41,0.43,0.36,0.4,7-day MA
+Downy Fabric Cond Sachet,1.82,1.32,1.25,1.23,1.26,1.27,1.35,Linear regression
+Rice Sinandomeng 1kg,0.39,0.43,0.34,0.34,0.38,0.4,0.38,Holt-Winters
+Chippy BBQ Small,1.0,0.97,0.92,0.92,0.96,0.98,0.93,Holt-Winters

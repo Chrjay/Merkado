@@ -46,8 +46,13 @@ create table if not exists public.day_events (
   product_id int references public.products,
   device_id text,
   received_at timestamptz not null default now(),
+  voided boolean not null default false,
+  voided_at timestamptz,
   check (type <> 'stockout' or product_id is not null)
 );
+
+alter table public.day_events add column if not exists voided boolean not null default false;
+alter table public.day_events add column if not exists voided_at timestamptz;
 
 create table if not exists public.stock_counts (
   event_id text primary key,
@@ -159,7 +164,7 @@ begin
     v_id := e ->> 'id';
     v_type := e ->> 'type';
     begin
-      if v_type is null or v_type not in ('sale','stockout','rainy','closed','stock_count','void') then
+      if v_type is null or v_type not in ('sale','stockout','rainy','closed','stock_count','void','void_day_event') then
         raise exception 'unknown event type';
       end if;
 
@@ -259,6 +264,26 @@ begin
           v_accepted := v_accepted || jsonb_build_array(v_id);
         end if;
 
+      elsif v_type = 'void_day_event' then
+        if coalesce(e ->> 'event_type', '') not in ('stockout','rainy','closed') then
+          raise exception 'invalid day event';
+        end if;
+        v_pid := null;
+        if (e ->> 'event_type') = 'stockout' then
+          if jsonb_typeof(e -> 'product_id') is distinct from 'number'
+             or (e ->> 'product_id') !~ '^\d{1,9}$' then
+            raise exception 'unknown product';
+          end if;
+          v_pid := (e ->> 'product_id')::int;
+        end if;
+        update public.day_events
+           set voided = true, voided_at = coalesce(voided_at, now())
+         where event_date = v_date
+           and type = e ->> 'event_type'
+           and product_id is not distinct from v_pid
+           and not voided;
+        v_accepted := v_accepted || jsonb_build_array(v_id);
+
       else -- void
         update public.sales
            set voided = true, voided_at = coalesce(voided_at, now())
@@ -331,7 +356,8 @@ select d.event_date as "Date", d.event_time as "Time", d.type as "Type",
        case when d.type = 'stockout' then p.product end as "Product",
        case when d.type = 'stockout' then p.unit end as "Unit"
 from public.day_events d
-left join public.products p using (product_id);
+left join public.products p using (product_id)
+where not d.voided;
 
 create or replace view reporting.v_stock_latest as
 select p.product as "Product", p.unit as "Unit", c.count as "Count",

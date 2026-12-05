@@ -331,6 +331,34 @@ begin
 end
 $$;
 
+-- 7b. Voiding a mis-clicked day event hides it from v_day_events while preserving raw_day_events
+begin;
+set local role authenticated;
+set local request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+do $$
+declare r jsonb; t text := current_setting('test.today'); egg int := current_setting('test.egg')::int;
+begin
+  r := public.submit_events(jsonb_build_array(
+    jsonb_build_object('id','E-VDE1','type','void_day_event','date',t,'time','12:00:00','device_id','phone-1','event_type','rainy'),
+    jsonb_build_object('id','E-VDE2','type','void_day_event','date',t,'time','12:01:00','device_id','phone-1','event_type','stockout','product_id',egg),
+    jsonb_build_object('id','E-VDE-BAD','type','void_day_event','date',t,'time','12:02:00','device_id','phone-1','event_type','bogus')));
+  perform merkado_test.ok(r -> 'accepted' = '["E-VDE1","E-VDE2"]', 'void_day_event accepted for rainy and stockout');
+  perform merkado_test.ok(merkado_test.reason(r, 'E-VDE-BAD') = 'invalid day event', 'void_day_event rejects invalid event_type');
+end
+$$;
+commit;
+
+do $$
+begin
+  perform merkado_test.ok((select count(*) from reporting.v_day_events) = 1
+                      and (select "Type" from reporting.v_day_events) = 'closed',
+                          'v_day_events hides voided rainy and stockout, keeps closed');
+  perform merkado_test.ok((select count(*) from reporting.raw_day_events) = 3
+                      and (select count(*) from reporting.raw_day_events where voided and voided_at is not null) = 2,
+                          'raw_day_events preserves voided rows with voided_at set');
+end
+$$;
+
 -- ---------------------------------------------------------------------------
 -- 8. Authenticated but not a store user
 -- ---------------------------------------------------------------------------

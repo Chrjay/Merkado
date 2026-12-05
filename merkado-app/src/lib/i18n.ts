@@ -94,16 +94,24 @@ export interface Messages {
     rainy: string;
     closed: string;
     loggedToday: string;
+    tapToCancel: string;
     rainyToast: string;
     closedToast: string;
     stockoutTitle: string;
     stockoutHelp: string;
     loggedTag: string;
+    undoBtn: string;
+    undoStockoutAria: (name: string) => string;
     saveStockouts: (count: number) => string;
     stockoutToast: string;
     closedDialogTitle: string;
     closedDialogMessage: string;
     closedDialogConfirm: string;
+    cancelDialogTitle: (label: string) => string;
+    cancelDialogMessage: string;
+    cancelDialogConfirm: string;
+    canceledToast: string;
+    canceledQueuedToast: string;
   };
   stock: {
     title: string;
@@ -279,16 +287,24 @@ export const STRINGS: Record<Lang, Messages> = {
       rainy: 'Umuulan ngayon',
       closed: 'Sarado ngayon',
       loggedToday: 'Naitala na ngayong araw',
+      tapToCancel: 'Pindutin para bawiin',
       rainyToast: 'Naitala na: umuulan ngayon.',
       closedToast: 'Naitala na: sarado ngayon.',
       stockoutTitle: 'Ubos na',
       stockoutHelp: 'Markahan ang mga produktong naubos ngayon.',
       loggedTag: 'Naitala na',
+      undoBtn: 'Bawiin',
+      undoStockoutAria: (name) => `Bawiin ang ubos na para sa ${name}`,
       saveStockouts: (count) => (count > 0 ? `I-save ang ubos (${count})` : 'I-save ang ubos'),
       stockoutToast: 'Naitala na ang ubos!',
       closedDialogTitle: 'Sarado ang tindahan ngayon?',
       closedDialogMessage: 'Itatala na hindi bukas ang tindahan ngayong araw.',
       closedDialogConfirm: 'Oo, sarado',
+      cancelDialogTitle: (label) => `Bawiin ang "${label}"?`,
+      cancelDialogMessage: 'Aalisin ito sa tala ng araw ngayon.',
+      cancelDialogConfirm: 'Oo, bawiin',
+      canceledToast: 'Binawi na ang tala.',
+      canceledQueuedToast: 'Babawiin pagka-padala.',
     },
     stock: {
       title: 'Stock',
@@ -337,6 +353,7 @@ export const STRINGS: Record<Lang, Messages> = {
         closed: 'Sarado',
         stock_count: 'Bilang ng stock',
         void: 'Bawiin',
+        void_day_event: 'Bawiin ang tala ng araw',
       },
       fallbackProduct: (id) => `Produkto #${id}`,
     },
@@ -471,16 +488,24 @@ export const STRINGS: Record<Lang, Messages> = {
       rainy: 'Rainy today',
       closed: 'Closed today',
       loggedToday: 'Logged today',
+      tapToCancel: 'Tap to undo',
       rainyToast: 'Logged: rainy today.',
       closedToast: 'Logged: store closed today.',
       stockoutTitle: 'Out of Stock',
       stockoutHelp: 'Check off products that ran out today.',
       loggedTag: 'Logged',
+      undoBtn: 'Undo',
+      undoStockoutAria: (name) => `Undo out-of-stock for ${name}`,
       saveStockouts: (count) => (count > 0 ? `Save stockouts (${count})` : 'Save stockouts'),
       stockoutToast: 'Stockouts saved!',
       closedDialogTitle: 'Store closed today?',
       closedDialogMessage: 'This will record that the store was closed today.',
       closedDialogConfirm: 'Yes, closed',
+      cancelDialogTitle: (label) => `Cancel "${label}"?`,
+      cancelDialogMessage: "This will remove it from today's day log.",
+      cancelDialogConfirm: 'Yes, cancel',
+      canceledToast: 'Entry canceled.',
+      canceledQueuedToast: 'Will cancel on next sync.',
     },
     stock: {
       title: 'Stock',
@@ -529,6 +554,7 @@ export const STRINGS: Record<Lang, Messages> = {
         closed: 'Closed',
         stock_count: 'Stock count',
         void: 'Void',
+        void_day_event: 'Cancel day entry',
       },
       fallbackProduct: (id) => `Product #${id}`,
     },

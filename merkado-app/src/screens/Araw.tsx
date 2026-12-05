@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Check, CloudRain, DoorClosed, PackageX } from 'lucide-react';
+import { Check, CloudRain, DoorClosed, PackageX, Undo2 } from 'lucide-react';
 import { useOutbox } from '../hooks/useOutbox';
 import { useProducts } from '../hooks/useProducts';
-import { saveDayEvent } from '../lib/events';
+import { cancelDayEvent, saveDayEvent } from '../lib/events';
 import { manilaDate } from '../lib/time';
 import { CategoryChips } from '../components/CategoryChips';
 import { ConfirmDialog } from '../components/ConfirmDialog';
-import { markLogged, useLoggedToday } from '../components/dayLog';
+import { markLogged, unmarkLogged, useLoggedToday } from '../components/dayLog';
 import { filterProducts } from '../components/filterProducts';
 import { useI18n } from '../components/i18nContext';
 import { availableCategories, filterByCategory, type CategoryId } from '../components/productCategories';
@@ -14,6 +14,11 @@ import { SearchBar } from '../components/SearchBar';
 import { useToast } from '../components/toastContext';
 import ui from '../styles/ui.module.css';
 import styles from './Araw.module.css';
+
+type PendingCancel =
+  | { type: 'rainy'; label: string }
+  | { type: 'closed'; label: string }
+  | { type: 'stockout'; product_id: number; label: string };
 
 export function Araw() {
   const { products } = useProducts();
@@ -29,12 +34,17 @@ export function Araw() {
     if (e.date !== today) continue;
     if (e.type === 'rainy' || e.type === 'closed') logged.add(e.type);
     if (e.type === 'stockout') logged.add(`stockout:${e.product_id}`);
+    if (e.type === 'void_day_event') {
+      if (e.event_type === 'stockout' && e.product_id !== undefined) logged.delete(`stockout:${e.product_id}`);
+      else if (e.event_type === 'rainy' || e.event_type === 'closed') logged.delete(e.event_type);
+    }
   }
 
   const [ticked, setTicked] = useState<Set<number>>(new Set());
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryId>('all');
   const [confirmClosed, setConfirmClosed] = useState(false);
+  const [canceling, setCanceling] = useState<PendingCancel | null>(null);
   const [busy, setBusy] = useState(false);
 
   const categories = availableCategories(products);
@@ -56,6 +66,26 @@ export function Araw() {
       await action();
       navigator.vibrate?.(30);
       toast(success);
+    } catch (err) {
+      toast(t.notSaved(err instanceof Error ? err.message : String(err)), 'error');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function confirmCancel() {
+    if (!canceling) return;
+    const target = canceling;
+    setCanceling(null);
+    setBusy(true);
+    try {
+      const result =
+        target.type === 'stockout'
+          ? await cancelDayEvent('stockout', target.product_id)
+          : await cancelDayEvent(target.type);
+      unmarkLogged(today, target.type === 'stockout' ? `stockout:${target.product_id}` : target.type);
+      navigator.vibrate?.(30);
+      toast(result === 'removed-from-outbox' ? t.araw.canceledToast : t.araw.canceledQueuedToast);
     } catch (err) {
       toast(t.notSaved(err instanceof Error ? err.message : String(err)), 'error');
     } finally {
@@ -88,29 +118,55 @@ export function Araw() {
           type="button"
           className={styles.dayButton}
           data-done={rainyLogged}
-          disabled={rainyLogged || busy}
-          onClick={() =>
-            run(async () => {
+          disabled={busy}
+          onClick={() => {
+            if (rainyLogged) {
+              setCanceling({ type: 'rainy', label: t.araw.rainy });
+              return;
+            }
+            void run(async () => {
               await saveDayEvent('rainy');
               markLogged(today, 'rainy');
-            }, t.araw.rainyToast)
-          }
+            }, t.araw.rainyToast);
+          }}
         >
           {rainyLogged ? <Check size={28} strokeWidth={2.5} aria-hidden /> : <CloudRain size={28} aria-hidden />}
           <span className={styles.dayLabel}>{t.araw.rainy}</span>
-          {rainyLogged && <span className={styles.dayState}>{t.araw.loggedToday}</span>}
+          {rainyLogged && (
+            <>
+              <span className={styles.dayState}>{t.araw.loggedToday}</span>
+              <span className={styles.dayUndo}>
+                <Undo2 size={14} aria-hidden />
+                {t.araw.tapToCancel}
+              </span>
+            </>
+          )}
         </button>
 
         <button
           type="button"
           className={`${styles.dayButton} ${styles.closed}`}
           data-done={closedLogged}
-          disabled={closedLogged || busy}
-          onClick={() => setConfirmClosed(true)}
+          disabled={busy}
+          onClick={() => {
+            if (closedLogged) {
+              setCanceling({ type: 'closed', label: t.araw.closed });
+              return;
+            }
+            setConfirmClosed(true);
+          }}
         >
           {closedLogged ? <Check size={28} strokeWidth={2.5} aria-hidden /> : <DoorClosed size={28} aria-hidden />}
           <span className={styles.dayLabel}>{t.araw.closed}</span>
-          {closedLogged && <span className={styles.dayState}>{t.araw.loggedToday}</span>}
+          {closedLogged && (
+            <>
+              <span className={styles.dayState}>{t.araw.loggedToday}</span>
+              <span className={styles.dayUndo}>
+                <Undo2 size={14} aria-hidden />
+                {t.araw.tapToCancel}
+              </span>
+            </>
+          )}
         </button>
       </div>
 
@@ -155,7 +211,7 @@ export function Araw() {
                   const done = logged.has(`stockout:${p.product_id}`);
                   const checked = done || ticked.has(p.product_id);
                   return (
-                    <li key={p.product_id}>
+                    <li key={p.product_id} className={styles.rowWrap} data-done={done}>
                       <label className={styles.checkRow} data-done={done} data-ticked={!done && checked}>
                         <input
                           type="checkbox"
@@ -170,6 +226,20 @@ export function Araw() {
                         </span>
                         {done && <span className={styles.tag}>{t.araw.loggedTag}</span>}
                       </label>
+                      {done && (
+                        <button
+                          type="button"
+                          className={`${ui.btn} ${ui.secondary} ${styles.undoBtn}`}
+                          disabled={busy}
+                          aria-label={t.araw.undoStockoutAria(p.product)}
+                          onClick={() =>
+                            setCanceling({ type: 'stockout', product_id: p.product_id, label: p.product })
+                          }
+                        >
+                          <Undo2 size={18} aria-hidden />
+                          {t.araw.undoBtn}
+                        </button>
+                      )}
                     </li>
                   );
                 })}
@@ -204,6 +274,16 @@ export function Araw() {
             markLogged(today, 'closed');
           }, t.araw.closedToast);
         }}
+      />
+
+      <ConfirmDialog
+        open={canceling !== null}
+        title={canceling ? t.araw.cancelDialogTitle(canceling.label) : ''}
+        message={t.araw.cancelDialogMessage}
+        confirmLabel={t.araw.cancelDialogConfirm}
+        danger
+        onCancel={() => setCanceling(null)}
+        onConfirm={confirmCancel}
       />
     </div>
   );

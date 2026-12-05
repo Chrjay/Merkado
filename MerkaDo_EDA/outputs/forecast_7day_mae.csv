@@ -1,8 +1,17 @@
 ,Naive (last week),7-day MA,Holt-Winters,Linear regression,Croston (SBA),TSB,Average,Best,Chosen,Why,Bias,MASE,Demand type
 TOTAL (all products),35.3,35.3,26.6,21.8,27.2,28.1,27.1,Linear regression,Linear regression,lowest backtest MAE,-18.3,0.43,aggregate
-Pandesal,29.0,29.0,28.4,27.6,27.1,24.9,26.2,TSB,TSB,lowest backtest MAE,-16.7,0.89,intermittent
+Rice (kilo),3.0,3.0,3.2,3.4,3.0,3.4,2.9,Average,Average,lowest backtest MAE,2.1,0.56,intermittent
 Egg,13.6,13.6,14.4,14.4,14.5,14.4,13.5,Average,Average,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",10.5,1.03,intermittent
-Ice Candy,20.7,20.7,14.5,14.2,15.4,16.5,16.9,Linear regression,Linear regression,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-2.9,1.24,intermittent
+Sugar (kilo),3.3,3.3,1.8,2.1,1.9,2.4,2.5,Holt-Winters,Holt-Winters,lowest backtest MAE,-0.0,0.6,intermittent
+Cellphone Load 100,2.5,2.5,1.7,1.6,1.7,2.0,2.0,Linear regression,Linear regression,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-1.0,1.36,intermittent
+Pandesal,29.0,29.0,28.4,27.6,27.1,24.9,26.2,TSB,TSB,lowest backtest MAE,-16.7,0.89,intermittent
+Coke Mismo,5.8,5.8,6.8,6.8,6.5,7.0,6.0,Naive (last week),Naive (last week),lowest backtest MAE,-0.8,0.8,intermittent
+Lucky Me Pancit Canton,7.2,7.2,7.5,7.7,7.1,7.1,6.7,Average,Average,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-5.4,1.05,intermittent
 Kopiko 3-in-1,20.4,20.4,12.7,12.3,13.4,14.9,15.8,Linear regression,Linear regression,lowest backtest MAE,-4.2,0.94,intermittent
+Tasty Bread,0.7,0.7,1.7,1.8,2.1,1.1,1.4,Naive (last week),Naive (last week),lowest backtest MAE,0.4,0.33,intermittent
+Tide Sachet,12.6,12.6,13.1,9.6,10.0,11.4,10.7,Linear regression,Linear regression,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-3.6,2.19,intermittent
 Shampoo Sachet,15.3,15.3,12.7,11.0,12.9,11.9,13.2,Linear regression,Linear regression,lowest backtest MAE,1.7,0.9,intermittent
 Nescafe 3-in-1,14.7,14.7,11.3,10.1,8.8,10.5,11.3,Croston (SBA),Croston (SBA),"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-2.1,1.14,intermittent
+Cellphone Load 50,1.0,1.0,1.0,1.0,1.1,0.8,0.9,TSB,TSB,lowest backtest MAE,0.5,0.5,intermittent
+Ice Candy,20.7,20.7,14.5,14.2,15.4,16.5,16.9,Linear regression,Linear regression,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-2.9,1.24,intermittent
+Royal Mismo,2.9,2.9,1.9,2.6,1.8,2.9,2.3,Croston (SBA),Croston (SBA),lowest backtest MAE,0.7,0.31,intermittent

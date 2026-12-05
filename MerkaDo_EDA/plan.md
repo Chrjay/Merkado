@@ -112,13 +112,14 @@ Edit **Section 0. Configuration** only. You don't need to change any other cell.
 | `COLUMN_MAP` | Add any header in your file that differs, e.g. `'Qty Sold': 'Qty'` |
 | `ADD_MOCK_STOCKOUTS` | `False` |
 | `ALIASES` | Spelling variants seen in the log, in lower case: `{'kopiko blk': 'Kopiko Black Twin', ...}` |
-| `CATALOG_PATH` | `'data/store_products.csv'` (auto-loads `CANONICAL_PRODUCTS` and `Category` mapping for the 175 store items) |
+| `CATALOG_PATH` | `'data/store_products.csv'` (auto-loads `CANONICAL_PRODUCTS`, `Category`, and `Product_Family` mapping for the 175 store SKUs / 89 families) |
 | `CANONICAL_PRODUCTS` | Optional: auto-filled from `CATALOG_PATH` when set |
-| `MIN_SUPPORT_FLOOR` | `0.02` by default; lower to `0.01` or `0.005` on the 175-item store catalog once past 250 multi-item baskets |
+| `MIN_SUPPORT_FLOOR` | `0.01` (1% of multi-item baskets; suited to the 175-SKU / 89-family catalog) |
+| `BASKET_GROUP_SIZES` | `True` groups size variants into product families for Apriori only (forecasting & restocking stay at the 175-SKU level) |
 | `PACK_TABLE` | Pack sizes the store sells: `{('Shampoo Sachet', 'banig'): 12, ('Pandesal', 'bag'): 10}` |
 | `SRP_PER_UNIT` | DTI SRP per selling unit. Include only exact brand and size matches from the 11 May 2026 bulletin |
 | `PAYDAY_DAYS` | Keep `{14, 15, 16, 29, 30, 31, 1}` unless the area's paydays differ |
-| `TOP_N` | Number of products to forecast individually (default 6) |
+| `TOP_N` | Number of products to forecast individually (default `10`, ranked by `TOP_BY = 'Sales'` when `UnitPrice` exists) |
 | `DB_URL` | Supabase connection-pooler string for the read-only role `merkado_reader`, from the `MERKADO_DB_URL` env var or Colab Secrets. Never hard-code it. Leave empty to read `DATA_PATH` |
 | `BACKUP` | `True` saves a CSV of every `reporting` view (`v_*`, `raw_*`) to `outputs/backup/<date>/` on each database read |
 
@@ -181,7 +182,7 @@ What each week produces:
 | Report block | Source file | Rule |
 |---|---|---|
 | **Restock Soon** | `restock_next7.csv` | List the item if the forecast is above current stock on hand. Tell the owner to stock up to the "Suggested stock" value |
-| **Bundle / Shelve Together** | `apriori_rules.csv` | Use only rows with `significant = True` and `baskets >= 5`. Pick the top 2–3 by lift |
+| **Bundle / Shelve Together** | `apriori_pairs.csv` (or `apriori_rules.csv`) | Use only rows with `significant = True` and `baskets >= 5`. Pick the top 2–3 unique pairs by lift |
 | **Slow-Moving** | `abc_analysis.csv` + `demand_types.csv` | C items that are intermittent or lumpy |
 
 Write each item as one short Taglish line, e.g. "Mag-stock ng ~49 Kopiko 3-in-1 ngayong linggo."

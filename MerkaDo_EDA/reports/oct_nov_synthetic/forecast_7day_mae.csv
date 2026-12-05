@@ -1,0 +1,17 @@
+,Naive (last week),7-day MA,Holt-Winters,Linear regression,Croston (SBA),TSB,Average,Best,Chosen,Why,Bias,MASE,Demand type
+TOTAL (all products),91.3,91.3,46.7,33.2,55.4,57.4,60.1,Linear regression,Linear regression,lowest backtest MAE,-21.6,0.53,aggregate
+Egg Medium,16.3,16.3,15.4,14.8,15.9,15.1,14.9,Linear regression,Linear regression,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-7.5,2.11,smooth
+Pandesal 1 pc,33.5,33.5,23.1,19.7,23.8,24.6,25.5,Linear regression,Linear regression,lowest backtest MAE,17.4,0.91,erratic
+Coke Mismo 295ml,2.2,2.2,1.8,1.7,1.4,1.5,1.7,Croston (SBA),Croston (SBA),lowest backtest MAE,0.2,0.58,intermittent
+Nescafe Creamy White 3-in-1,4.2,4.2,2.9,3.6,2.9,3.3,3.2,Holt-Winters,Holt-Winters,lowest backtest MAE,1.6,0.7,smooth
+Kopiko Brown 3-in-1 Sachet,6.4,6.4,3.8,4.0,4.1,4.4,4.7,Holt-Winters,Holt-Winters,lowest backtest MAE,0.6,0.47,lumpy
+Lucky Me Pancit Canton Calamansi,4.5,4.5,4.3,4.6,4.6,4.4,4.2,Average,Average,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",1.0,1.27,lumpy
+Rice Regular 1kg,2.1,2.1,1.6,1.5,1.6,1.4,1.7,TSB,TSB,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-0.9,1.21,intermittent
+Safeguard Soap 60g,1.8,1.8,1.7,1.4,1.5,1.7,1.6,Linear regression,Linear regression,lowest backtest MAE,-0.8,0.66,intermittent
+Coke 1.5L,1.4,1.4,0.9,0.9,0.9,1.1,0.9,Holt-Winters,Holt-Winters,lowest backtest MAE,-0.4,0.77,intermittent
+Lucky Me Pancit Canton Chilimansi,4.5,4.5,3.2,3.1,3.3,3.7,3.7,Linear regression,Linear regression,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-1.5,1.66,intermittent
+Sunsilk Shampoo Sachet,4.2,4.2,4.0,4.0,4.2,4.2,4.0,Holt-Winters,Holt-Winters,lowest backtest MAE,-2.4,0.95,intermittent
+Argentina Corned Beef 150g,1.8,1.8,1.4,1.5,1.6,1.3,1.3,TSB,TSB,lowest backtest MAE,0.6,0.88,intermittent
+Downy Fabric Cond Sachet,5.4,5.4,3.2,2.3,3.9,3.8,3.9,Linear regression,Linear regression,lowest backtest MAE,1.5,0.84,intermittent
+Rice Sinandomeng 1kg,0.9,0.9,1.0,1.1,0.8,0.9,0.9,Croston (SBA),Croston (SBA),lowest backtest MAE,-0.6,0.62,intermittent
+Chippy BBQ Small,1.6,1.6,1.1,1.0,1.2,1.2,1.2,Linear regression,Linear regression,lowest backtest MAE,-0.6,0.21,intermittent

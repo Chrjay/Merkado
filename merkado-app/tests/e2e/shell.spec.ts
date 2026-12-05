@@ -88,3 +88,28 @@ test('language switcher toggles between Tagalog and English across screens', asy
   await page.getByRole('navigation', { name: 'Mga screen' }).getByRole('button', { name: 'Benta' }).click();
   await expect(page.getByRole('heading', { name: 'Benta', level: 1 })).toBeVisible();
 });
+
+test('mis-clicked day entries (rainy and stockout) can be canceled in Araw', async ({ page }) => {
+  const stub = await stubSupabase(page);
+  await login(page);
+  stub.networkDown = true;
+
+  await page.getByRole('navigation', { name: 'Mga screen' }).getByRole('button', { name: 'Araw' }).click();
+
+  // Log rainy then cancel it
+  const rainyBtn = page.getByRole('button', { name: /Umuulan ngayon/ });
+  await rainyBtn.click();
+  await expect(rainyBtn).toContainText('Naitala na ngayong araw');
+  await rainyBtn.click();
+  await page.getByRole('button', { name: 'Oo, bawiin' }).click();
+  await expect(rainyBtn).not.toContainText('Naitala na ngayong araw');
+
+  // Log stockout on Coke Mismo then cancel it via Bawiin
+  await page.getByLabel(/Coke Mismo/).check();
+  await page.getByRole('button', { name: /I-save ang ubos/ }).click();
+  const undoBtn = page.getByRole('button', { name: 'Bawiin ang ubos na para sa Coke Mismo' });
+  await expect(undoBtn).toBeVisible();
+  await undoBtn.click();
+  await page.getByRole('button', { name: 'Oo, bawiin' }).click();
+  await expect(undoBtn).toHaveCount(0);
+});

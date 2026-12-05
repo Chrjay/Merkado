@@ -1,0 +1,249 @@
+Category,Brand,Product_Family,Product,Unit,Pack_Multiplier,UnitPrice,Sort_Order,Source
+Condiments & Sauces,UFC,UFC Banana Catsup,UFC Banana Catsup 100g,pc,1,15.0,1,partner_catalog
+Condiments & Sauces,UFC,UFC Banana Catsup,UFC Banana Catsup 200g,pc,1,25.0,2,partner_catalog
+Condiments & Sauces,UFC,UFC Banana Catsup,UFC Banana Catsup 320g,pc,1,32.0,3,partner_catalog
+Condiments & Sauces,UFC,UFC Banana Catsup,UFC Banana Catsup 550g,pc,1,60.0,4,partner_catalog
+Condiments & Sauces,UFC,UFC Banana Catsup,UFC Banana Catsup 1L,pc,1,85.0,5,partner_catalog
+Condiments & Sauces,Papa,Papa Catsup,Papa Catsup 320g,pc,1,30.0,6,partner_catalog
+Condiments & Sauces,Papa,Papa Catsup,Papa Catsup 1L,pc,1,75.0,7,partner_catalog
+Condiments & Sauces,Mang Tomas,Mang Tomas All-Around Sarsa,Mang Tomas All-Around Sarsa 100g,pc,1,18.0,8,partner_catalog
+Condiments & Sauces,Mang Tomas,Mang Tomas All-Around Sarsa,Mang Tomas All-Around Sarsa 330g,pc,1,48.0,9,partner_catalog
+Condiments & Sauces,Mang Tomas,Mang Tomas All-Around Sarsa,Mang Tomas All-Around Sarsa 560g,pc,1,65.0,10,partner_catalog
+Condiments & Sauces,Mang Tomas,Mang Tomas All-Around Sarsa,Mang Tomas All-Around Sarsa 1kg,pc,1,95.0,11,partner_catalog
+Condiments & Sauces,UFC,UFC Sweet Chili Sauce,UFC Sweet Chili Sauce 100g,pc,1,18.0,12,partner_catalog
+Condiments & Sauces,UFC,UFC Sweet Chili Sauce,UFC Sweet Chili Sauce 320g,pc,1,48.0,13,partner_catalog
+Condiments & Sauces,Jufran,Jufran Sweet Chili Sauce,Jufran Sweet Chili Sauce 330g,pc,1,65.0,14,partner_catalog
+Condiments & Sauces,Jufran,Jufran Catsup,Jufran Catsup 320g,pc,1,48.0,15,partner_catalog
+Condiments & Sauces,Silver Swan / Datu Puti,Silver Swan / Datu Puti Soy Sauce,Silver Swan / Datu Puti Soy Sauce 100ml,pc,1,10.0,16,partner_catalog
+Condiments & Sauces,Silver Swan / Datu Puti,Silver Swan / Datu Puti Soy Sauce,Silver Swan / Datu Puti Soy Sauce 200ml,pc,1,14.0,17,partner_catalog
+Condiments & Sauces,Silver Swan / Datu Puti,Silver Swan / Datu Puti Soy Sauce,Silver Swan / Datu Puti Soy Sauce 350ml,pc,1,27.0,18,partner_catalog
+Condiments & Sauces,Silver Swan / Datu Puti,Silver Swan / Datu Puti Soy Sauce,Silver Swan / Datu Puti Soy Sauce 1L,pc,1,70.0,19,partner_catalog
+Condiments & Sauces,Silver Swan / Datu Puti,Silver Swan / Datu Puti Soy Sauce,Silver Swan / Datu Puti Soy Sauce 1 Gal,pc,1,225.0,20,partner_catalog
+Condiments & Sauces,Silver Swan / Datu Puti,Silver Swan / Datu Puti Vinegar,Silver Swan / Datu Puti Vinegar 100ml,pc,1,8.0,21,partner_catalog
+Condiments & Sauces,Silver Swan / Datu Puti,Silver Swan / Datu Puti Vinegar,Silver Swan / Datu Puti Vinegar 200ml,pc,1,11.0,22,partner_catalog
+Condiments & Sauces,Silver Swan / Datu Puti,Silver Swan / Datu Puti Vinegar,Silver Swan / Datu Puti Vinegar 350ml,pc,1,22.0,23,partner_catalog
+Condiments & Sauces,Silver Swan / Datu Puti,Silver Swan / Datu Puti Vinegar,Silver Swan / Datu Puti Vinegar 1L,pc,1,55.0,24,partner_catalog
+Condiments & Sauces,Silver Swan / Datu Puti,Silver Swan / Datu Puti Vinegar,Silver Swan / Datu Puti Vinegar 1 Gal,pc,1,185.0,25,partner_catalog
+Condiments & Sauces,Datu Puti / Lorins,Datu Puti / Lorins Patis,Datu Puti / Lorins Patis 200ml,pc,1,20.0,26,partner_catalog
+Condiments & Sauces,Datu Puti / Lorins,Datu Puti / Lorins Patis,Datu Puti / Lorins Patis 350ml,pc,1,35.0,27,partner_catalog
+Condiments & Sauces,Datu Puti / Lorins,Datu Puti / Lorins Patis,Datu Puti / Lorins Patis 1L,pc,1,85.0,28,partner_catalog
+Condiments & Sauces,Marca Piña,Marca Piña Soy Sauce,Marca Piña Soy Sauce 200ml,pc,1,15.0,29,partner_catalog
+Condiments & Sauces,Marca Piña,Marca Piña Soy Sauce,Marca Piña Soy Sauce 350ml,pc,1,28.0,30,partner_catalog
+Condiments & Sauces,Marca Piña,Marca Piña Soy Sauce,Marca Piña Soy Sauce 1L,pc,1,70.0,31,partner_catalog
+Condiments & Sauces,Marca Piña,Marca Piña Vinegar,Marca Piña Vinegar 200ml,pc,1,11.0,32,partner_catalog
+Condiments & Sauces,Marca Piña,Marca Piña Vinegar,Marca Piña Vinegar 350ml,pc,1,22.0,33,partner_catalog
+Condiments & Sauces,Marca Piña,Marca Piña Vinegar,Marca Piña Vinegar 1L,pc,1,55.0,34,partner_catalog
+Condiments & Sauces,Marca Piña,Marca Piña Cane Vinegar,Marca Piña Cane Vinegar 200ml,pc,1,13.0,35,partner_catalog
+Condiments & Sauces,Marca Piña,Marca Piña Cane Vinegar,Marca Piña Cane Vinegar 350ml,pc,1,25.0,36,partner_catalog
+Condiments & Sauces,Marca Piña,Marca Piña Cane Vinegar,Marca Piña Cane Vinegar 1L,pc,1,60.0,37,partner_catalog
+Condiments & Sauces,Dip,Dip Catsup,Dip Catsup 1L,pc,1,45.0,38,partner_catalog
+Condiments & Sauces,Dip,Dip Catsup,Dip Catsup 1 Gal,pc,1,95.0,39,partner_catalog
+Condiments & Sauces,Dip,Dip Hot Sauce,Dip Hot Sauce 1L,pc,1,55.0,40,partner_catalog
+Condiments & Sauces,Dip,Dip Hot Sauce,Dip Hot Sauce 1 Gal,pc,1,140.0,41,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Tomato Sauce,Del Monte Tomato Sauce 115g,pc,1,23.0,42,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Tomato Sauce,Del Monte Tomato Sauce 200g,pc,1,30.0,43,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Tomato Sauce,Del Monte Tomato Sauce 250g,pc,1,35.0,44,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Tomato Sauce,Del Monte Tomato Sauce 900g,pc,1,105.0,45,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Tomato Paste,Del Monte Tomato Paste 70g,pc,1,23.0,46,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Tomato Paste,Del Monte Tomato Paste 150g,pc,1,38.0,47,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Spaghetti Sauce - Sweet Style,Del Monte Spaghetti Sauce - Sweet Style 250g,pc,1,45.0,48,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Spaghetti Sauce - Sweet Style,Del Monte Spaghetti Sauce - Sweet Style 500g,pc,1,80.0,49,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Spaghetti Sauce - Sweet Style,Del Monte Spaghetti Sauce - Sweet Style 900g,pc,1,110.0,50,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Spaghetti Sauce - Filipino,Del Monte Spaghetti Sauce - Filipino 250g,pc,1,45.0,51,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Spaghetti Sauce - Filipino,Del Monte Spaghetti Sauce - Filipino 500g,pc,1,80.0,52,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Spaghetti Sauce - Filipino,Del Monte Spaghetti Sauce - Filipino 900g,pc,1,110.0,53,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Spaghetti Sauce - Italian,Del Monte Spaghetti Sauce - Italian 250g,pc,1,45.0,54,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Spaghetti Sauce - Italian,Del Monte Spaghetti Sauce - Italian 500g,pc,1,80.0,55,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Spaghetti Sauce - Italian,Del Monte Spaghetti Sauce - Italian 900g,pc,1,110.0,56,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Spaghetti Sauce - Creamy & Cheese,Del Monte Spaghetti Sauce - Creamy & Cheese 500g,pc,1,85.0,57,partner_catalog
+Tomato & Pasta Sauces,Del Monte,Del Monte Spaghetti Sauce - Creamy & Cheese,Del Monte Spaghetti Sauce - Creamy & Cheese 900g,pc,1,115.0,58,partner_catalog
+Tomato & Pasta Sauces,UFC,UFC Spaghetti Sauce,UFC Spaghetti Sauce 500g,pc,1,58.0,59,partner_catalog
+Tomato & Pasta Sauces,UFC,UFC Spaghetti Sauce,UFC Spaghetti Sauce 1kg,pc,1,100.0,60,partner_catalog
+Tomato & Pasta Sauces,Clara Ole,Clara Ole Three Cheese Pasta Sauce,Clara Ole Three Cheese Pasta Sauce 1kg,pc,1,110.0,61,partner_catalog
+Tomato & Pasta Sauces,Clara Ole,Clara Ole Carbonara Sauce,Clara Ole Carbonara Sauce 200g,pc,1,48.0,62,partner_catalog
+Canned Goods,Century Tuna,Century Tuna Flakes in Oil,Century Tuna Flakes in Oil Small,pc,1,42.0,63,partner_catalog
+Canned Goods,Century Tuna,Century Tuna Flakes in Oil,Century Tuna Flakes in Oil Flat,pc,1,55.0,64,partner_catalog
+Canned Goods,Century Tuna,Century Tuna Flakes in Oil,Century Tuna Flakes in Oil 425g,pc,1,115.0,65,partner_catalog
+Canned Goods,Century Tuna,Century Tuna Hot & Spicy,Century Tuna Hot & Spicy Small,pc,1,43.0,66,partner_catalog
+Canned Goods,Century Tuna,Century Tuna Hot & Spicy,Century Tuna Hot & Spicy Flat,pc,1,56.0,67,partner_catalog
+Canned Goods,Century Tuna,Century Tuna Hot & Spicy,Century Tuna Hot & Spicy 425g,pc,1,117.0,68,partner_catalog
+Canned Goods,Jolly,Jolly Mushroom Pcs & Stems,Jolly Mushroom Pcs & Stems 100g,pc,1,20.0,69,partner_catalog
+Canned Goods,Jolly,Jolly Mushroom Pcs & Stems,Jolly Mushroom Pcs & Stems Small,pc,1,45.0,70,partner_catalog
+Canned Goods,Jolly,Jolly Mushroom Pcs & Stems,Jolly Mushroom Pcs & Stems Big,pc,1,65.0,71,partner_catalog
+Canned Goods,Jolly,Jolly Mushroom Whole,Jolly Mushroom Whole 100g,pc,1,20.0,72,partner_catalog
+Canned Goods,Jolly,Jolly Mushroom Whole,Jolly Mushroom Whole Small,pc,1,48.0,73,partner_catalog
+Canned Goods,Jolly,Jolly Mushroom Whole,Jolly Mushroom Whole Big,pc,1,70.0,74,partner_catalog
+Canned Goods,Jolly,Jolly Cream of Mushroom,Jolly Cream of Mushroom,pc,1,98.0,75,partner_catalog
+Canned Goods,Campbell's,Campbell's Cream of Mushroom,Campbell's Cream of Mushroom,pc,1,110.0,76,partner_catalog
+Canned Goods,Jolly,Jolly Pimiento,Jolly Pimiento,pc,1,50.0,77,partner_catalog
+Canned Goods,Jolly,Jolly Garbanzos,Jolly Garbanzos Small,pc,1,38.0,78,partner_catalog
+Canned Goods,Jolly,Jolly Garbanzos,Jolly Garbanzos Big,pc,1,65.0,79,partner_catalog
+Canned Goods,Jolly,Jolly Green Peas,Jolly Green Peas Small,pc,1,35.0,80,partner_catalog
+Canned Goods,Jolly,Jolly Green Peas,Jolly Green Peas Big,pc,1,60.0,81,partner_catalog
+Canned Goods,Purefoods,Purefoods Corned Beef,Purefoods Corned Beef Small,pc,1,98.0,82,partner_catalog
+Canned Goods,Purefoods,Purefoods Corned Beef,Purefoods Corned Beef 230g,pc,1,130.0,83,partner_catalog
+Canned Goods,Purefoods,Purefoods Corned Beef,Purefoods Corned Beef 380g,pc,1,200.0,84,partner_catalog
+Canned Goods,Purefoods,Purefoods Chinese Luncheon Meat,Purefoods Chinese Luncheon Meat Small,pc,1,53.0,85,partner_catalog
+Canned Goods,Purefoods,Purefoods Chinese Luncheon Meat,Purefoods Chinese Luncheon Meat Big,pc,1,95.0,86,partner_catalog
+Canned Goods,Maling,Maling Luncheon Meat Local Pork,Maling Luncheon Meat Local Pork,pc,1,95.0,87,partner_catalog
+Canned Goods,Maling,Maling Luncheon Meat Local Chicken,Maling Luncheon Meat Local Chicken,pc,1,80.0,88,partner_catalog
+Canned Goods,OK!,OK! Luncheon Meat,OK! Luncheon Meat,pc,1,115.0,89,partner_catalog
+Canned Goods,Hansung,Hansung Luncheon Meat,Hansung Luncheon Meat,pc,1,115.0,90,partner_catalog
+Canned Goods,Spam,Spam Luncheon Meat,Spam Luncheon Meat,pc,1,235.0,91,partner_catalog
+"Dairy, Milk & Cheese",Jersey,Jersey Condensada,Jersey Condensada 310ml,pc,1,47.0,92,partner_catalog
+"Dairy, Milk & Cheese",Jersey,Jersey Condensada,Jersey Condensada 1kg,pc,1,115.0,93,partner_catalog
+"Dairy, Milk & Cheese",Jersey,Jersey Condensada - Mango,Jersey Condensada - Mango,pc,1,65.0,94,partner_catalog
+"Dairy, Milk & Cheese",Jersey,Jersey Condensada - Ube,Jersey Condensada - Ube,pc,1,65.0,95,partner_catalog
+"Dairy, Milk & Cheese",Jersey,Jersey Condensada - Buko Pandan,Jersey Condensada - Buko Pandan,pc,1,65.0,96,partner_catalog
+"Dairy, Milk & Cheese",Jersey,Jersey Condensada - Chocolate,Jersey Condensada - Chocolate,pc,1,68.0,97,partner_catalog
+"Dairy, Milk & Cheese",Doreen,Doreen Condensada,Doreen Condensada Small,pc,1,53.0,98,partner_catalog
+"Dairy, Milk & Cheese",Doreen,Doreen Condensada,Doreen Condensada Big,pc,1,115.0,99,partner_catalog
+"Dairy, Milk & Cheese",Alaska,Alaska Classic Evap,Alaska Classic Evap Small,pc,1,37.0,100,partner_catalog
+"Dairy, Milk & Cheese",Alaska,Alaska Classic Evap,Alaska Classic Evap Big,pc,1,62.0,101,partner_catalog
+"Dairy, Milk & Cheese",Alaska,Alaska Classic Condensed,Alaska Classic Condensed Small,pc,1,50.0,102,partner_catalog
+"Dairy, Milk & Cheese",Alaska,Alaska Classic Condensed,Alaska Classic Condensed Big,pc,1,78.0,103,partner_catalog
+"Dairy, Milk & Cheese",Alaska,Alaska Evaporada,Alaska Evaporada Small,pc,1,23.0,104,partner_catalog
+"Dairy, Milk & Cheese",Alaska,Alaska Evaporada,Alaska Evaporada Big,pc,1,38.0,105,partner_catalog
+"Dairy, Milk & Cheese",Alaska,Alaska Condensada,Alaska Condensada Small,pc,1,40.0,106,partner_catalog
+"Dairy, Milk & Cheese",Alaska,Alaska Condensada,Alaska Condensada Big,pc,1,64.0,107,partner_catalog
+"Dairy, Milk & Cheese",Angel,Angel Evaporada,Angel Evaporada 410ml,pc,1,38.0,108,partner_catalog
+"Dairy, Milk & Cheese",Angel,Angel Kremdensada,Angel Kremdensada 400ml,pc,1,70.0,109,partner_catalog
+"Dairy, Milk & Cheese",Angel,Angel Kremquezo,Angel Kremquezo 400ml,pc,1,68.0,110,partner_catalog
+"Dairy, Milk & Cheese",Alpine,Alpine Evap,Alpine Evap Small,pc,1,47.0,111,partner_catalog
+"Dairy, Milk & Cheese",Alpine,Alpine Evap,Alpine Evap Big,pc,1,75.0,112,partner_catalog
+"Dairy, Milk & Cheese",Jersey,Jersey Evap,Jersey Evap Big,pc,1,35.0,113,partner_catalog
+"Dairy, Milk & Cheese",Cowbell,Cowbell Evap,Cowbell Evap Big,pc,1,35.0,114,partner_catalog
+"Dairy, Milk & Cheese",Cowbell,Cowbell Condensada,Cowbell Condensada Small,pc,1,38.0,115,partner_catalog
+"Dairy, Milk & Cheese",Cowbell,Cowbell Condensada,Cowbell Condensada Big,pc,1,48.0,116,partner_catalog
+"Dairy, Milk & Cheese",Cowbell,Cowbell Condensada,Cowbell Condensada 1kg,pc,1,115.0,117,partner_catalog
+"Dairy, Milk & Cheese",Nestle,Nestle All-Purpose Cream,Nestle All-Purpose Cream 125ml,pc,1,45.0,118,partner_catalog
+"Dairy, Milk & Cheese",Nestle,Nestle All-Purpose Cream,Nestle All-Purpose Cream 250ml,pc,1,78.0,119,partner_catalog
+"Dairy, Milk & Cheese",Jersey,Jersey All-Purpose Cream,Jersey All-Purpose Cream 250ml,pc,1,65.0,120,partner_catalog
+"Dairy, Milk & Cheese",Angel,Angel All-Purpose Cream,Angel All-Purpose Cream 250ml,pc,1,45.0,121,partner_catalog
+"Dairy, Milk & Cheese",Magnolia,Magnolia All-Purpose Cream,Magnolia All-Purpose Cream 250ml,pc,1,70.0,122,partner_catalog
+"Dairy, Milk & Cheese",Alaska,Alaska Crema,Alaska Crema 125ml,pc,1,40.0,123,partner_catalog
+"Dairy, Milk & Cheese",Alaska,Alaska Crema,Alaska Crema 250ml,pc,1,70.0,124,partner_catalog
+"Dairy, Milk & Cheese",Eden,Eden Cheese,Eden Cheese Sachet,pc,1,22.0,125,partner_catalog
+"Dairy, Milk & Cheese",Eden,Eden Cheese,Eden Cheese 165g,pc,1,62.0,126,partner_catalog
+"Dairy, Milk & Cheese",Eden,Eden Cheese,Eden Cheese 430g,pc,1,155.0,127,partner_catalog
+"Dairy, Milk & Cheese",OK,OK Cheese,OK Cheese 200g,pc,1,55.0,128,partner_catalog
+"Dairy, Milk & Cheese",OK,OK Cheese,OK Cheese 500g,pc,1,128.0,129,partner_catalog
+"Dairy, Milk & Cheese",Bigtime,Bigtime Cheese,Bigtime Cheese 200g,pc,1,45.0,130,partner_catalog
+"Dairy, Milk & Cheese",Bigtime,Bigtime Cheese,Bigtime Cheese 500g,pc,1,110.0,131,partner_catalog
+"Dairy, Milk & Cheese",Daily,Daily Quezo,Daily Quezo 165g,pc,1,45.0,132,partner_catalog
+"Dairy, Milk & Cheese",Daily,Daily Quezo,Daily Quezo 500g,pc,1,120.0,133,partner_catalog
+"Dairy, Milk & Cheese",Magnolia,Magnolia Cheese,Magnolia Cheese 180g,pc,1,50.0,134,partner_catalog
+"Dairy, Milk & Cheese",Magnolia,Magnolia Quickmelt,Magnolia Quickmelt 200g,pc,1,100.0,135,partner_catalog
+"Dairy, Milk & Cheese",Eden,Eden Melt Cheese,Eden Melt Cheese 200g,pc,1,110.0,136,partner_catalog
+Baking Ingredients,Cream,Cream Cornstarch,Cream Cornstarch 70g,pc,1,20.0,137,partner_catalog
+Baking Ingredients,Cream,Cream Cornstarch,Cream Cornstarch 200g,pc,1,35.0,138,partner_catalog
+Baking Ingredients,Cream,Cream Cornstarch,Cream Cornstarch 400g,pc,1,55.0,139,partner_catalog
+Baking Ingredients,Cream,Cream All-Purpose Flour,Cream All-Purpose Flour 70g,pc,1,20.0,140,partner_catalog
+Baking Ingredients,Cream,Cream All-Purpose Flour,Cream All-Purpose Flour 200g,pc,1,45.0,141,partner_catalog
+Baking Ingredients,Cream,Cream All-Purpose Flour,Cream All-Purpose Flour 400g,pc,1,70.0,142,partner_catalog
+Sweet Preserves,Generic,Nata,Nata Small,pc,1,70.0,143,partner_catalog
+Sweet Preserves,Generic,Nata,Nata Big,pc,1,130.0,144,partner_catalog
+Sweet Preserves,Generic,Kaong,Kaong Small,pc,1,75.0,145,partner_catalog
+Sweet Preserves,Generic,Kaong,Kaong Big,pc,1,140.0,146,partner_catalog
+Sweet Preserves,Generic,Ube,Ube Small,pc,1,75.0,147,partner_catalog
+Sweet Preserves,Generic,Ube,Ube Big,pc,1,140.0,148,partner_catalog
+Sweet Preserves,Generic,Beans,Beans Small,pc,1,75.0,149,partner_catalog
+Sweet Preserves,Generic,Beans,Beans Big,pc,1,140.0,150,partner_catalog
+Sweet Preserves,Generic,Mongo,Mongo Small,pc,1,75.0,151,partner_catalog
+Sweet Preserves,Generic,Mongo,Mongo Big,pc,1,140.0,152,partner_catalog
+Sweet Preserves,Generic,Macapuno,Macapuno Small,pc,1,85.0,153,partner_catalog
+Sweet Preserves,Generic,Macapuno,Macapuno Big,pc,1,165.0,154,partner_catalog
+Canned Goods,Jolly,Jolly Mushroom Sliced,Jolly Mushroom Sliced Big,pc,1,65.0,155,partner_catalog
+Canned Goods,Jolly,Jolly Mushroom Sliced,Jolly Mushroom Sliced Small,pc,1,45.0,156,partner_catalog
+Canned Goods,UFC,UFC Mushroom,UFC Mushroom Big,pc,1,60.0,157,partner_catalog
+Canned Goods,UFC,UFC Mushroom,UFC Mushroom Small,pc,1,40.0,158,partner_catalog
+Canned Goods,Maling,Maling Original Luncheon Meat,Maling Original Luncheon Meat,pc,1,125.0,159,partner_catalog
+Canned Goods,Temple,Temple Black Beans,Temple Black Beans,pc,1,38.0,160,partner_catalog
+Canned Goods,Hunt's,Hunt's Pork & Beans,Hunt's Pork & Beans,pc,1,65.0,161,partner_catalog
+Frozen & Processed Meats,MJB,MJB Hungarian Sausage,MJB Hungarian Sausage 1kg,pc,1,270.0,162,partner_catalog
+Frozen & Processed Meats,MJB,MJB Hungarian Sausage,MJB Hungarian Sausage 1/2kg,pc,1,140.0,163,partner_catalog
+Frozen & Processed Meats,MJB,MJB Beef Tapa,MJB Beef Tapa 1kg,pc,1,265.0,164,partner_catalog
+Frozen & Processed Meats,MJB,MJB Beef Tapa,MJB Beef Tapa 1/2kg,pc,1,140.0,165,partner_catalog
+Frozen & Processed Meats,MJB,MJB Beef Tapa,MJB Beef Tapa 1/4kg,pc,1,75.0,166,partner_catalog
+Frozen & Processed Meats,MJB,MJB Pork Sisig,MJB Pork Sisig 1/4kg,pc,1,80.0,167,partner_catalog
+Frozen & Processed Meats,MJB,MJB Pork Sisig,MJB Pork Sisig 1/2kg,pc,1,150.0,168,partner_catalog
+Frozen & Processed Meats,Promeat,Promeat Hungarian Sausage,Promeat Hungarian Sausage 1kg,pc,1,275.0,169,partner_catalog
+Frozen & Processed Meats,Generic,Japanese Sausage,Japanese Sausage 1/4kg,pc,1,55.0,170,partner_catalog
+Frozen & Processed Meats,Frabelle,Frabelle Hotdog King Size,Frabelle Hotdog King Size 1kg,pc,1,165.0,171,partner_catalog
+Frozen & Processed Meats,Frabelle,Frabelle Hotdog King Size,Frabelle Hotdog King Size 1 pc,pc,1,12.0,172,partner_catalog
+Frozen & Processed Meats,Frabelle,Frabelle Cheesedog King Size,Frabelle Cheesedog King Size 1kg,pc,1,175.0,173,partner_catalog
+Frozen & Processed Meats,Frabelle,Frabelle Chicken Franks,Frabelle Chicken Franks 1kg,pc,1,180.0,174,partner_catalog
+Frozen & Processed Meats,Frabelle,Frabelle Chicken Franks,Frabelle Chicken Franks 1 pc,pc,1,13.0,175,partner_catalog
+Drinks & Coffee,Kopiko,Kopiko Brown 3-in-1,Kopiko Brown 3-in-1 Sachet,pc,1,10.0,176,synthesized_sarisari
+Drinks & Coffee,Kopiko,Kopiko Black 3-in-1,Kopiko Black 3-in-1 Twin,pc,1,16.0,177,synthesized_sarisari
+Drinks & Coffee,Nescafe,Nescafe Creamy White,Nescafe Creamy White 3-in-1,pc,1,10.0,178,synthesized_sarisari
+Drinks & Coffee,Nescafe,Nescafe Original,Nescafe Original Twin,pc,1,16.0,179,synthesized_sarisari
+Drinks & Coffee,Great Taste,Great Taste White,Great Taste White 3-in-1,pc,1,10.0,180,synthesized_sarisari
+Drinks & Coffee,Milo,Milo,Milo Sachet 24g,pc,1,11.0,181,synthesized_sarisari
+Drinks & Coffee,Bear Brand,Bear Brand Swak,Bear Brand Swak 33g,pc,1,14.0,182,synthesized_sarisari
+Drinks & Coffee,Energen,Energen,Energen Cereal Drink,pc,1,10.0,183,synthesized_sarisari
+Drinks & Coffee,Coca-Cola,Coke,Coke Mismo 295ml,pc,1,20.0,184,synthesized_sarisari
+Drinks & Coffee,Coca-Cola,Coke,Coke 1.5L,pc,1,75.0,185,synthesized_sarisari
+Drinks & Coffee,Royal,Royal,Royal Mismo 295ml,pc,1,20.0,186,synthesized_sarisari
+Drinks & Coffee,Sprite,Sprite,Sprite Mismo 295ml,pc,1,20.0,187,synthesized_sarisari
+Drinks & Coffee,Sting,Sting,Sting Energy Drink,pc,1,22.0,188,synthesized_sarisari
+Drinks & Coffee,URC,C2 Solo,C2 Solo 230ml,pc,1,18.0,189,synthesized_sarisari
+Drinks & Coffee,Nature's Spring,Bottled Water,Nature's Spring Water 500ml,pc,1,15.0,190,synthesized_sarisari
+Drinks & Coffee,Tang,Tang Juice,Tang Powdered Juice,pc,1,22.0,191,synthesized_sarisari
+Drinks & Coffee,Generic,Ice,Ice Bag,pc,1,5.0,192,synthesized_sarisari
+Drinks & Coffee,Generic,Ice Candy,Ice Candy,pc,1,5.0,193,synthesized_sarisari
+Noodles & Staples,Lucky Me,Lucky Me Pancit Canton,Lucky Me Pancit Canton Original,pc,1,16.0,194,synthesized_sarisari
+Noodles & Staples,Lucky Me,Lucky Me Pancit Canton,Lucky Me Pancit Canton Calamansi,pc,1,16.0,195,synthesized_sarisari
+Noodles & Staples,Lucky Me,Lucky Me Pancit Canton,Lucky Me Pancit Canton Chilimansi,pc,1,16.0,196,synthesized_sarisari
+Noodles & Staples,Lucky Me,Lucky Me Instant Mami,Lucky Me Instant Mami Beef,pc,1,12.0,197,synthesized_sarisari
+Noodles & Staples,Lucky Me,Lucky Me Instant Mami,Lucky Me Instant Mami Chicken,pc,1,12.0,198,synthesized_sarisari
+Noodles & Staples,Nissin,Nissin Cup Noodles,Nissin Cup Noodles Beef,pc,1,28.0,199,synthesized_sarisari
+Noodles & Staples,Payless,Payless Xtra Big,Payless Xtra Big Canton,pc,1,22.0,200,synthesized_sarisari
+Noodles & Staples,Generic,Egg,Egg Medium,pc,1,9.0,201,synthesized_sarisari
+Noodles & Staples,Generic,Rice,Rice Sinandomeng 1kg,pc,1,56.0,202,synthesized_sarisari
+Noodles & Staples,Generic,Rice,Rice Regular 1kg,pc,1,48.0,203,synthesized_sarisari
+Noodles & Staples,Generic,Cooking Oil,Cooking Oil Refill 100ml,pc,1,14.0,204,synthesized_sarisari
+Noodles & Staples,Generic,Cooking Oil,Cooking Oil Pouch 250ml,pc,1,28.0,205,synthesized_sarisari
+Noodles & Staples,Generic,Sugar,White Sugar 1/4kg,pc,1,22.0,206,synthesized_sarisari
+Noodles & Staples,Generic,Sugar,Brown Sugar 1/4kg,pc,1,20.0,207,synthesized_sarisari
+Noodles & Staples,Generic,Salt,Iodized Salt Pack,pc,1,10.0,208,synthesized_sarisari
+Noodles & Staples,Generic,Pandesal,Pandesal 1 pc,pc,1,3.0,209,synthesized_sarisari
+Noodles & Staples,Pinoy Tasty,Pinoy Tasty Bread,Pinoy Tasty Bread,pc,1,45.0,210,synthesized_sarisari
+Canned Goods,Ligo,Ligo Sardines,Ligo Sardines Green 155g,pc,1,28.0,211,synthesized_sarisari
+Canned Goods,Ligo,Ligo Sardines,Ligo Sardines Red 155g,pc,1,29.0,212,synthesized_sarisari
+Canned Goods,555,555 Sardines,555 Sardines Tomato 155g,pc,1,26.0,213,synthesized_sarisari
+Canned Goods,Mega,Mega Sardines,Mega Sardines Green 155g,pc,1,28.0,214,synthesized_sarisari
+Canned Goods,555,555 Tuna,555 Tuna Afritada 155g,pc,1,35.0,215,synthesized_sarisari
+Canned Goods,Argentina,Argentina Corned Beef,Argentina Corned Beef 150g,pc,1,42.0,216,synthesized_sarisari
+Canned Goods,Argentina,Argentina Meat Loaf,Argentina Meat Loaf 150g,pc,1,28.0,217,synthesized_sarisari
+Canned Goods,CDO,CDO Karne Norte,CDO Karne Norte 150g,pc,1,36.0,218,synthesized_sarisari
+Seasonings & Mixes,Maggi,Maggi Magic Sarap,Maggi Magic Sarap 8g,pc,1,6.0,219,synthesized_sarisari
+Seasonings & Mixes,Knorr,Knorr Cubes,Knorr Pork Cubes 1 pc,pc,1,9.0,220,synthesized_sarisari
+Seasonings & Mixes,Knorr,Knorr Cubes,Knorr Chicken Cubes 1 pc,pc,1,9.0,221,synthesized_sarisari
+Seasonings & Mixes,Knorr,Knorr Sinigang,Knorr Sinigang Sampalok 22g,pc,1,18.0,222,synthesized_sarisari
+Seasonings & Mixes,Ajinomoto,Ajinomoto Ginisa Mix,Ajinomoto Ginisa Mix,pc,1,6.0,223,synthesized_sarisari
+Seasonings & Mixes,Ajinomoto,Ajinomoto Vetsin,Ajinomoto Vetsin Small,pc,1,6.0,224,synthesized_sarisari
+Snacks & Biscuits,SkyFlakes,SkyFlakes,SkyFlakes Crackers Single,pc,1,8.0,225,synthesized_sarisari
+Snacks & Biscuits,Fita,Fita,Fita Crackers Single,pc,1,8.0,226,synthesized_sarisari
+Snacks & Biscuits,Rebisco,Rebisco Crackers,Rebisco Cream Crackers,pc,1,8.0,227,synthesized_sarisari
+Snacks & Biscuits,Rebisco,Hansel,Hansel Mocha,pc,1,8.0,228,synthesized_sarisari
+Snacks & Biscuits,Jack n Jill,Piattos,Piattos Cheese Small,pc,1,18.0,229,synthesized_sarisari
+Snacks & Biscuits,Jack n Jill,Nova,Nova Country Cheddar Small,pc,1,18.0,230,synthesized_sarisari
+Snacks & Biscuits,Jack n Jill,Chippy,Chippy BBQ Small,pc,1,15.0,231,synthesized_sarisari
+Snacks & Biscuits,Oishi,Oishi Prawn Crackers,Oishi Prawn Crackers Small,pc,1,12.0,232,synthesized_sarisari
+Snacks & Biscuits,Maxx,Maxx Candy,Maxx Candy 1 pc,pc,1,2.0,233,synthesized_sarisari
+Toiletries & Laundry,Sunsilk,Sunsilk Shampoo,Sunsilk Shampoo Sachet,pc,1,8.0,234,synthesized_sarisari
+Toiletries & Laundry,Palmolive,Palmolive Shampoo,Palmolive Shampoo Sachet,pc,1,8.0,235,synthesized_sarisari
+Toiletries & Laundry,Head & Shoulders,Head & Shoulders Shampoo,Head & Shoulders Sachet,pc,1,9.0,236,synthesized_sarisari
+Toiletries & Laundry,Safeguard,Safeguard Soap,Safeguard Soap 60g,pc,1,25.0,237,synthesized_sarisari
+Toiletries & Laundry,Silka,Silka Soap,Silka Papaya Soap 65g,pc,1,24.0,238,synthesized_sarisari
+Toiletries & Laundry,Colgate,Colgate Toothpaste,Colgate Toothpaste Sachet,pc,1,10.0,239,synthesized_sarisari
+Toiletries & Laundry,Surf,Surf Powder,Surf Powder Sachet,pc,1,9.0,240,synthesized_sarisari
+Toiletries & Laundry,Tide,Tide Powder,Tide Powder Sachet,pc,1,10.0,241,synthesized_sarisari
+Toiletries & Laundry,Ariel,Ariel Powder,Ariel Powder Sachet,pc,1,15.0,242,synthesized_sarisari
+Toiletries & Laundry,Downy,Downy Fabcon,Downy Fabric Cond Sachet,pc,1,9.0,243,synthesized_sarisari
+Toiletries & Laundry,Joy,Joy Dishwashing,Joy Dishwashing Sachet,pc,1,12.0,244,synthesized_sarisari
+Toiletries & Laundry,Zonrox,Zonrox Bleach,Zonrox Bleach 100ml,pc,1,14.0,245,synthesized_sarisari
+E-Load,Prepaid,Cellphone Load 20,Cellphone Load 20,pc,1,23.0,246,synthesized_sarisari
+E-Load,Prepaid,Cellphone Load 50,Cellphone Load 50,pc,1,53.0,247,synthesized_sarisari
+E-Load,Prepaid,Cellphone Load 100,Cellphone Load 100,pc,1,105.0,248,synthesized_sarisari

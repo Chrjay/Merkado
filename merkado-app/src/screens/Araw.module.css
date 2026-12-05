@@ -48,7 +48,15 @@
   background: var(--teal-50);
   border-color: var(--teal-200);
   color: var(--teal-800);
-  cursor: default;
+}
+
+.dayUndo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
 @media (hover: hover) {
@@ -87,13 +95,32 @@
   border-top: 1px solid var(--border);
 }
 
+.rowWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-right: var(--s-2);
+}
+
+.rowWrap[data-done='true'] {
+  background: var(--surface-sunk);
+}
+
 .checkRow {
+  flex: 1;
+  min-width: 0;
   min-height: 56px;
   display: flex;
   align-items: center;
   gap: var(--s-3);
   padding: var(--s-2) var(--s-4);
   cursor: pointer;
+}
+
+.undoBtn {
+  flex: none;
+  padding: 0 var(--s-3);
+  font-size: var(--fs-sm);
 }
 
 .checkRow[data-done='true'] {

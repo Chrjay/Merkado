@@ -25,6 +25,15 @@ export function markLogged(date: string, kind: DayKind) {
   listeners.forEach((l) => l());
 }
 
+export function unmarkLogged(date: string, kind: DayKind) {
+  try {
+    localStorage.removeItem(key(date, kind));
+  } catch {
+    /* storage blocked */
+  }
+  listeners.forEach((l) => l());
+}
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
   window.addEventListener('storage', listener);
