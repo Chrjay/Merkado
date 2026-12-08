@@ -1,0 +1,65 @@
+Series,Service_Level,Forecast_next_7d,Low_Unit,High_Unit,Suggested_Stock,Stock_on_Hand,To_Order
+TOTAL (all products),70% (Lean),444.3,405.4,478.0,479,0,479
+TOTAL (all products),80% (Standard),444.3,390.9,492.0,493,0,493
+TOTAL (all products),90% (High),444.3,388.7,496.5,497,0,497
+TOTAL (all products),95% (Max Buffer),444.3,373.9,515.6,516,0,516
+Egg Medium,70% (Lean),36.4,30.7,61.0,62,15,47
+Egg Medium,80% (Standard),36.4,28.5,66.5,67,15,52
+Egg Medium,90% (High),36.4,27.2,68.2,69,15,54
+Egg Medium,95% (Max Buffer),36.4,26.3,69.1,70,15,55
+Pandesal 1 pc,70% (Lean),79.9,44.4,88.3,89,41,48
+Pandesal 1 pc,80% (Standard),79.9,40.7,89.0,90,41,49
+Pandesal 1 pc,90% (High),79.9,39.1,90.6,91,41,50
+Pandesal 1 pc,95% (Max Buffer),79.9,33.9,91.1,92,41,51
+Lucky Me Pancit Canton Chilimansi,70% (Lean),8.5,5.6,10.4,11,9,2
+Lucky Me Pancit Canton Chilimansi,80% (Standard),8.5,5.5,11.1,12,9,3
+Lucky Me Pancit Canton Chilimansi,90% (High),8.5,5.4,11.3,12,9,3
+Lucky Me Pancit Canton Chilimansi,95% (Max Buffer),8.5,5.4,12.0,12,9,3
+Safeguard Soap 60g,70% (Lean),10.7,7.9,12.5,13,8,5
+Safeguard Soap 60g,80% (Standard),10.7,6.8,12.9,13,8,5
+Safeguard Soap 60g,90% (High),10.7,6.6,14.0,15,8,7
+Safeguard Soap 60g,95% (Max Buffer),10.7,6.6,15.1,16,8,8
+Kopiko Brown 3-in-1 Sachet,70% (Lean),12.1,4.2,13.4,14,7,7
+Kopiko Brown 3-in-1 Sachet,80% (Standard),12.1,4.1,14.2,15,7,8
+Kopiko Brown 3-in-1 Sachet,90% (High),12.1,3.6,14.9,15,7,8
+Kopiko Brown 3-in-1 Sachet,95% (Max Buffer),12.1,2.9,16.2,17,7,10
+Coke Mismo 295ml,70% (Lean),6.7,4.7,7.1,8,3,5
+Coke Mismo 295ml,80% (Standard),6.7,4.7,7.8,8,3,5
+Coke Mismo 295ml,90% (High),6.7,4.6,8.0,8,3,5
+Coke Mismo 295ml,95% (Max Buffer),6.7,4.2,8.0,9,3,6
+Nescafe Creamy White 3-in-1,70% (Lean),11.7,8.2,16.1,17,8,9
+Nescafe Creamy White 3-in-1,80% (Standard),11.7,7.2,16.8,17,8,9
+Nescafe Creamy White 3-in-1,90% (High),11.7,6.3,17.0,17,8,9
+Nescafe Creamy White 3-in-1,95% (Max Buffer),11.7,6.2,17.2,18,8,10
+Lucky Me Pancit Canton Calamansi,70% (Lean),11.1,9.8,19.4,20,26,0
+Lucky Me Pancit Canton Calamansi,80% (Standard),11.1,9.1,20.8,21,26,0
+Lucky Me Pancit Canton Calamansi,90% (High),11.1,9.0,21.9,22,26,0
+Lucky Me Pancit Canton Calamansi,95% (Max Buffer),11.1,8.7,22.5,23,26,0
+Rice Sinandomeng 1kg,70% (Lean),1.9,1.0,2.4,3,1,2
+Rice Sinandomeng 1kg,80% (Standard),1.9,0.7,2.5,3,1,2
+Rice Sinandomeng 1kg,90% (High),1.9,0.0,3.3,4,1,3
+Rice Sinandomeng 1kg,95% (Max Buffer),1.9,0.0,3.6,4,1,3
+Downy Fabric Cond Sachet,70% (Lean),10.0,7.1,15.6,16,13,3
+Downy Fabric Cond Sachet,80% (Standard),10.0,7.0,15.7,16,13,3
+Downy Fabric Cond Sachet,90% (High),10.0,5.9,15.9,16,13,3
+Downy Fabric Cond Sachet,95% (Max Buffer),10.0,4.9,16.9,17,13,4
+Lucky Me Pancit Canton Original,70% (Lean),5.4,3.0,10.9,11,12,0
+Lucky Me Pancit Canton Original,80% (Standard),5.4,3.0,11.8,12,12,0
+Lucky Me Pancit Canton Original,90% (High),5.4,2.3,12.7,13,12,1
+Lucky Me Pancit Canton Original,95% (Max Buffer),5.4,2.2,12.8,13,12,1
+Rice Regular 1kg,70% (Lean),1.0,0.0,1.0,1,1,0
+Rice Regular 1kg,80% (Standard),1.0,0.0,1.9,2,1,1
+Rice Regular 1kg,90% (High),1.0,0.0,3.0,3,1,2
+Rice Regular 1kg,95% (Max Buffer),1.0,0.0,3.0,3,1,2
+Royal Mismo 295ml,70% (Lean),3.8,2.0,7.2,8,3,5
+Royal Mismo 295ml,80% (Standard),3.8,1.7,8.0,8,3,5
+Royal Mismo 295ml,90% (High),3.8,1.0,8.2,9,3,6
+Royal Mismo 295ml,95% (Max Buffer),3.8,0.8,8.3,9,3,6
+Sunsilk Shampoo Sachet,70% (Lean),14.3,11.5,21.2,22,15,7
+Sunsilk Shampoo Sachet,80% (Standard),14.3,8.7,21.5,22,15,7
+Sunsilk Shampoo Sachet,90% (High),14.3,8.3,21.6,22,15,7
+Sunsilk Shampoo Sachet,95% (Max Buffer),14.3,7.8,21.7,22,15,7
+Argentina Corned Beef 150g,70% (Lean),2.6,1.5,3.7,4,3,1
+Argentina Corned Beef 150g,80% (Standard),2.6,1.5,3.7,4,3,1
+Argentina Corned Beef 150g,90% (High),2.6,1.5,3.7,4,3,1
+Argentina Corned Beef 150g,95% (Max Buffer),2.6,1.1,5.1,6,3,3

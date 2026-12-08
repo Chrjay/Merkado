@@ -1,0 +1,17 @@
+,Naive (last week),7-day MA,Holt-Winters,Linear regression,Croston (SBA),TSB,Average,Best,Chosen,Why,Bias,MAE_SD,MASE,Demand type
+TOTAL (all products),81.3,81.3,41.7,24.0,50.1,52.9,54.6,Linear regression,Linear regression,lowest backtest MAE,7.8,22.9,0.65,aggregate
+Frabelle Hotdog King Size 1 pc,10.9,10.9,8.5,8.5,8.8,9.1,8.9,Holt-Winters,Holt-Winters,lowest backtest MAE,8.2,6.6,0.62,lumpy
+Purefoods Corned Beef 230g,1.0,1.0,1.1,1.2,2.0,1.1,1.1,Naive (last week),Naive (last week),lowest backtest MAE,-0.3,1.2,0.61,intermittent
+Frabelle Chicken Franks 1 pc,5.5,5.5,6.1,6.7,5.9,6.1,5.3,Average,Average,lowest backtest MAE,2.5,3.3,0.87,intermittent
+UFC Banana Catsup 320g,1.8,1.8,2.5,2.5,2.6,2.3,2.0,Naive (last week),Naive (last week),lowest backtest MAE,1.0,2.1,0.64,intermittent
+UFC Banana Catsup 100g,4.5,4.5,4.2,2.9,3.1,3.1,3.6,Linear regression,Linear regression,lowest backtest MAE,1.6,2.1,0.44,intermittent
+Alaska Condensada Small,1.8,1.8,1.1,1.0,1.1,1.3,1.3,Linear regression,Linear regression,lowest backtest MAE,0.7,1.0,0.49,intermittent
+Eden Cheese 165g,1.9,1.9,2.2,2.0,2.3,2.0,1.9,Naive (last week),Naive (last week),lowest backtest MAE,-1.3,2.1,1.16,lumpy
+Silver Swan / Datu Puti Vinegar 200ml,10.3,10.3,4.9,3.5,5.2,6.1,6.6,Linear regression,Linear regression,lowest backtest MAE,-0.8,2.2,0.73,intermittent
+Eden Cheese Sachet,2.9,2.9,2.8,3.0,2.6,2.3,2.5,TSB,TSB,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-2.0,2.1,1.28,intermittent
+Del Monte Spaghetti Sauce - Sweet Style 250g,4.0,4.0,3.0,2.2,2.6,2.8,3.1,Linear regression,Linear regression,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-1.5,2.2,1.45,intermittent
+Del Monte Spaghetti Sauce - Italian 250g,1.3,1.3,1.2,1.2,0.9,1.2,1.1,Croston (SBA),Croston (SBA),lowest backtest MAE,-0.8,1.0,0.76,intermittent
+Dip Catsup 1L,2.1,2.1,1.4,1.4,1.4,1.6,1.6,Holt-Winters,Holt-Winters,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-0.7,0.9,1.44,intermittent
+Silver Swan / Datu Puti Soy Sauce 200ml,5.5,5.5,3.3,3.3,3.3,3.7,4.1,Holt-Winters,Holt-Winters,lowest backtest MAE,1.5,2.3,0.69,intermittent
+Alaska Evaporada Big,4.1,4.1,2.7,1.9,2.2,2.9,2.9,Linear regression,Linear regression,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-0.5,1.4,1.02,intermittent
+Cream All-Purpose Flour 200g,2.1,2.1,1.4,1.3,1.7,1.7,1.6,Linear regression,Linear regression,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-0.0,0.7,1.19,intermittent

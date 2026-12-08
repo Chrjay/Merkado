@@ -1,0 +1,17 @@
+Series,Model,Forecast next 7 days,Past bias,80% range,Suggested stock (units),Backtest weeks,Why this model,Stock on hand,To order (units),Restock soon
+TOTAL (all products),Linear regression,212.0,7.8,160 to 230,230,22,lowest backtest MAE,,,
+Frabelle Hotdog King Size 1 pc,Holt-Winters,22.2,8.2,4 to 22,23,22,lowest backtest MAE [range widened to include the forecast: past bias is large relative to the spread],7.0,16.0,True
+Purefoods Corned Beef 230g,Naive (last week),4.0,-0.3,3 to 6,6,22,lowest backtest MAE,2.0,4.0,True
+Frabelle Chicken Franks 1 pc,Average,15.6,2.5,7 to 22,22,22,lowest backtest MAE,15.0,7.0,True
+UFC Banana Catsup 320g,Naive (last week),3.0,1.0,0 to 4,4,22,lowest backtest MAE,3.0,1.0,False
+UFC Banana Catsup 100g,Linear regression,9.4,1.6,5 to 11,12,22,lowest backtest MAE,4.0,8.0,True
+Alaska Condensada Small,Linear regression,3.4,0.7,1 to 4,5,22,lowest backtest MAE,1.0,4.0,True
+Eden Cheese 165g,Naive (last week),8.0,-1.3,7 to 14,14,22,lowest backtest MAE,7.0,7.0,True
+Silver Swan / Datu Puti Vinegar 200ml,Linear regression,10.0,-0.8,4 to 16,16,22,lowest backtest MAE,19.0,0.0,False
+Eden Cheese Sachet,TSB,6.7,-2.0,6 to 12,13,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",3.0,10.0,True
+Del Monte Spaghetti Sauce - Sweet Style 250g,Linear regression,2.4,-1.5,1 to 7,8,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",2.0,6.0,True
+Del Monte Spaghetti Sauce - Italian 250g,Croston (SBA),2.5,-0.8,3 to 5,5,22,lowest backtest MAE [range widened to include the forecast: past bias is large relative to the spread],9.0,0.0,False
+Dip Catsup 1L,Holt-Winters,2.0,-0.7,0 to 5,5,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",2.0,3.0,False
+Silver Swan / Datu Puti Soy Sauce 200ml,Holt-Winters,6.1,1.5,0 to 10,11,22,lowest backtest MAE,7.0,4.0,False
+Alaska Evaporada Big,Linear regression,2.3,-0.5,0 to 7,7,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",2.0,5.0,True
+Cream All-Purpose Flour 200g,Linear regression,1.7,-0.0,0 to 4,4,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",1.0,3.0,True

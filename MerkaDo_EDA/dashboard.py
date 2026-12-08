@@ -669,17 +669,27 @@ def discover_runs() -> dict[str, dict]:
     oct_nov_dir = ROOT / 'reports' / 'oct_nov_synthetic'
     oct_nov_csv = ROOT / 'data' / 'synthetic_partner_store_oct_nov_2026.csv'
     if oct_nov_dir.exists() and oct_nov_csv.exists():
-        runs['Oct–Nov 2026 Sari-Sari Store (Mock)'] = {
+        runs['Oct–Nov 2026 Sari-Sari Store (248 SKUs)'] = {
             'out': oct_nov_dir,
             'csv': oct_nov_csv,
             'is_mock': True,
             'subtitle': 'Sta. Mesa synthetic benchmark · 248-SKU catalog · Oct 1 – Nov 30, 2026',
         }
 
+    p175_dir = ROOT / 'reports' / 'oct_nov_partner_175'
+    p175_csv = ROOT / 'data' / 'synthetic_partner_175_oct_nov_2026.csv'
+    if p175_dir.exists() and p175_csv.exists():
+        runs['Partner Store 175-SKU Catalog (Oct–Nov 2026)'] = {
+            'out': p175_dir,
+            'csv': p175_csv,
+            'is_mock': True,
+            'subtitle': 'Strict 175-SKU partner store price list · Oct 1 – Nov 30, 2026',
+        }
+
     reports_dir = ROOT / 'reports'
     if reports_dir.exists():
         for d in sorted(reports_dir.iterdir(), reverse=True):
-            if d.is_dir() and d.name != 'oct_nov_synthetic' and (d / 'eda_summary.txt').exists():
+            if d.is_dir() and d.name not in {'oct_nov_synthetic', 'oct_nov_partner_175'} and (d / 'eda_summary.txt').exists():
                 csv_guess = ROOT / 'data' / 'store_log.csv'
                 runs[f'Weekly Report: {d.name}'] = {
                     'out': d,
@@ -824,7 +834,10 @@ demand_df = load_csv(str(out_dir / 'demand_types.csv'))
 pairs_df = load_csv(str(out_dir / 'apriori_pairs.csv'))
 rules_df = load_csv(str(out_dir / 'apriori_rules.csv'))
 fc7_df = load_csv(str(out_dir / 'forecast_7day_mae.csv'))
+fc7_sd_df = load_csv(str(out_dir / 'forecast_7day_sd.csv'))
 restock_df = load_csv(str(out_dir / 'restock_next7.csv'))
+tune_df = load_csv(str(out_dir / 'hyperparam_tuning.csv'))
+sens_df = load_csv(str(out_dir / 'sensitivity_analysis.csv'))
 summary_txt = (out_dir / 'eda_summary.txt').read_text(encoding='utf-8') if (out_dir / 'eda_summary.txt').exists() else ''
 
 # Top header
@@ -1084,6 +1097,20 @@ with t1:
                         annotations=[dict(text=f'<b>₱{total_sales/1000:.1f}k</b>', x=0.5, y=0.5, font_size=15, showarrow=False, font_color=INK)],
                     )
                     st.plotly_chart(fig_pay, width='stretch', config=PLOT_CONFIG)
+                    pdp_days = {10, 11, 12, 13, 25, 26, 27, 28}
+                    day_num = open_df['Date'].dt.day
+                    pdp_df = open_df[day_num.isin(pdp_days)]
+                    pay_df = open_df[day_num.isin(PAYDAY_DAYS)]
+                    if len(pdp_df) and len(pay_df):
+                        u_pdp = (pdp_df['PaymentType'] == 'Utang').mean() * 100
+                        u_pay = (pay_df['PaymentType'] == 'Utang').mean() * 100
+                        st.markdown(
+                            f'<div class="bundle-meta" style="margin-top:4px;">'
+                            f'<span class="chip-tag">Petsa de Peligro Utang: <b>{u_pdp:.0f}%</b></span>'
+                            f'<span class="chip-tag teal">Payday Utang: <b>{u_pay:.0f}%</b></span>'
+                            f'</div>',
+                            unsafe_allow_html=True,
+                        )
                 else:
                     st.caption('No PaymentType column.')
 
@@ -1592,6 +1619,40 @@ with t3:
                     width='stretch', hide_index=True, column_config=mb_cfg,
                 )
 
+            with st.container(border=True):
+                card_header(
+                    'Threshold Sensitivity Analysis',
+                    'How surviving rule count varies across Min Baskets (Fisher p < 0.05 filter vs. unfiltered lift)',
+                )
+                max_b_sweep = max(12, min(40, int(base_rules['baskets'].max()) + 2))
+                b_grid = list(range(3, max_b_sweep + 1))
+                sens_mb = pd.DataFrame({
+                    'Min_Baskets': b_grid,
+                    'All_Lift': [int(((base_rules['baskets'] >= b) & (base_rules['lift'] >= min_lift)).sum()) for b in b_grid],
+                    'Fisher_Sig': [int(((base_rules['baskets'] >= b) & (base_rules['lift'] >= min_lift) & (base_rules['significant'] == True)).sum()) for b in b_grid],  # noqa: E712
+                })
+                fig_sens_mb = go.Figure()
+                fig_sens_mb.add_trace(go.Scatter(
+                    x=sens_mb['Min_Baskets'], y=sens_mb['All_Lift'],
+                    mode='lines+markers', name=f'All pairs (Lift ≥ {min_lift:.1f})',
+                    line=dict(color='#94a3b8', width=2, dash='dash'), marker=dict(size=5),
+                    hovertemplate='Min Baskets ≥ %{x}: %{y} rules<extra></extra>',
+                ))
+                fig_sens_mb.add_trace(go.Scatter(
+                    x=sens_mb['Min_Baskets'], y=sens_mb['Fisher_Sig'],
+                    mode='lines+markers', name='Fisher validated (p < 0.05)',
+                    line=dict(color=TEAL, width=2.8), marker=dict(size=6),
+                    hovertemplate='Min Baskets ≥ %{x}: %{y} validated rules<extra></extra>',
+                ))
+                fig_sens_mb.add_vline(x=min_bask, line_dash='dot', line_color=CLAY, annotation_text=f'Active ({min_bask})', annotation_position='top right')
+                style_fig(fig_sens_mb, height=250, top=32, bottom=16)
+                fig_sens_mb.update_layout(
+                    xaxis_title='Min Co-occurring Baskets Threshold',
+                    yaxis_title='Surviving Rules',
+                    legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1.0),
+                )
+                st.plotly_chart(fig_sens_mb, width='stretch', config=PLOT_CONFIG)
+
 
 # ---------------------------------------------------------------------------
 # TAB 4: Demand Forecasting & Interactive Restock Planner
@@ -1623,13 +1684,26 @@ with t4:
         c_sel, c_chart = st.columns([1.0, 1.35])
         with c_sel:
             with st.container(border=True):
-                card_header('Model Backtest Comparison', '7-day-total MAE across rolling-origin windows (lower is better)')
+                card_header('Model Backtest Comparison', 'Rolling-origin 7-day MAE ± SD across test windows (lower is better)')
                 chosen_series = st.selectbox('Series', fc7['Series'].tolist(), label_visibility='collapsed')
                 row = fc7[fc7['Series'] == chosen_series].iloc[0]
+
+                sd_lookup = {}
+                if fc7_sd_df is not None:
+                    sd_clean = fc7_sd_df.rename(columns={fc7_sd_df.columns[0]: 'Series'})
+                    sd_match = sd_clean[sd_clean['Series'] == chosen_series]
+                    if len(sd_match):
+                        sd_row = sd_match.iloc[0]
+                        sd_lookup = {m: float(sd_row[m]) for m in model_cols if m in sd_match.columns}
+
+                win_mae = float(row[row['Chosen']]) if row['Chosen'] in fc7.columns else 0.0
+                win_sd = float(row['MAE_SD']) if 'MAE_SD' in fc7.columns else sd_lookup.get(str(row['Chosen']), 0.0)
+                mae_chip = f'<span class="chip-tag">MAE {win_mae:.1f} ± {win_sd:.1f}</span>' if win_sd > 0 else f'<span class="chip-tag">MAE {win_mae:.1f}</span>'
 
                 st.markdown(
                     f'<div class="bundle-meta" style="margin: 6px 0 12px 0;">'
                     f'<span class="chip-tag teal">Winner: {escape(str(row["Chosen"]))}</span>'
+                    f'{mae_chip}'
                     f'<span class="chip-tag">MASE {row["MASE"]}</span>'
                     f'<span class="chip-tag">Bias {row["Bias"]:+.1f}</span>'
                     f'<span class="chip-tag">{escape(str(row["Demand type"]))}</span>'
@@ -1637,14 +1711,38 @@ with t4:
                     unsafe_allow_html=True,
                 )
 
-                m_df = pd.DataFrame({'Model': model_cols, 'MAE': [float(row[m]) for m in model_cols]}).sort_values('MAE')
-                fig_m = go.Figure(go.Bar(
+                m_df = pd.DataFrame({
+                    'Model': model_cols,
+                    'MAE': [float(row[m]) for m in model_cols],
+                    'SD': [sd_lookup.get(m, 0.0) for m in model_cols],
+                }).sort_values('MAE')
+                bar_kwargs = dict(
                     x=m_df['MAE'], y=m_df['Model'], orientation='h',
                     marker=dict(color=[TEAL if m == row['Chosen'] else '#cbd5e1' for m in m_df['Model']], cornerradius=5),
-                    hovertemplate='%{y}: %{x:.1f} MAE<extra></extra>',
+                    customdata=m_df['SD'],
+                    hovertemplate='%{y}: %{x:.1f} ± %{customdata:.1f} MAE<extra></extra>',
+                )
+                if m_df['SD'].max() > 0:
+                    bar_kwargs['error_x'] = dict(type='data', array=m_df['SD'], color='#64748b', thickness=1.4, width=3)
+                fig_m = go.Figure(go.Bar(**bar_kwargs))
+                fig_m.add_trace(go.Scatter(
+                    x=m_df['MAE'] + m_df['SD'],
+                    y=m_df['Model'],
+                    mode='text',
+                    text=[f'  {mae:.1f} ± {sd:.1f}' if sd > 0 else f'  {mae:.1f}' for mae, sd in zip(m_df['MAE'], m_df['SD'])],
+                    textposition='middle right',
+                    textfont=dict(color=INK, size=10, family='Inter'),
+                    cliponaxis=False,
+                    showlegend=False,
+                    hoverinfo='skip',
                 ))
-                style_fig(fig_m, height=300, top=8)
-                fig_m.update_layout(xaxis_title='7-Day MAE (units/week)', yaxis=dict(autorange='reversed', showgrid=False))
+                max_m = float((m_df['MAE'] + m_df['SD']).max()) if len(m_df) else 10.0
+                style_fig(fig_m, height=308, top=8, right=92)
+                fig_m.update_layout(
+                    showlegend=False,
+                    xaxis=dict(title='7-Day MAE ± SD (units/week)', range=[0, max(5.0, max_m) * 1.28]),
+                    yaxis=dict(autorange='reversed', showgrid=False),
+                )
                 st.plotly_chart(fig_m, width='stretch', config=PLOT_CONFIG)
                 st.caption(f'Selection note: {row["Why"]}')
 
@@ -1856,15 +1954,37 @@ with t4:
         with st.container(border=True):
             card_header(
                 'Interactive Restock Planner',
-                'Ilagay ang kasalukuyang stock sa "Stock on hand" para makita ang eksaktong bibilhin.'
+                'Piliin ang safety buffer at ilagay ang kasalukuyang stock sa "Stock on hand" para makita ang eksaktong bibilhin.'
                 if tl
-                else 'Edit "Stock on hand" to calculate exact weekly order quantities on the spot.',
+                else 'Choose a safety buffer level or edit "Stock on hand" to recalculate weekly purchasing quantities live.',
             )
             plan_df = restock_df[['Series', 'Model', 'Forecast next 7 days', '80% range', 'Suggested stock (units)']].copy()
             plan_df['Stock on hand'] = restock_df['Stock on hand'].fillna(0).astype(int) if 'Stock on hand' in restock_df.columns else 0
 
+            active_tier = '80% (Standard)'
+            if sens_df is not None and not sens_df.empty:
+                tier_opts = ['70% (Lean)', '80% (Standard)', '90% (High)', '95% (Max Buffer)']
+                avail_tiers = [t for t in tier_opts if t in sens_df['Service_Level'].values]
+                if avail_tiers:
+                    active_tier = st.segmented_control(
+                        'Service-Level Buffer',
+                        avail_tiers,
+                        default='80% (Standard)' if '80% (Standard)' in avail_tiers else avail_tiers[0],
+                    )
+                    t_sub = sens_df[sens_df['Service_Level'] == active_tier].set_index('Series')
+                    plan_df['Suggested stock (units)'] = [
+                        int(t_sub.loc[s, 'Suggested_Stock']) if s in t_sub.index else int(orig)
+                        for s, orig in zip(plan_df['Series'], plan_df['Suggested stock (units)'])
+                    ]
+                    plan_df['80% range'] = [
+                        f'{t_sub.loc[s, "Low_Unit"]:.0f} to {t_sub.loc[s, "High_Unit"]:.0f}' if s in t_sub.index else str(orig)
+                        for s, orig in zip(plan_df['Series'], plan_df['80% range'])
+                    ]
+
+            range_hdr = f'{active_tier.split()[0]} Range'
             plan_cfg = {
                 'Forecast next 7 days': st.column_config.NumberColumn('Forecast (7d)', format='%.1f'),
+                '80% range': st.column_config.TextColumn(range_hdr),
                 'Suggested stock (units)': st.column_config.NumberColumn('Suggested Stock', format='%d units'),
                 'Stock on hand': st.column_config.NumberColumn('Stock on hand', min_value=0, step=1),
             }
@@ -1874,12 +1994,17 @@ with t4:
                 hide_index=True,
                 width='stretch',
                 column_config=plan_cfg,
+                key=f'restock_editor_{active_tier}',
             )
             edited['To order (units)'] = np.maximum(0, edited['Suggested stock (units)'] - edited['Stock on hand']).astype(int)
             edited['Restock soon'] = edited['Forecast next 7 days'] > edited['Stock on hand']
-            order_view = edited[~edited['Series'].str.startswith('TOTAL') & (edited['To order (units)'] > 0)]
+            order_view = edited[~edited['Series'].str.startswith('TOTAL') & (edited['To order (units)'] > 0)].sort_values(
+                ['Restock soon', 'To order (units)'], ascending=[False, False]
+            )
             if len(order_view):
-                st.markdown('**Shopping List (Items Needing Restock)**')
+                tot_order_units = int(order_view['To order (units)'].sum())
+                n_urgent = int(order_view['Restock soon'].sum())
+                st.markdown(f'**Shopping List ({len(order_view)} SKUs to restock · {tot_order_units:,} total units · {n_urgent} urgent)**')
                 order_cfg = {
                     'Suggested stock (units)': st.column_config.NumberColumn('Suggested Stock', format='%d units'),
                     'Stock on hand': st.column_config.NumberColumn('Stock on hand', format='%d units'),
@@ -1889,6 +2014,62 @@ with t4:
                     order_view[['Series', 'Suggested stock (units)', 'Stock on hand', 'To order (units)', 'Restock soon']],
                     width='stretch', hide_index=True, column_config=order_cfg,
                 )
+            else:
+                st.success('All tracked SKUs currently have sufficient shelf stock for the selected service level.')
+
+        if (tune_df is not None and not tune_df.empty) or (sens_df is not None and not sens_df.empty):
+            with st.container(border=True):
+                card_header(
+                    'Validation: Hyperparameter Tuning & Service-Level Sensitivity',
+                    'Grid-search cross-validation across rolling origins and capital vs. stockout trade-off by buffer tier',
+                )
+                val_tabs = []
+                if tune_df is not None and not tune_df.empty:
+                    val_tabs.append('Hyperparameter Grid Search')
+                if sens_df is not None and not sens_df.empty:
+                    val_tabs.append('Service-Level Buffer Curve')
+                v_tabs = st.tabs(val_tabs)
+                v_idx = 0
+                if tune_df is not None and not tune_df.empty:
+                    with v_tabs[v_idx]:
+                        tune_cfg = {
+                            'Default_Mean_MAE': st.column_config.NumberColumn('Default MAE', format='%.2f'),
+                            'Tuned_Mean_MAE': st.column_config.NumberColumn('Best Grid MAE', format='%.2f'),
+                            'Improvement_%': st.column_config.NumberColumn('Change (%)', format='%+.1f%%'),
+                        }
+                        st.dataframe(tune_df, width='stretch', hide_index=True, column_config=tune_cfg)
+                    v_idx += 1
+                if sens_df is not None and not sens_df.empty:
+                    with v_tabs[v_idx]:
+                        sk_sens = sens_df[~sens_df['Series'].str.startswith('TOTAL')].copy()
+                        tier_agg = (
+                            sk_sens.groupby('Service_Level', sort=False)
+                            .agg(Total_Suggested=('Suggested_Stock', 'sum'), Total_To_Order=('To_Order', 'sum'))
+                            .reset_index()
+                        )
+                        fig_sens = go.Figure()
+                        fig_sens.add_trace(go.Bar(
+                            x=tier_agg['Service_Level'], y=tier_agg['Total_Suggested'],
+                            name='Target Shelf Stock (units)',
+                            marker=dict(color=TEAL_SOFT, cornerradius=6),
+                            text=[f'{int(v):,}' for v in tier_agg['Total_Suggested']],
+                            textposition='outside', cliponaxis=False,
+                        ))
+                        fig_sens.add_trace(go.Bar(
+                            x=tier_agg['Service_Level'], y=tier_agg['Total_To_Order'],
+                            name='Net Purchase Order (units)',
+                            marker=dict(color=TEAL, cornerradius=6),
+                            text=[f'{int(v):,}' for v in tier_agg['Total_To_Order']],
+                            textposition='outside', cliponaxis=False,
+                        ))
+                        max_bar = float(tier_agg['Total_Suggested'].max()) if len(tier_agg) else 100.0
+                        style_fig(fig_sens, height=270, top=36, bottom=16)
+                        fig_sens.update_layout(
+                            barmode='group',
+                            yaxis=dict(title='Total Units Across Tracked SKUs', range=[0, max(20.0, max_bar) * 1.2]),
+                            legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1.0),
+                        )
+                        st.plotly_chart(fig_sens, width='stretch', config=PLOT_CONFIG)
 
 
 # ---------------------------------------------------------------------------
@@ -1899,21 +2080,45 @@ with t5:
     restock_md, bundle_md, slow_md = [], [], []
 
     if restock_df is not None:
-        for _, r in restock_df[~restock_df['Series'].str.startswith('TOTAL')].head(6).iterrows():
+        rs_tab = restock_df[~restock_df['Series'].str.startswith('TOTAL')].copy()
+        if 'To order (units)' in rs_tab.columns and 'Restock soon' in rs_tab.columns:
+            rs_tab['_sort_urgent'] = rs_tab['Restock soon'].fillna(False).astype(int)
+            rs_tab = rs_tab[rs_tab['To order (units)'].fillna(0) > 0].sort_values(
+                ['_sort_urgent', 'To order (units)'], ascending=[False, False]
+            )
+        for _, r in rs_tab.head(6).iterrows():
             sug = int(r['Suggested stock (units)'])
             s_name = str(r['Series'])
-            if tl:
-                restock_items.append(
-                    f'<div class="report-item"><div>Mag-stock ng <strong>~{sug} {escape(s_name)}</strong></div>'
-                    f'<div class="report-item-sub">Forecast: {r["Forecast next 7 days"]:.1f} · Range: {escape(str(r["80% range"]))}</div></div>'
-                )
-                restock_md.append(f'- Mag-stock ng **~{sug} {s_name}** ngayong linggo (forecast: {r["Forecast next 7 days"]:.1f}, range: {r["80% range"]}).')
+            has_ord = 'To order (units)' in rs_tab.columns and pd.notna(r.get('To order (units)'))
+            if has_ord:
+                ord_u = int(r['To order (units)'])
+                on_h = int(r['Stock on hand'])
+                urgent_txt = ' · URGENT' if bool(r.get('Restock soon')) else ''
+                if tl:
+                    restock_items.append(
+                        f'<div class="report-item"><div>Bumili ng <strong>+{ord_u} {escape(s_name)}</strong>{escape(urgent_txt)}</div>'
+                        f'<div class="report-item-sub">Target: {sug} · Natira: {on_h} · Forecast: {r["Forecast next 7 days"]:.1f}</div></div>'
+                    )
+                    restock_md.append(f'- Bumili ng **+{ord_u} {s_name}**{urgent_txt} (Target: {sug}, natira sa shelf: {on_h}, forecast: {r["Forecast next 7 days"]:.1f}).')
+                else:
+                    restock_items.append(
+                        f'<div class="report-item"><div>Order <strong>+{ord_u} {escape(s_name)}</strong>{escape(urgent_txt)}</div>'
+                        f'<div class="report-item-sub">Target: {sug} · On hand: {on_h} · Forecast: {r["Forecast next 7 days"]:.1f}</div></div>'
+                    )
+                    restock_md.append(f'- Order **+{ord_u} {s_name}**{urgent_txt} (Target: {sug}, on hand: {on_h}, forecast: {r["Forecast next 7 days"]:.1f}).')
             else:
-                restock_items.append(
-                    f'<div class="report-item"><div>Stock up to <strong>~{sug} {escape(s_name)}</strong></div>'
-                    f'<div class="report-item-sub">Forecast: {r["Forecast next 7 days"]:.1f} · Range: {escape(str(r["80% range"]))}</div></div>'
-                )
-                restock_md.append(f'- Stock up to **~{sug} {s_name}** this week (forecast: {r["Forecast next 7 days"]:.1f}, range: {r["80% range"]}).')
+                if tl:
+                    restock_items.append(
+                        f'<div class="report-item"><div>Mag-stock ng <strong>~{sug} {escape(s_name)}</strong></div>'
+                        f'<div class="report-item-sub">Forecast: {r["Forecast next 7 days"]:.1f} · Range: {escape(str(r["80% range"]))}</div></div>'
+                    )
+                    restock_md.append(f'- Mag-stock ng **~{sug} {s_name}** ngayong linggo (forecast: {r["Forecast next 7 days"]:.1f}, range: {r["80% range"]}).')
+                else:
+                    restock_items.append(
+                        f'<div class="report-item"><div>Stock up to <strong>~{sug} {escape(s_name)}</strong></div>'
+                        f'<div class="report-item-sub">Forecast: {r["Forecast next 7 days"]:.1f} · Range: {escape(str(r["80% range"]))}</div></div>'
+                    )
+                    restock_md.append(f'- Stock up to **~{sug} {s_name}** this week (forecast: {r["Forecast next 7 days"]:.1f}, range: {r["80% range"]}).')
 
     mb_best = pairs_df if pairs_df is not None else rules_df
     if mb_best is not None and len(mb_best):

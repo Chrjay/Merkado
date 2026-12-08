@@ -1,0 +1,15 @@
+antecedents,consequents,support,confidence,lift,baskets,fisher_p,significant
+Nestle All-Purpose Cream,Alaska Condensada,0.015,0.545,12.642,6,0.0,True
+Purefoods Corned Beef,Del Monte Tomato Sauce,0.038,0.882,11.588,15,0.0,True
+Del Monte Spaghetti Sauce - Filipino,Eden Cheese,0.03,0.857,8.887,12,0.0,True
+Del Monte Spaghetti Sauce - Sweet Style,Eden Cheese,0.033,0.722,7.488,13,0.0,True
+Marca Piña Soy Sauce,Marca Piña Vinegar,0.043,0.5,5.324,17,0.0,True
+Del Monte Spaghetti Sauce - Sweet Style,Frabelle Hotdog King Size,0.023,0.5,3.177,9,0.001,True
+Silver Swan / Datu Puti Soy Sauce,Silver Swan / Datu Puti Vinegar,0.145,0.687,2.553,57,0.0,True
+Frabelle Hotdog King Size,UFC Banana Catsup,0.084,0.532,2.383,33,0.0,True
+Frabelle Chicken Franks,UFC Banana Catsup,0.048,0.514,2.299,19,0.0,True
+Jolly Green Peas,UFC Banana Catsup,0.018,0.5,2.239,7,0.019,True
+Eden Cheese,Frabelle Hotdog King Size,0.028,0.289,1.84,11,0.022,True
+Jolly Green Peas,Frabelle Hotdog King Size,0.013,0.357,2.27,5,0.053,False
+Del Monte Tomato Sauce,Silver Swan / Datu Puti Vinegar,0.023,0.3,1.115,9,0.417,False
+Frabelle Chicken Franks,Silver Swan / Datu Puti Soy Sauce,0.02,0.216,1.026,8,0.536,False

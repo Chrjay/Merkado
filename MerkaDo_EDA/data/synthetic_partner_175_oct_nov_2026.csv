@@ -1,0 +1,1543 @@
+Date,Time,Trans_ID,Product,Category,Unit,Qty,UnitPrice,UnitCost,PaymentType,Stockout_Flag,Is_Rainy,Store_Open,Pack_Multiplier
+2026-10-01,06:30:33,S-20261001-063033-0001,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-10-01,06:30:33,S-20261001-063033-0001,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-10-01,06:30:33,S-20261001-063033-0001,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-10-01,08:19:52,S-20261001-081952-0004,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,GCash,0,0,1,1
+2026-10-01,08:19:52,S-20261001-081952-0004,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,GCash,0,0,1,1
+2026-10-01,08:45:17,S-20261001-084517-0003,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,2,27.0,22.08,GCash,0,0,1,1
+2026-10-01,08:45:17,S-20261001-084517-0003,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,GCash,0,0,1,1
+2026-10-01,08:51:58,S-20261001-085158-0002,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,GCash,0,0,1,1
+2026-10-01,08:51:58,S-20261001-085158-0002,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,GCash,0,0,1,1
+2026-10-01,09:23:33,S-20261001-092333-0005,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-10-01,09:23:33,S-20261001-092333-0005,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-10-01,09:23:33,S-20261001-092333-0005,UFC Banana Catsup 550g,Condiments & Sauces,pc,1,60.0,51.76,Cash,0,0,1,1
+2026-10-01,13:24:49,S-20261001-132449-0007,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,3,14.0,11.01,GCash,0,0,1,1
+2026-10-01,13:51:33,S-20261001-135133-0006,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-01,15:28:23,S-20261001-152823-0009,Century Tuna Hot & Spicy Flat,Canned Goods,pc,1,56.0,47.37,Cash,0,0,1,1
+2026-10-01,15:33:11,S-20261001-153311-0008,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-10-01,15:33:11,S-20261001-153311-0008,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-10-01,16:17:26,S-20261001-161726-0010,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,1,38.0,31.28,Cash,0,0,1,1
+2026-10-01,17:00:57,S-20261001-170057-0015,Del Monte Tomato Sauce 200g,Tomato & Pasta Sauces,pc,1,30.0,24.8,GCash,0,0,1,1
+2026-10-01,17:00:57,S-20261001-170057-0015,Del Monte Tomato Paste 150g,Tomato & Pasta Sauces,pc,1,38.0,30.33,GCash,0,0,1,1
+2026-10-01,17:00:57,S-20261001-170057-0015,Purefoods Corned Beef 230g,Canned Goods,pc,1,130.0,110.68,GCash,0,0,1,1
+2026-10-01,17:06:51,S-20261001-170651-0013,Jolly Mushroom Whole Big,Canned Goods,pc,1,70.0,59.43,GCash,0,0,1,1
+2026-10-01,17:13:22,S-20261001-171322-0011,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,GCash,0,0,1,1
+2026-10-01,17:40:21,S-20261001-174021-0014,Jolly Garbanzos Small,Canned Goods,pc,1,38.0,30.66,Cash,0,0,1,1
+2026-10-01,17:43:29,S-20261001-174329-0012,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-10-01,17:43:29,S-20261001-174329-0012,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-10-01,17:43:29,S-20261001-174329-0012,Jolly Green Peas Big,Canned Goods,pc,1,60.0,51.73,Cash,0,0,1,1
+2026-10-01,17:43:29,S-20261001-174329-0012,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-01,18:36:15,S-20261001-183615-0016,Alaska Classic Condensed Big,"Dairy, Milk & Cheese",pc,1,78.0,65.73,Utang,0,0,1,1
+2026-10-01,18:49:15,S-20261001-184915-0017,UFC Banana Catsup 100g,Condiments & Sauces,pc,2,15.0,11.86,Cash,0,0,1,1
+2026-10-01,18:49:15,S-20261001-184915-0017,Cream All-Purpose Flour 200g,Baking Ingredients,pc,2,45.0,36.78,Cash,0,0,1,1
+2026-10-01,20:39:49,S-20261001-203949-0018,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,Cash,0,0,1,1
+2026-10-01,20:39:49,S-20261001-203949-0018,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,Cash,0,0,1,1
+2026-10-01,20:39:49,S-20261001-203949-0018,UFC Spaghetti Sauce 500g,Tomato & Pasta Sauces,pc,1,58.0,52.13,Cash,0,0,1,1
+2026-10-01,20:39:49,S-20261001-203949-0018,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-02,07:06:08,S-20261002-070608-0022,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-10-02,07:06:08,S-20261002-070608-0022,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-10-02,07:06:08,S-20261002-070608-0022,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-02,07:28:23,S-20261002-072823-0023,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,0,1,1
+2026-10-02,07:42:41,S-20261002-074241-0021,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,Cash,0,0,1,1
+2026-10-02,07:44:54,S-20261002-074454-0019,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Utang,0,0,1,1
+2026-10-02,07:44:54,S-20261002-074454-0019,Jolly Green Peas Big,Canned Goods,pc,1,60.0,51.73,Utang,0,0,1,1
+2026-10-02,07:51:56,S-20261002-075156-0020,Cowbell Evap Big,"Dairy, Milk & Cheese",pc,2,35.0,28.69,Cash,0,0,1,1
+2026-10-02,08:06:00,S-20261002-080600-0026,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-10-02,08:07:06,S-20261002-080706-0025,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-10-02,08:07:06,S-20261002-080706-0025,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-02,08:47:23,S-20261002-084723-0024,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,3,10.0,7.88,Cash,0,0,1,1
+2026-10-02,09:20:40,S-20261002-092040-0027,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,0,1,1
+2026-10-02,09:20:40,S-20261002-092040-0027,Eden Cheese 165g,"Dairy, Milk & Cheese",pc,1,62.0,54.06,Cash,0,0,1,1
+2026-10-02,09:20:40,S-20261002-092040-0027,Temple Black Beans,Canned Goods,pc,1,38.0,31.57,Cash,0,0,1,1
+2026-10-02,10:59:47,S-20261002-105947-0028,Jufran Sweet Chili Sauce 330g,Condiments & Sauces,pc,1,65.0,55.58,Cash,0,0,1,1
+2026-10-02,16:38:11,S-20261002-163811-0029,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,Cash,0,0,1,1
+2026-10-02,16:38:11,S-20261002-163811-0029,Del Monte Tomato Paste 150g,Tomato & Pasta Sauces,pc,1,38.0,30.33,Cash,0,0,1,1
+2026-10-02,16:38:11,S-20261002-163811-0029,Purefoods Corned Beef 380g,Canned Goods,pc,1,200.0,173.33,Cash,0,0,1,1
+2026-10-02,18:25:29,S-20261002-182529-0030,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-02,18:35:31,S-20261002-183531-0031,Del Monte Spaghetti Sauce - Filipino 250g,Tomato & Pasta Sauces,pc,1,45.0,38.48,GCash,0,0,1,1
+2026-10-02,18:35:31,S-20261002-183531-0031,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,GCash,0,0,1,1
+2026-10-03,06:16:12,S-20261003-061612-0032,UFC Banana Catsup 320g,Condiments & Sauces,pc,2,32.0,26.15,Cash,0,0,1,1
+2026-10-03,07:04:17,S-20261003-070417-0033,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-10-03,07:16:03,S-20261003-071603-0037,Jolly Garbanzos Big,Canned Goods,pc,1,65.0,56.28,GCash,0,0,1,1
+2026-10-03,07:29:04,S-20261003-072904-0035,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,GCash,0,0,1,1
+2026-10-03,07:29:04,S-20261003-072904-0035,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,GCash,0,0,1,1
+2026-10-03,07:29:04,S-20261003-072904-0035,UFC Banana Catsup 1L,Condiments & Sauces,pc,1,85.0,71.47,GCash,0,0,1,1
+2026-10-03,07:29:04,S-20261003-072904-0035,Jersey Condensada - Buko Pandan,"Dairy, Milk & Cheese",pc,1,65.0,54.6,GCash,0,0,1,1
+2026-10-03,07:29:04,S-20261003-072904-0035,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,3,11.0,8.58,GCash,0,0,1,1
+2026-10-03,07:58:57,S-20261003-075857-0034,Jolly Mushroom Sliced Small,Canned Goods,pc,1,45.0,35.58,GCash,0,0,1,1
+2026-10-03,07:59:13,S-20261003-075913-0036,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,Cash,0,0,1,1
+2026-10-03,07:59:13,S-20261003-075913-0036,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-10-03,08:37:29,S-20261003-083729-0040,Jolly Garbanzos Small,Canned Goods,pc,1,38.0,30.66,Cash,0,0,1,1
+2026-10-03,08:46:15,S-20261003-084615-0038,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,Cash,0,0,1,1
+2026-10-03,08:48:37,S-20261003-084837-0039,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-10-03,08:48:37,S-20261003-084837-0039,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-03,11:05:23,S-20261003-110523-0041,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,1,38.0,32.26,Cash,0,0,1,1
+2026-10-03,11:05:23,S-20261003-110523-0041,Dip Hot Sauce 1L,Condiments & Sauces,pc,1,55.0,47.73,Cash,0,0,1,1
+2026-10-03,11:05:23,S-20261003-110523-0041,Jolly Mushroom Whole Big,Canned Goods,pc,1,70.0,59.43,Cash,0,0,1,1
+2026-10-03,11:24:47,S-20261003-112447-0043,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-03,11:24:47,S-20261003-112447-0043,Daily Quezo 500g,"Dairy, Milk & Cheese",pc,1,120.0,105.58,Cash,0,0,1,1
+2026-10-03,11:24:47,S-20261003-112447-0043,Cowbell Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.69,Cash,0,0,1,1
+2026-10-03,11:38:50,S-20261003-113850-0042,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,1,37.0,30.16,GCash,0,0,1,1
+2026-10-03,11:38:50,S-20261003-113850-0042,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,GCash,0,0,1,1
+2026-10-03,11:52:05,S-20261003-115205-0044,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-10-03,13:37:59,S-20261003-133759-0045,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-10-03,15:11:45,S-20261003-151145-0047,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,0,1,1
+2026-10-03,15:45:11,S-20261003-154511-0046,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,3,13.0,10.06,Cash,0,0,1,1
+2026-10-03,16:31:43,S-20261003-163143-0048,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-10-03,16:31:43,S-20261003-163143-0048,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-10-03,16:52:19,S-20261003-165219-0049,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Utang,0,0,1,1
+2026-10-03,17:21:58,S-20261003-172158-0050,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-10-03,17:23:06,S-20261003-172306-0051,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,3,13.0,10.06,Cash,0,0,1,1
+2026-10-03,19:26:00,S-20261003-192600-0052,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-03,21:08:22,S-20261003-210822-0053,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-04,06:09:23,S-20261004-060923-0055,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,GCash,0,0,1,1
+2026-10-04,06:09:23,S-20261004-060923-0055,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,GCash,0,0,1,1
+2026-10-04,06:24:47,S-20261004-062447-0056,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-10-04,06:25:00,S-20261004-062500-0057,Eden Melt Cheese 200g,"Dairy, Milk & Cheese",pc,1,110.0,95.81,Cash,0,0,1,1
+2026-10-04,06:25:00,S-20261004-062500-0057,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-10-04,06:25:00,S-20261004-062500-0057,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-04,06:39:09,S-20261004-063909-0054,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-10-04,07:07:36,S-20261004-070736-0058,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,GCash,0,0,1,1
+2026-10-04,07:07:36,S-20261004-070736-0058,Doreen Condensada Big,"Dairy, Milk & Cheese",pc,1,115.0,100.07,GCash,0,0,1,1
+2026-10-04,08:36:07,S-20261004-083607-0060,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-04,08:53:50,S-20261004-085350-0059,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,Cash,0,0,1,1
+2026-10-04,08:53:50,S-20261004-085350-0059,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-10-04,08:53:50,S-20261004-085350-0059,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-04,09:03:45,S-20261004-090345-0062,Jolly Cream of Mushroom,Canned Goods,pc,1,98.0,83.74,Cash,0,0,1,1
+2026-10-04,09:37:15,S-20261004-093715-0061,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-04,09:37:15,S-20261004-093715-0061,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-10-04,09:37:15,S-20261004-093715-0061,Cream Cornstarch 70g,Baking Ingredients,pc,2,20.0,16.08,Cash,0,0,1,1
+2026-10-04,10:11:15,S-20261004-101115-0065,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,2,15.0,11.96,Cash,0,0,1,1
+2026-10-04,10:11:15,S-20261004-101115-0065,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.85,Cash,0,0,1,1
+2026-10-04,10:14:07,S-20261004-101407-0064,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-10-04,10:22:51,S-20261004-102251-0063,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-10-04,10:22:51,S-20261004-102251-0063,Bigtime Cheese 200g,"Dairy, Milk & Cheese",pc,1,45.0,36.37,Cash,0,0,1,1
+2026-10-04,10:22:51,S-20261004-102251-0063,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-04,10:25:02,S-20261004-102502-0066,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-04,10:25:02,S-20261004-102502-0066,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-04,10:25:02,S-20261004-102502-0066,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-10-04,10:25:02,S-20261004-102502-0066,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,Cash,0,0,1,1
+2026-10-04,10:25:02,S-20261004-102502-0066,Purefoods Corned Beef 230g,Canned Goods,pc,1,130.0,110.68,Cash,0,0,1,1
+2026-10-04,11:03:52,S-20261004-110352-0068,UFC Sweet Chili Sauce 320g,Condiments & Sauces,pc,1,48.0,41.16,Cash,0,0,1,1
+2026-10-04,11:39:19,S-20261004-113919-0067,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,Cash,0,0,1,1
+2026-10-04,13:47:07,S-20261004-134707-0069,UFC Mushroom Big,Canned Goods,pc,1,60.0,51.11,Utang,0,0,1,1
+2026-10-04,17:06:18,S-20261004-170618-0072,UFC Mushroom Small,Canned Goods,pc,2,40.0,32.06,Cash,0,0,1,1
+2026-10-04,17:33:57,S-20261004-173357-0073,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,GCash,0,0,1,1
+2026-10-04,17:33:57,S-20261004-173357-0073,Jufran Sweet Chili Sauce 330g,Condiments & Sauces,pc,1,65.0,55.58,GCash,0,0,1,1
+2026-10-04,17:33:57,S-20261004-173357-0073,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,GCash,0,0,1,1
+2026-10-04,17:33:57,S-20261004-173357-0073,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,GCash,0,0,1,1
+2026-10-04,17:35:32,S-20261004-173532-0070,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-10-04,17:35:32,S-20261004-173532-0070,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,2,10.0,7.88,Cash,0,0,1,1
+2026-10-04,17:35:32,S-20261004-173532-0070,UFC Banana Catsup 200g,Condiments & Sauces,pc,2,25.0,20.69,Cash,0,0,1,1
+2026-10-04,17:42:40,S-20261004-174240-0071,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Utang,0,0,1,1
+2026-10-04,18:48:12,S-20261004-184812-0074,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-10-04,18:48:12,S-20261004-184812-0074,UFC Banana Catsup 550g,Condiments & Sauces,pc,1,60.0,51.76,Cash,0,0,1,1
+2026-10-04,19:23:59,S-20261004-192359-0075,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,0,1,1
+2026-10-04,19:23:59,S-20261004-192359-0075,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-05,07:44:36,S-20261005-074436-0076,Doreen Condensada Small,"Dairy, Milk & Cheese",pc,1,53.0,45.62,Cash,0,0,1,1
+2026-10-05,07:57:57,S-20261005-075757-0077,Jolly Mushroom Sliced Small,Canned Goods,pc,1,45.0,35.58,Cash,0,0,1,1
+2026-10-05,07:57:57,S-20261005-075757-0077,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-05,13:35:19,S-20261005-133519-0078,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,0,1,1
+2026-10-05,13:43:34,S-20261005-134334-0079,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-10-05,13:43:34,S-20261005-134334-0079,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-10-05,14:17:42,S-20261005-141742-0080,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-10-05,15:00:34,S-20261005-150034-0081,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-05,16:01:25,S-20261005-160125-0082,Alaska Crema 125ml,"Dairy, Milk & Cheese",pc,1,40.0,32.4,Utang,0,0,1,1
+2026-10-05,16:01:25,S-20261005-160125-0082,Daily Quezo 500g,"Dairy, Milk & Cheese",pc,1,120.0,105.58,Utang,0,0,1,1
+2026-10-05,16:41:33,S-20261005-164133-0083,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-10-05,18:24:09,S-20261005-182409-0085,Alpine Evap Small,"Dairy, Milk & Cheese",pc,1,47.0,40.0,Utang,0,0,1,1
+2026-10-05,18:24:09,S-20261005-182409-0085,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Utang,0,0,1,1
+2026-10-05,18:53:26,S-20261005-185326-0084,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-10-05,18:53:26,S-20261005-185326-0084,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-10-05,19:26:05,S-20261005-192605-0086,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,1,45.0,37.24,Cash,0,0,1,1
+2026-10-05,19:26:05,S-20261005-192605-0086,UFC Banana Catsup 100g,Condiments & Sauces,pc,2,15.0,11.86,Cash,0,0,1,1
+2026-10-05,19:26:05,S-20261005-192605-0086,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-10-05,21:42:35,S-20261005-214235-0087,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,1,45.0,37.24,Cash,0,0,1,1
+2026-10-05,21:42:35,S-20261005-214235-0087,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,2,20.0,16.15,Cash,0,0,1,1
+2026-10-05,21:42:35,S-20261005-214235-0087,Nata Small,Sweet Preserves,pc,1,70.0,60.52,Cash,0,0,1,1
+2026-10-06,07:10:25,S-20261006-071025-0088,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Utang,0,0,1,1
+2026-10-06,07:10:25,S-20261006-071025-0088,Jolly Garbanzos Big,Canned Goods,pc,1,65.0,56.28,Utang,0,0,1,1
+2026-10-06,07:10:25,S-20261006-071025-0088,UFC Banana Catsup 100g,Condiments & Sauces,pc,3,15.0,11.86,Utang,0,0,1,1
+2026-10-06,07:23:36,S-20261006-072336-0091,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-10-06,07:50:25,S-20261006-075025-0090,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,GCash,0,0,1,1
+2026-10-06,07:50:25,S-20261006-075025-0090,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,1,37.0,30.16,GCash,0,0,1,1
+2026-10-06,07:55:04,S-20261006-075504-0089,Magnolia All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,70.0,63.27,Cash,0,0,1,1
+2026-10-06,07:55:04,S-20261006-075504-0089,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-10-06,08:54:39,S-20261006-085439-0092,Jolly Cream of Mushroom,Canned Goods,pc,1,98.0,83.74,Cash,0,0,1,1
+2026-10-06,09:57:03,S-20261006-095703-0093,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,Cash,0,0,1,1
+2026-10-06,09:57:03,S-20261006-095703-0093,Temple Black Beans,Canned Goods,pc,1,38.0,31.57,Cash,0,0,1,1
+2026-10-06,11:52:37,S-20261006-115237-0094,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,Cash,0,0,1,1
+2026-10-06,11:55:02,S-20261006-115502-0095,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Utang,0,0,1,1
+2026-10-06,12:08:04,S-20261006-120804-0097,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-10-06,12:50:16,S-20261006-125016-0096,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.58,Cash,0,0,1,1
+2026-10-06,15:14:21,S-20261006-151421-0098,Cream All-Purpose Flour 70g,Baking Ingredients,pc,2,20.0,16.24,Cash,0,0,1,1
+2026-10-06,17:12:46,S-20261006-171246-0100,Del Monte Spaghetti Sauce - Filipino 250g,Tomato & Pasta Sauces,pc,1,45.0,38.48,Cash,0,0,1,1
+2026-10-06,17:12:46,S-20261006-171246-0100,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-10-06,17:12:46,S-20261006-171246-0100,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-10-06,17:59:18,S-20261006-175918-0099,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,Utang,0,0,1,1
+2026-10-06,17:59:18,S-20261006-175918-0099,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,Utang,0,0,1,1
+2026-10-06,18:44:51,S-20261006-184451-0101,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-06,19:37:08,S-20261006-193708-0102,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,2,14.0,11.01,Cash,0,0,1,1
+2026-10-06,19:37:08,S-20261006-193708-0102,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-10-07,07:05:45,S-20261007-070545-0104,Cream Cornstarch 200g,Baking Ingredients,pc,1,35.0,28.89,GCash,0,0,1,1
+2026-10-07,07:05:45,S-20261007-070545-0104,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,GCash,0,0,1,1
+2026-10-07,07:10:28,S-20261007-071028-0106,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,3,13.0,10.06,GCash,0,0,1,1
+2026-10-07,07:10:28,S-20261007-071028-0106,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,GCash,0,0,1,1
+2026-10-07,07:33:32,S-20261007-073332-0103,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,0,1,1
+2026-10-07,07:52:56,S-20261007-075256-0105,UFC Mushroom Small,Canned Goods,pc,1,40.0,32.06,Cash,0,0,1,1
+2026-10-07,08:21:05,S-20261007-082105-0108,UFC Banana Catsup 100g,Condiments & Sauces,pc,2,15.0,11.86,Cash,0,0,1,1
+2026-10-07,08:59:22,S-20261007-085922-0107,Alpine Evap Big,"Dairy, Milk & Cheese",pc,1,75.0,64.71,GCash,0,0,1,1
+2026-10-07,10:13:11,S-20261007-101311-0109,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-10-07,11:19:41,S-20261007-111941-0110,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,GCash,0,0,1,1
+2026-10-07,12:35:36,S-20261007-123536-0111,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-07,12:35:36,S-20261007-123536-0111,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-10-07,12:35:36,S-20261007-123536-0111,Cream All-Purpose Flour 70g,Baking Ingredients,pc,2,20.0,16.24,Cash,0,0,1,1
+2026-10-07,12:39:52,S-20261007-123952-0112,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,Cash,0,0,1,1
+2026-10-07,12:39:52,S-20261007-123952-0112,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-10-07,12:39:52,S-20261007-123952-0112,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,Cash,0,0,1,1
+2026-10-07,15:17:38,S-20261007-151738-0114,Jersey Condensada - Chocolate,"Dairy, Milk & Cheese",pc,1,68.0,57.38,Cash,0,0,1,1
+2026-10-07,15:21:06,S-20261007-152106-0113,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,GCash,0,0,1,1
+2026-10-07,16:10:36,S-20261007-161036-0116,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-10-07,16:10:36,S-20261007-161036-0116,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-07,16:31:35,S-20261007-163135-0117,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-10-07,16:31:35,S-20261007-163135-0117,Silver Swan / Datu Puti Soy Sauce 1L,Condiments & Sauces,pc,1,70.0,60.05,Cash,0,0,1,1
+2026-10-07,16:31:35,S-20261007-163135-0117,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,Cash,0,0,1,1
+2026-10-07,16:43:30,S-20261007-164330-0115,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Utang,0,0,1,1
+2026-10-07,17:16:45,S-20261007-171645-0118,Cowbell Condensada Big,"Dairy, Milk & Cheese",pc,1,48.0,42.0,Cash,0,0,1,1
+2026-10-07,18:17:53,S-20261007-181753-0119,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Utang,0,0,1,1
+2026-10-07,18:23:51,S-20261007-182351-0120,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,3,11.0,8.85,Utang,0,0,1,1
+2026-10-07,19:02:33,S-20261007-190233-0121,Magnolia Quickmelt 200g,"Dairy, Milk & Cheese",pc,1,100.0,86.31,GCash,0,0,1,1
+2026-10-08,07:13:07,S-20261008-071307-0122,UFC Banana Catsup 100g,Condiments & Sauces,pc,3,15.0,11.86,Cash,0,1,1,1
+2026-10-08,07:15:23,S-20261008-071523-0123,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,Cash,0,1,1,1
+2026-10-08,07:15:23,S-20261008-071523-0123,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,1,1,1
+2026-10-08,07:15:23,S-20261008-071523-0123,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Cash,0,1,1,1
+2026-10-08,07:58:46,S-20261008-075846-0124,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,1,1,1
+2026-10-08,08:02:09,S-20261008-080209-0125,UFC Spaghetti Sauce 1kg,Tomato & Pasta Sauces,pc,1,100.0,87.7,Cash,0,1,1,1
+2026-10-08,08:17:22,S-20261008-081722-0127,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Utang,0,1,1,1
+2026-10-08,08:17:22,S-20261008-081722-0127,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,Utang,0,1,1,1
+2026-10-08,08:53:25,S-20261008-085325-0126,Jersey Condensada - Ube,"Dairy, Milk & Cheese",pc,1,65.0,55.88,Cash,0,1,1,1
+2026-10-08,09:46:52,S-20261008-094652-0128,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,2,15.0,11.96,Cash,0,1,1,1
+2026-10-08,09:46:52,S-20261008-094652-0128,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,1,1,1
+2026-10-08,10:17:21,S-20261008-101721-0129,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,1,45.0,37.24,Cash,0,1,1,1
+2026-10-08,11:22:04,S-20261008-112204-0130,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,GCash,0,1,1,1
+2026-10-08,11:22:04,S-20261008-112204-0130,Jolly Garbanzos Small,Canned Goods,pc,1,38.0,30.66,GCash,0,1,1,1
+2026-10-08,13:17:10,S-20261008-131710-0131,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,1,1,1
+2026-10-08,13:17:10,S-20261008-131710-0131,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,1,1,1
+2026-10-08,17:31:07,S-20261008-173107-0132,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,1,1,1
+2026-10-08,17:57:02,S-20261008-175702-0133,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,GCash,0,1,1,1
+2026-10-09,06:10:54,S-20261009-061054-0134,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,3,10.0,7.88,Cash,0,1,1,1
+2026-10-09,06:10:54,S-20261009-061054-0134,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,1,1,1
+2026-10-09,07:14:10,S-20261009-071410-0135,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Cash,0,1,1,1
+2026-10-09,08:18:51,S-20261009-081851-0136,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,2,10.0,7.88,Utang,0,1,1,1
+2026-10-09,10:06:00,S-20261009-100600-0137,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,Cash,0,1,1,1
+2026-10-09,11:33:28,S-20261009-113328-0138,Maling Luncheon Meat Local Chicken,Canned Goods,pc,1,80.0,71.72,GCash,0,1,1,1
+2026-10-09,13:58:52,S-20261009-135852-0139,Cream Cornstarch 400g,Baking Ingredients,pc,1,55.0,45.66,GCash,0,1,1,1
+2026-10-09,16:22:23,S-20261009-162223-0140,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,3,8.0,6.15,Cash,0,1,1,1
+2026-10-09,16:22:23,S-20261009-162223-0140,Magnolia Cheese 180g,"Dairy, Milk & Cheese",pc,1,50.0,42.75,Cash,0,1,1,1
+2026-10-09,17:36:26,S-20261009-173626-0141,Marca Piña Soy Sauce 350ml,Condiments & Sauces,pc,1,28.0,22.98,Cash,0,1,1,1
+2026-10-09,17:36:26,S-20261009-173626-0141,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,1,1,1
+2026-10-09,17:36:26,S-20261009-173626-0141,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,Cash,0,1,1,1
+2026-10-09,18:44:05,S-20261009-184405-0142,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,1,37.0,30.16,Utang,0,1,1,1
+2026-10-09,18:44:05,S-20261009-184405-0142,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,Utang,0,1,1,1
+2026-10-09,18:44:05,S-20261009-184405-0142,UFC Banana Catsup 100g,Condiments & Sauces,pc,2,15.0,11.86,Utang,0,1,1,1
+2026-10-09,19:04:46,S-20261009-190446-0143,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,1,1,1
+2026-10-09,19:04:46,S-20261009-190446-0143,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,3,14.0,11.01,Cash,0,1,1,1
+2026-10-09,19:04:46,S-20261009-190446-0143,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,1,1,1
+2026-10-09,19:47:03,S-20261009-194703-0144,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,1,1,1
+2026-10-10,08:48:51,S-20261010-084851-0145,Daily Quezo 165g,"Dairy, Milk & Cheese",pc,1,45.0,37.21,Cash,0,1,1,1
+2026-10-10,09:54:19,S-20261010-095419-0146,Daily Quezo 165g,"Dairy, Milk & Cheese",pc,1,45.0,37.21,GCash,0,1,1,1
+2026-10-10,10:17:33,S-20261010-101733-0147,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Utang,0,1,1,1
+2026-10-10,12:30:55,S-20261010-123055-0148,Papa Catsup 320g,Condiments & Sauces,pc,1,30.0,24.74,Cash,0,1,1,1
+2026-10-10,12:39:39,S-20261010-123939-0149,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,1,1,1
+2026-10-10,14:49:29,S-20261010-144929-0150,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,GCash,0,1,1,1
+2026-10-10,16:37:39,S-20261010-163739-0151,Cream Cornstarch 200g,Baking Ingredients,pc,1,35.0,28.89,Cash,0,1,1,1
+2026-10-10,17:26:06,S-20261010-172606-0152,UFC Banana Catsup 100g,Condiments & Sauces,pc,2,15.0,11.86,Cash,0,1,1,1
+2026-10-10,17:39:56,S-20261010-173956-0153,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,2,8.0,6.15,Cash,0,1,1,1
+2026-10-10,17:57:39,S-20261010-175739-0154,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Utang,0,1,1,1
+2026-10-10,17:57:39,S-20261010-175739-0154,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,3,11.0,8.58,Utang,0,1,1,1
+2026-10-10,18:00:05,S-20261010-180005-0157,Del Monte Spaghetti Sauce - Filipino 250g,Tomato & Pasta Sauces,pc,1,45.0,38.48,Utang,0,1,1,1
+2026-10-10,18:14:41,S-20261010-181441-0156,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,1,1,1
+2026-10-10,18:14:41,S-20261010-181441-0156,Cream All-Purpose Flour 70g,Baking Ingredients,pc,1,20.0,16.24,Cash,0,1,1,1
+2026-10-10,18:42:31,S-20261010-184231-0155,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,Cash,0,1,1,1
+2026-10-10,20:39:27,S-20261010-203927-0158,Del Monte Tomato Sauce 200g,Tomato & Pasta Sauces,pc,1,30.0,24.8,Utang,0,1,1,1
+2026-10-10,20:39:27,S-20261010-203927-0158,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Utang,0,1,1,1
+2026-10-10,20:39:27,S-20261010-203927-0158,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,Utang,0,1,1,1
+2026-10-10,21:21:40,S-20261010-212140-0159,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.85,Cash,0,1,1,1
+2026-10-10,21:21:40,S-20261010-212140-0159,Century Tuna Hot & Spicy Flat,Canned Goods,pc,1,56.0,47.37,Cash,0,1,1,1
+2026-10-10,21:21:40,S-20261010-212140-0159,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,1,1,1
+2026-10-10,21:21:40,S-20261010-212140-0159,MJB Beef Tapa 1/4kg,Frozen & Processed Meats,pc,1,75.0,65.58,Cash,0,1,1,1
+2026-10-11,06:23:03,S-20261011-062303-0161,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,2,15.0,11.96,Cash,0,0,1,1
+2026-10-11,06:23:03,S-20261011-062303-0161,Hunt's Pork & Beans,Canned Goods,pc,1,65.0,54.64,Cash,0,0,1,1
+2026-10-11,06:23:03,S-20261011-062303-0161,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-10-11,06:23:32,S-20261011-062332-0160,Del Monte Spaghetti Sauce - Filipino 250g,Tomato & Pasta Sauces,pc,1,45.0,38.48,Cash,0,0,1,1
+2026-10-11,06:23:32,S-20261011-062332-0160,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,1,0,1,1
+2026-10-11,07:47:54,S-20261011-074754-0162,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-10-11,08:44:31,S-20261011-084431-0163,Hunt's Pork & Beans,Canned Goods,pc,1,65.0,54.64,Utang,0,0,1,1
+2026-10-11,09:16:34,S-20261011-091634-0164,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Utang,0,0,1,1
+2026-10-11,09:16:34,S-20261011-091634-0164,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Utang,0,0,1,1
+2026-10-11,10:52:00,S-20261011-105200-0166,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,Utang,0,0,1,1
+2026-10-11,10:52:00,S-20261011-105200-0166,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Utang,0,0,1,1
+2026-10-11,10:52:00,S-20261011-105200-0166,Del Monte Tomato Paste 150g,Tomato & Pasta Sauces,pc,1,38.0,30.33,Utang,0,0,1,1
+2026-10-11,10:52:00,S-20261011-105200-0166,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,Utang,0,0,1,1
+2026-10-11,10:56:08,S-20261011-105608-0165,Silver Swan / Datu Puti Vinegar 1L,Condiments & Sauces,pc,1,55.0,47.77,Cash,0,0,1,1
+2026-10-11,10:56:08,S-20261011-105608-0165,Ube Small,Sweet Preserves,pc,1,75.0,65.43,Cash,0,0,1,1
+2026-10-11,11:43:33,S-20261011-114333-0167,Jolly Mushroom Sliced Small,Canned Goods,pc,1,45.0,35.58,GCash,0,0,1,1
+2026-10-11,11:43:33,S-20261011-114333-0167,Cream All-Purpose Flour 70g,Baking Ingredients,pc,1,20.0,16.24,GCash,0,0,1,1
+2026-10-11,13:11:27,S-20261011-131127-0168,Jolly Mushroom Whole Small,Canned Goods,pc,1,48.0,40.16,Utang,0,0,1,1
+2026-10-11,13:11:27,S-20261011-131127-0168,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Utang,0,0,1,1
+2026-10-11,13:52:20,S-20261011-135220-0169,Eden Cheese 165g,"Dairy, Milk & Cheese",pc,1,62.0,54.06,Cash,0,0,1,1
+2026-10-11,14:37:09,S-20261011-143709-0170,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,Cash,0,0,1,1
+2026-10-11,15:25:04,S-20261011-152504-0172,Angel Kremquezo 400ml,"Dairy, Milk & Cheese",pc,1,68.0,58.51,GCash,0,0,1,1
+2026-10-11,15:25:21,S-20261011-152521-0171,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Utang,0,0,1,1
+2026-10-11,17:07:48,S-20261011-170748-0173,Marca Piña Cane Vinegar 350ml,Condiments & Sauces,pc,1,25.0,20.52,Cash,0,0,1,1
+2026-10-11,17:07:48,S-20261011-170748-0173,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-10-11,17:10:01,S-20261011-171001-0175,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-11,17:51:53,S-20261011-175153-0174,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,Cash,0,0,1,1
+2026-10-11,17:51:53,S-20261011-175153-0174,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,0,1,1
+2026-10-11,18:12:51,S-20261011-181251-0176,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,3,8.0,6.15,Cash,0,0,1,1
+2026-10-11,19:04:11,S-20261011-190411-0178,UFC Banana Catsup 200g,Condiments & Sauces,pc,2,25.0,20.69,Cash,0,0,1,1
+2026-10-11,19:13:57,S-20261011-191357-0177,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,Cash,0,0,1,1
+2026-10-11,20:38:46,S-20261011-203846-0179,Eden Cheese 165g,"Dairy, Milk & Cheese",pc,1,62.0,54.06,Cash,0,0,1,1
+2026-10-11,21:56:15,S-20261011-215615-0180,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,Utang,0,0,1,1
+2026-10-12,06:29:29,S-20261012-062929-0181,Cream Cornstarch 70g,Baking Ingredients,pc,2,20.0,16.08,Cash,0,0,1,1
+2026-10-12,06:29:29,S-20261012-062929-0181,Mang Tomas All-Around Sarsa 330g,Condiments & Sauces,pc,1,48.0,41.15,Cash,0,0,1,1
+2026-10-12,06:29:29,S-20261012-062929-0181,Papa Catsup 320g,Condiments & Sauces,pc,1,30.0,24.74,Cash,0,0,1,1
+2026-10-12,06:29:29,S-20261012-062929-0181,Nata Small,Sweet Preserves,pc,1,70.0,60.52,Cash,0,0,1,1
+2026-10-12,07:23:17,S-20261012-072317-0182,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-10-12,07:40:44,S-20261012-074044-0183,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Utang,0,0,1,1
+2026-10-12,07:54:27,S-20261012-075427-0184,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Utang,0,0,1,1
+2026-10-12,09:45:09,S-20261012-094509-0185,Datu Puti / Lorins Patis 350ml,Condiments & Sauces,pc,1,35.0,28.25,GCash,0,0,1,1
+2026-10-12,14:58:46,S-20261012-145846-0186,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Utang,0,0,1,1
+2026-10-12,14:58:46,S-20261012-145846-0186,Cream Cornstarch 400g,Baking Ingredients,pc,1,55.0,45.66,Utang,0,0,1,1
+2026-10-12,16:06:09,S-20261012-160609-0187,Cream Cornstarch 200g,Baking Ingredients,pc,1,35.0,28.89,Cash,0,0,1,1
+2026-10-12,16:06:09,S-20261012-160609-0187,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,Cash,0,0,1,1
+2026-10-12,17:42:41,S-20261012-174241-0188,Cream Cornstarch 200g,Baking Ingredients,pc,2,35.0,28.89,Utang,0,0,1,1
+2026-10-12,18:05:52,S-20261012-180552-0189,Nata Small,Sweet Preserves,pc,1,70.0,60.52,Cash,0,0,1,1
+2026-10-12,21:47:35,S-20261012-214735-0190,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,Cash,0,0,1,1
+2026-10-12,21:47:35,S-20261012-214735-0190,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-10-12,21:47:35,S-20261012-214735-0190,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-10-13,08:20:39,S-20261013-082039-0191,Alaska Evaporada Small,"Dairy, Milk & Cheese",pc,1,23.0,19.19,Utang,0,0,1,1
+2026-10-13,10:05:21,S-20261013-100521-0192,Marca Piña Soy Sauce 350ml,Condiments & Sauces,pc,1,28.0,22.98,Cash,0,0,1,1
+2026-10-13,11:33:36,S-20261013-113336-0193,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,1,38.0,32.26,Utang,0,0,1,1
+2026-10-13,11:33:36,S-20261013-113336-0193,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,2,8.0,6.15,Utang,0,0,1,1
+2026-10-13,13:44:22,S-20261013-134422-0194,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,0,1,1
+2026-10-13,15:20:32,S-20261013-152032-0195,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-10-13,15:20:32,S-20261013-152032-0195,UFC Banana Catsup 320g,Condiments & Sauces,pc,2,32.0,26.15,Cash,0,0,1,1
+2026-10-13,16:09:48,S-20261013-160948-0196,OK Cheese 200g,"Dairy, Milk & Cheese",pc,1,55.0,47.91,GCash,0,0,1,1
+2026-10-13,18:38:50,S-20261013-183850-0199,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,GCash,0,0,1,1
+2026-10-13,18:38:50,S-20261013-183850-0199,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,GCash,0,0,1,1
+2026-10-13,18:42:07,S-20261013-184207-0197,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Utang,0,0,1,1
+2026-10-13,18:42:07,S-20261013-184207-0197,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Utang,0,0,1,1
+2026-10-13,18:47:16,S-20261013-184716-0198,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,GCash,0,0,1,1
+2026-10-14,07:04:45,S-20261014-070445-0202,Century Tuna Hot & Spicy Flat,Canned Goods,pc,1,56.0,47.37,Cash,0,0,1,1
+2026-10-14,07:49:12,S-20261014-074912-0201,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,GCash,0,0,1,1
+2026-10-14,07:49:12,S-20261014-074912-0201,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,GCash,0,0,1,1
+2026-10-14,07:49:12,S-20261014-074912-0201,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,GCash,0,0,1,1
+2026-10-14,07:55:43,S-20261014-075543-0200,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,Cash,0,0,1,1
+2026-10-14,07:55:43,S-20261014-075543-0200,Papa Catsup 320g,Condiments & Sauces,pc,2,30.0,24.74,Cash,0,0,1,1
+2026-10-14,07:55:43,S-20261014-075543-0200,Del Monte Tomato Paste 150g,Tomato & Pasta Sauces,pc,1,38.0,30.33,Cash,0,0,1,1
+2026-10-14,08:19:32,S-20261014-081932-0203,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,2,18.0,15.15,Cash,0,0,1,1
+2026-10-14,09:17:31,S-20261014-091731-0204,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,2,10.0,7.88,Cash,0,0,1,1
+2026-10-14,09:17:31,S-20261014-091731-0204,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-14,10:11:46,S-20261014-101146-0205,Temple Black Beans,Canned Goods,pc,1,38.0,31.57,Utang,0,0,1,1
+2026-10-14,10:43:09,S-20261014-104309-0206,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-14,10:43:09,S-20261014-104309-0206,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,1,37.0,30.16,Cash,0,0,1,1
+2026-10-14,11:05:17,S-20261014-110517-0207,Alpine Evap Small,"Dairy, Milk & Cheese",pc,1,47.0,40.0,Cash,0,0,1,1
+2026-10-14,12:35:12,S-20261014-123512-0208,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,1,38.0,31.28,Cash,0,0,1,1
+2026-10-14,14:48:09,S-20261014-144809-0209,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-10-14,16:32:11,S-20261014-163211-0210,Cream All-Purpose Flour 70g,Baking Ingredients,pc,1,20.0,16.24,Cash,0,0,1,1
+2026-10-14,16:43:34,S-20261014-164334-0211,Papa Catsup 320g,Condiments & Sauces,pc,1,30.0,24.74,Cash,0,0,1,1
+2026-10-14,16:43:34,S-20261014-164334-0211,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-14,17:07:58,S-20261014-170758-0212,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-10-14,17:07:58,S-20261014-170758-0212,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-10-14,19:50:34,S-20261014-195034-0213,Beans Small,Sweet Preserves,pc,1,75.0,64.06,Cash,0,0,1,1
+2026-10-14,19:50:34,S-20261014-195034-0213,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-10-14,19:50:34,S-20261014-195034-0213,Alaska Evaporada Small,"Dairy, Milk & Cheese",pc,1,23.0,19.19,Cash,0,0,1,1
+2026-10-14,19:50:34,S-20261014-195034-0213,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-14,20:45:01,S-20261014-204501-0214,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,Cash,0,0,1,1
+2026-10-14,21:36:17,S-20261014-213617-0215,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,Cash,0,0,1,1
+2026-10-14,21:36:17,S-20261014-213617-0215,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Cash,0,0,1,1
+2026-10-15,09:00:15,S-20261015-090015-0216,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,2,23.0,18.57,Cash,0,0,1,1
+2026-10-15,09:00:15,S-20261015-090015-0216,Temple Black Beans,Canned Goods,pc,1,38.0,31.57,Cash,0,0,1,1
+2026-10-15,09:00:15,S-20261015-090015-0216,UFC Sweet Chili Sauce 320g,Condiments & Sauces,pc,1,48.0,41.16,Cash,0,0,1,1
+2026-10-15,12:16:53,S-20261015-121653-0217,Silver Swan / Datu Puti Vinegar 1L,Condiments & Sauces,pc,1,55.0,47.77,Cash,0,0,1,1
+2026-10-15,12:43:09,S-20261015-124309-0218,Ube Big,Sweet Preserves,pc,1,140.0,120.62,Cash,0,0,1,1
+2026-10-15,12:43:09,S-20261015-124309-0218,Del Monte Tomato Sauce 200g,Tomato & Pasta Sauces,pc,1,30.0,24.8,Cash,0,0,1,1
+2026-10-15,12:43:09,S-20261015-124309-0218,Purefoods Corned Beef 230g,Canned Goods,pc,1,130.0,110.68,Cash,0,0,1,1
+2026-10-15,13:30:38,S-20261015-133038-0219,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,GCash,0,0,1,1
+2026-10-15,13:38:18,S-20261015-133818-0221,Alaska Crema 125ml,"Dairy, Milk & Cheese",pc,1,40.0,32.4,Cash,0,0,1,1
+2026-10-15,13:54:31,S-20261015-135431-0220,Maling Luncheon Meat Local Chicken,Canned Goods,pc,1,80.0,71.72,GCash,0,0,1,1
+2026-10-15,14:38:01,S-20261015-143801-0222,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,1,45.0,37.24,GCash,0,0,1,1
+2026-10-15,16:11:43,S-20261015-161143-0223,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,GCash,0,0,1,1
+2026-10-15,19:16:33,S-20261015-191633-0224,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,GCash,0,0,1,1
+2026-10-15,19:16:33,S-20261015-191633-0224,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,GCash,0,0,1,1
+2026-10-16,06:18:42,S-20261016-061842-0225,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,GCash,0,0,1,1
+2026-10-16,06:18:42,S-20261016-061842-0225,Cream Cornstarch 200g,Baking Ingredients,pc,1,35.0,28.89,GCash,0,0,1,1
+2026-10-16,06:18:42,S-20261016-061842-0225,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,GCash,0,0,1,1
+2026-10-16,06:49:31,S-20261016-064931-0226,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-16,06:49:31,S-20261016-064931-0226,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,0,1,1
+2026-10-16,06:51:47,S-20261016-065147-0227,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,GCash,0,0,1,1
+2026-10-16,07:02:55,S-20261016-070255-0231,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-16,07:02:55,S-20261016-070255-0231,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,1,38.0,32.26,Cash,0,0,1,1
+2026-10-16,07:09:15,S-20261016-070915-0228,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,1,38.0,32.26,GCash,0,0,1,1
+2026-10-16,07:10:41,S-20261016-071041-0230,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-10-16,07:10:41,S-20261016-071041-0230,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Cash,0,0,1,1
+2026-10-16,07:31:18,S-20261016-073118-0229,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-10-16,08:02:14,S-20261016-080214-0232,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,2,15.0,11.96,Cash,0,0,1,1
+2026-10-16,08:02:14,S-20261016-080214-0232,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-10-16,08:02:14,S-20261016-080214-0232,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,Cash,0,0,1,1
+2026-10-16,09:06:35,S-20261016-090635-0233,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,1,0,1,1
+2026-10-16,09:06:35,S-20261016-090635-0233,Jolly Green Peas Big,Canned Goods,pc,1,60.0,51.73,Cash,0,0,1,1
+2026-10-16,09:22:55,S-20261016-092255-0234,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.85,Cash,0,0,1,1
+2026-10-16,11:12:00,S-20261016-111200-0237,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,2,18.0,14.26,GCash,0,0,1,1
+2026-10-16,11:44:37,S-20261016-114437-0235,Datu Puti / Lorins Patis 350ml,Condiments & Sauces,pc,1,35.0,28.25,Cash,0,0,1,1
+2026-10-16,11:51:39,S-20261016-115139-0236,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,2,15.0,11.96,Cash,0,0,1,1
+2026-10-16,11:51:39,S-20261016-115139-0236,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.85,Cash,0,0,1,1
+2026-10-16,12:29:51,S-20261016-122951-0238,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-10-16,12:29:51,S-20261016-122951-0238,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,1,0,1,1
+2026-10-16,12:29:51,S-20261016-122951-0238,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-16,12:45:02,S-20261016-124502-0239,Angel Kremquezo 400ml,"Dairy, Milk & Cheese",pc,1,68.0,58.51,GCash,0,0,1,1
+2026-10-16,13:39:29,S-20261016-133929-0240,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.58,Cash,0,0,1,1
+2026-10-16,13:39:29,S-20261016-133929-0240,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,2,18.0,15.15,Cash,0,0,1,1
+2026-10-16,13:39:29,S-20261016-133929-0240,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,Cash,0,0,1,1
+2026-10-16,13:39:29,S-20261016-133929-0240,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Cash,0,0,1,1
+2026-10-16,14:35:32,S-20261016-143532-0241,UFC Mushroom Small,Canned Goods,pc,1,40.0,32.06,Cash,0,0,1,1
+2026-10-16,14:35:32,S-20261016-143532-0241,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,2,18.0,15.15,Cash,0,0,1,1
+2026-10-16,15:00:19,S-20261016-150019-0242,Alaska Classic Condensed Small,"Dairy, Milk & Cheese",pc,1,50.0,43.64,GCash,0,0,1,1
+2026-10-16,15:00:19,S-20261016-150019-0242,Magnolia Cheese 180g,"Dairy, Milk & Cheese",pc,1,50.0,42.75,GCash,0,0,1,1
+2026-10-16,15:44:32,S-20261016-154432-0243,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,GCash,0,0,1,1
+2026-10-16,16:02:33,S-20261016-160233-0245,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,0,1,1
+2026-10-16,16:25:07,S-20261016-162507-0244,UFC Banana Catsup 200g,Condiments & Sauces,pc,2,25.0,20.69,Cash,0,0,1,1
+2026-10-16,17:15:25,S-20261016-171525-0247,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-10-16,17:51:15,S-20261016-175115-0246,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-16,18:19:55,S-20261016-181955-0249,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-10-16,18:19:55,S-20261016-181955-0249,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,Cash,0,0,1,1
+2026-10-16,18:30:35,S-20261016-183035-0250,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,GCash,0,0,1,1
+2026-10-16,18:48:47,S-20261016-184847-0248,Century Tuna Flakes in Oil 425g,Canned Goods,pc,1,115.0,98.33,Cash,0,0,1,1
+2026-10-17,07:10:51,S-20261017-071051-0251,Alaska Classic Evap Big,"Dairy, Milk & Cheese",pc,1,62.0,54.37,Cash,0,0,1,1
+2026-10-17,07:13:35,S-20261017-071335-0253,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,2,14.0,11.01,GCash,0,0,1,1
+2026-10-17,07:13:35,S-20261017-071335-0253,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,GCash,1,0,1,1
+2026-10-17,07:13:35,S-20261017-071335-0253,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,GCash,0,0,1,1
+2026-10-17,07:36:57,S-20261017-073657-0254,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,Utang,0,0,1,1
+2026-10-17,07:36:57,S-20261017-073657-0254,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Utang,0,0,1,1
+2026-10-17,07:47:15,S-20261017-074715-0252,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,1,0,1,1
+2026-10-17,08:47:57,S-20261017-084757-0255,Alpine Evap Small,"Dairy, Milk & Cheese",pc,1,47.0,40.0,Cash,0,0,1,1
+2026-10-17,09:50:45,S-20261017-095045-0256,UFC Banana Catsup 550g,Condiments & Sauces,pc,1,60.0,51.76,GCash,0,0,1,1
+2026-10-17,10:48:40,S-20261017-104840-0257,Papa Catsup 1L,Condiments & Sauces,pc,1,75.0,63.13,Utang,0,0,1,1
+2026-10-17,11:56:49,S-20261017-115649-0258,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-10-17,12:28:23,S-20261017-122823-0259,Silver Swan / Datu Puti Soy Sauce 1L,Condiments & Sauces,pc,1,70.0,60.05,GCash,0,0,1,1
+2026-10-17,12:28:23,S-20261017-122823-0259,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,GCash,0,0,1,1
+2026-10-17,13:47:45,S-20261017-134745-0260,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Cash,0,0,1,1
+2026-10-17,13:47:45,S-20261017-134745-0260,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,2,37.0,30.16,Cash,0,0,1,1
+2026-10-17,14:35:49,S-20261017-143549-0261,Hunt's Pork & Beans,Canned Goods,pc,1,65.0,54.64,Cash,0,0,1,1
+2026-10-17,15:19:51,S-20261017-151951-0262,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,0,1,1
+2026-10-17,17:16:02,S-20261017-171602-0265,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,0,1,1
+2026-10-17,17:20:18,S-20261017-172018-0264,Alaska Evaporada Small,"Dairy, Milk & Cheese",pc,1,23.0,19.19,Cash,0,0,1,1
+2026-10-17,17:20:18,S-20261017-172018-0264,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,2,22.0,17.42,Cash,0,0,1,1
+2026-10-17,17:20:18,S-20261017-172018-0264,Del Monte Spaghetti Sauce - Italian 500g,Tomato & Pasta Sauces,pc,1,80.0,67.36,Cash,0,0,1,1
+2026-10-17,17:28:55,S-20261017-172855-0263,Del Monte Tomato Paste 150g,Tomato & Pasta Sauces,pc,2,38.0,30.33,Cash,0,0,1,1
+2026-10-17,17:28:55,S-20261017-172855-0263,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,0,1,1
+2026-10-17,17:28:55,S-20261017-172855-0263,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-17,17:50:32,S-20261017-175032-0267,Jolly Mushroom Whole 100g,Canned Goods,pc,2,20.0,16.4,Cash,0,0,1,1
+2026-10-17,17:50:32,S-20261017-175032-0267,Eden Cheese 165g,"Dairy, Milk & Cheese",pc,1,62.0,54.06,Cash,0,0,1,1
+2026-10-17,17:50:42,S-20261017-175042-0266,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,2,38.0,30.85,Cash,0,0,1,1
+2026-10-17,18:04:37,S-20261017-180437-0268,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,GCash,0,0,1,1
+2026-10-18,08:00:00,,,,,0,,,,0,0,0,1
+2026-10-19,08:15:54,S-20261019-081554-0269,Daily Quezo 165g,"Dairy, Milk & Cheese",pc,1,45.0,37.21,GCash,0,0,1,1
+2026-10-19,09:16:01,S-20261019-091601-0270,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Cash,0,0,1,1
+2026-10-19,09:49:56,S-20261019-094956-0271,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,Cash,0,0,1,1
+2026-10-19,09:49:56,S-20261019-094956-0271,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-10-19,09:49:56,S-20261019-094956-0271,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-10-19,10:31:04,S-20261019-103104-0272,Cowbell Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.69,Utang,0,0,1,1
+2026-10-19,11:27:06,S-20261019-112706-0274,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-10-19,11:46:53,S-20261019-114653-0273,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Cash,0,0,1,1
+2026-10-19,13:45:27,S-20261019-134527-0275,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,3,13.0,10.06,Cash,0,0,1,1
+2026-10-19,13:45:27,S-20261019-134527-0275,UFC Banana Catsup 100g,Condiments & Sauces,pc,3,15.0,11.86,Cash,0,0,1,1
+2026-10-19,13:58:12,S-20261019-135812-0276,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-10-19,13:58:12,S-20261019-135812-0276,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-19,14:40:19,S-20261019-144019-0277,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-10-19,17:16:00,S-20261019-171600-0278,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-10-19,17:16:00,S-20261019-171600-0278,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,0,1,1
+2026-10-19,18:08:55,S-20261019-180855-0279,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,2,13.0,10.08,Cash,0,0,1,1
+2026-10-19,18:08:55,S-20261019-180855-0279,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-10-19,18:08:55,S-20261019-180855-0279,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-10-19,19:15:14,S-20261019-191514-0281,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-10-19,19:15:14,S-20261019-191514-0281,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-19,19:44:26,S-20261019-194426-0280,Del Monte Spaghetti Sauce - Sweet Style 900g,Tomato & Pasta Sauces,pc,1,110.0,96.67,Cash,0,0,1,1
+2026-10-19,19:44:26,S-20261019-194426-0280,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-10-19,19:44:26,S-20261019-194426-0280,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-10-19,20:18:15,S-20261019-201815-0282,Cream All-Purpose Flour 70g,Baking Ingredients,pc,1,20.0,16.24,Cash,0,0,1,1
+2026-10-19,20:18:15,S-20261019-201815-0282,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-19,20:18:15,S-20261019-201815-0282,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-10-19,20:18:15,S-20261019-201815-0282,Del Monte Spaghetti Sauce - Filipino 500g,Tomato & Pasta Sauces,pc,1,80.0,67.67,Cash,0,0,1,1
+2026-10-19,20:18:15,S-20261019-201815-0282,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-10-19,21:58:50,S-20261019-215850-0283,UFC Mushroom Big,Canned Goods,pc,1,60.0,51.11,Cash,0,0,1,1
+2026-10-20,10:14:42,S-20261020-101442-0285,Bigtime Cheese 200g,"Dairy, Milk & Cheese",pc,1,45.0,36.37,Cash,0,1,1,1
+2026-10-20,10:52:52,S-20261020-105252-0284,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,GCash,0,1,1,1
+2026-10-20,11:34:08,S-20261020-113408-0286,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,1,1,1
+2026-10-20,11:51:18,S-20261020-115118-0287,Alaska Condensada Big,"Dairy, Milk & Cheese",pc,1,64.0,54.93,Cash,0,1,1,1
+2026-10-20,13:25:01,S-20261020-132501-0288,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,1,1,1
+2026-10-20,13:25:01,S-20261020-132501-0288,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,Cash,0,1,1,1
+2026-10-20,13:25:01,S-20261020-132501-0288,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,1,1,1
+2026-10-20,13:28:54,S-20261020-132854-0289,Del Monte Spaghetti Sauce - Sweet Style 500g,Tomato & Pasta Sauces,pc,1,80.0,68.04,GCash,0,1,1,1
+2026-10-20,13:28:54,S-20261020-132854-0289,Eden Cheese 165g,"Dairy, Milk & Cheese",pc,1,62.0,54.06,GCash,0,1,1,1
+2026-10-20,13:28:54,S-20261020-132854-0289,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,GCash,0,1,1,1
+2026-10-20,16:04:29,S-20261020-160429-0292,Mang Tomas All-Around Sarsa 1kg,Condiments & Sauces,pc,1,95.0,82.67,Cash,0,1,1,1
+2026-10-20,16:25:03,S-20261020-162503-0291,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,Utang,0,1,1,1
+2026-10-20,16:27:55,S-20261020-162755-0293,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,1,1,1
+2026-10-20,16:27:55,S-20261020-162755-0293,OK Cheese 200g,"Dairy, Milk & Cheese",pc,1,55.0,47.91,Cash,0,1,1,1
+2026-10-20,16:56:33,S-20261020-165633-0290,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,Utang,0,1,1,1
+2026-10-20,18:15:40,S-20261020-181540-0294,Dip Hot Sauce 1L,Condiments & Sauces,pc,1,55.0,47.73,Cash,0,1,1,1
+2026-10-20,18:15:40,S-20261020-181540-0294,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,1,1,1
+2026-10-20,18:15:40,S-20261020-181540-0294,Del Monte Tomato Paste 150g,Tomato & Pasta Sauces,pc,1,38.0,30.33,Cash,0,1,1,1
+2026-10-20,18:49:31,S-20261020-184931-0295,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,Cash,0,1,1,1
+2026-10-20,18:49:31,S-20261020-184931-0295,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,1,1,1
+2026-10-21,06:37:14,S-20261021-063714-0296,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Utang,0,1,1,1
+2026-10-21,07:14:09,S-20261021-071409-0297,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,2,45.0,37.06,GCash,0,1,1,1
+2026-10-21,07:14:09,S-20261021-071409-0297,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,GCash,0,1,1,1
+2026-10-21,08:20:31,S-20261021-082031-0298,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,3,13.0,10.06,Cash,0,1,1,1
+2026-10-21,08:29:37,S-20261021-082937-0299,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,1,1,1
+2026-10-21,08:29:37,S-20261021-082937-0299,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,1,1,1
+2026-10-21,12:14:01,S-20261021-121401-0300,Marca Piña Cane Vinegar 350ml,Condiments & Sauces,pc,2,25.0,20.52,Cash,0,1,1,1
+2026-10-21,15:28:56,S-20261021-152856-0301,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,GCash,0,1,1,1
+2026-10-21,15:28:56,S-20261021-152856-0301,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,GCash,0,1,1,1
+2026-10-21,15:28:56,S-20261021-152856-0301,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,GCash,0,1,1,1
+2026-10-21,15:28:56,S-20261021-152856-0301,Eden Cheese 165g,"Dairy, Milk & Cheese",pc,1,62.0,54.06,GCash,0,1,1,1
+2026-10-21,16:52:00,S-20261021-165200-0303,Datu Puti / Lorins Patis 350ml,Condiments & Sauces,pc,1,35.0,28.25,GCash,0,1,1,1
+2026-10-21,16:55:30,S-20261021-165530-0302,Ube Small,Sweet Preserves,pc,1,75.0,65.43,Cash,0,1,1,1
+2026-10-21,18:03:42,S-20261021-180342-0304,Century Tuna Hot & Spicy Flat,Canned Goods,pc,1,56.0,47.37,GCash,0,1,1,1
+2026-10-21,19:13:19,S-20261021-191319-0305,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,GCash,0,1,1,1
+2026-10-21,19:13:19,S-20261021-191319-0305,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,GCash,0,1,1,1
+2026-10-21,19:13:19,S-20261021-191319-0305,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,GCash,0,1,1,1
+2026-10-21,20:35:06,S-20261021-203506-0306,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,1,1,1
+2026-10-21,20:35:06,S-20261021-203506-0306,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,2,27.0,22.08,Cash,0,1,1,1
+2026-10-21,20:35:06,S-20261021-203506-0306,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,1,1,1
+2026-10-22,06:15:37,S-20261022-061537-0307,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,3,14.0,11.01,Cash,0,1,1,1
+2026-10-22,06:45:02,S-20261022-064502-0308,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,1,1,1
+2026-10-22,06:45:02,S-20261022-064502-0308,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,1,1,1
+2026-10-22,06:45:02,S-20261022-064502-0308,UFC Banana Catsup 550g,Condiments & Sauces,pc,1,60.0,51.76,Cash,0,1,1,1
+2026-10-22,06:45:02,S-20261022-064502-0308,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,1,1,1
+2026-10-22,08:19:27,S-20261022-081927-0309,Marca Piña Cane Vinegar 350ml,Condiments & Sauces,pc,1,25.0,20.52,GCash,0,1,1,1
+2026-10-22,09:37:36,S-20261022-093736-0310,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,GCash,0,1,1,1
+2026-10-22,12:10:04,S-20261022-121004-0311,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,2,27.0,22.08,Cash,0,1,1,1
+2026-10-22,12:10:04,S-20261022-121004-0311,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,2,22.0,17.94,Cash,0,1,1,1
+2026-10-22,12:36:56,S-20261022-123656-0312,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,1,1,1
+2026-10-22,12:37:53,S-20261022-123753-0313,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,1,1,1
+2026-10-22,13:51:14,S-20261022-135114-0314,Jolly Garbanzos Big,Canned Goods,pc,1,65.0,56.28,Cash,0,1,1,1
+2026-10-22,15:14:14,S-20261022-151414-0315,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,1,1,1
+2026-10-22,15:14:14,S-20261022-151414-0315,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,1,1,1
+2026-10-22,15:14:14,S-20261022-151414-0315,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,Cash,0,1,1,1
+2026-10-22,15:14:14,S-20261022-151414-0315,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,1,1,1
+2026-10-22,16:30:37,S-20261022-163037-0316,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,GCash,0,1,1,1
+2026-10-22,16:30:37,S-20261022-163037-0316,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,GCash,0,1,1,1
+2026-10-22,17:56:04,S-20261022-175604-0317,Del Monte Spaghetti Sauce - Filipino 250g,Tomato & Pasta Sauces,pc,1,45.0,38.48,GCash,0,1,1,1
+2026-10-22,17:56:04,S-20261022-175604-0317,Jolly Mushroom Sliced Big,Canned Goods,pc,1,65.0,55.66,GCash,0,1,1,1
+2026-10-22,20:30:58,S-20261022-203058-0318,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,GCash,0,1,1,1
+2026-10-22,21:51:47,S-20261022-215147-0319,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,GCash,0,1,1,1
+2026-10-22,21:51:47,S-20261022-215147-0319,Jolly Garbanzos Small,Canned Goods,pc,1,38.0,30.66,GCash,0,1,1,1
+2026-10-22,21:51:47,S-20261022-215147-0319,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,GCash,0,1,1,1
+2026-10-22,21:51:47,S-20261022-215147-0319,Papa Catsup 320g,Condiments & Sauces,pc,1,30.0,24.74,GCash,0,1,1,1
+2026-10-22,21:51:47,S-20261022-215147-0319,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,3,11.0,8.85,GCash,0,1,1,1
+2026-10-23,06:06:38,S-20261023-060638-0322,Cowbell Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.69,Cash,0,0,1,1
+2026-10-23,06:06:38,S-20261023-060638-0322,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-10-23,06:16:04,S-20261023-061604-0321,Cowbell Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.69,Cash,0,0,1,1
+2026-10-23,06:16:04,S-20261023-061604-0321,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-10-23,06:55:49,S-20261023-065549-0320,Century Tuna Hot & Spicy Small,Canned Goods,pc,1,43.0,35.46,Cash,0,0,1,1
+2026-10-23,08:01:03,S-20261023-080103-0324,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-23,08:01:03,S-20261023-080103-0324,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-10-23,08:09:18,S-20261023-080918-0325,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,1,45.0,37.24,Cash,0,0,1,1
+2026-10-23,08:22:41,S-20261023-082241-0323,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,Cash,0,0,1,1
+2026-10-23,09:54:47,S-20261023-095447-0326,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-10-23,11:39:37,S-20261023-113937-0328,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-23,11:54:51,S-20261023-115451-0327,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,2,10.0,7.88,Cash,0,0,1,1
+2026-10-23,14:46:06,S-20261023-144606-0329,Jolly Garbanzos Small,Canned Goods,pc,1,38.0,30.66,Cash,0,0,1,1
+2026-10-23,18:04:59,S-20261023-180459-0331,UFC Banana Catsup 550g,Condiments & Sauces,pc,1,60.0,51.76,GCash,0,0,1,1
+2026-10-23,18:48:43,S-20261023-184843-0330,Del Monte Tomato Paste 150g,Tomato & Pasta Sauces,pc,1,38.0,30.33,Cash,0,0,1,1
+2026-10-24,06:22:28,S-20261024-062228-0333,Hunt's Pork & Beans,Canned Goods,pc,1,65.0,54.64,Cash,0,0,1,1
+2026-10-24,06:22:28,S-20261024-062228-0333,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,3,15.0,11.96,Cash,0,0,1,1
+2026-10-24,06:35:24,S-20261024-063524-0334,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-24,06:35:24,S-20261024-063524-0334,Mang Tomas All-Around Sarsa 330g,Condiments & Sauces,pc,1,48.0,41.15,Cash,0,0,1,1
+2026-10-24,06:37:12,S-20261024-063712-0332,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,Cash,0,0,1,1
+2026-10-24,07:13:54,S-20261024-071354-0335,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Utang,0,0,1,1
+2026-10-24,07:13:54,S-20261024-071354-0335,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Utang,0,0,1,1
+2026-10-24,07:28:44,S-20261024-072844-0336,UFC Banana Catsup 550g,Condiments & Sauces,pc,1,60.0,51.76,Utang,0,0,1,1
+2026-10-24,08:09:33,S-20261024-080933-0337,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-10-24,08:12:11,S-20261024-081211-0338,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,1,38.0,31.28,Cash,0,0,1,1
+2026-10-24,08:12:11,S-20261024-081211-0338,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,0,1,1
+2026-10-24,09:15:00,S-20261024-BULK01,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,25,12.0,9.02,Cash,0,0,1,1
+2026-10-24,09:15:00,S-20261024-BULK02,UFC Banana Catsup 320g,Condiments & Sauces,pc,6,32.0,26.15,Cash,0,0,1,1
+2026-10-24,09:35:47,S-20261024-093547-0339,Beans Small,Sweet Preserves,pc,1,75.0,64.06,Cash,0,0,1,1
+2026-10-24,09:35:47,S-20261024-093547-0339,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-24,09:38:13,S-20261024-093813-0341,Magnolia All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,70.0,63.27,Cash,0,0,1,1
+2026-10-24,09:38:13,S-20261024-093813-0341,Bigtime Cheese 200g,"Dairy, Milk & Cheese",pc,1,45.0,36.37,Cash,0,0,1,1
+2026-10-24,09:38:52,S-20261024-093852-0340,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-10-24,10:29:50,S-20261024-102950-0342,Doreen Condensada Small,"Dairy, Milk & Cheese",pc,1,53.0,45.62,Cash,0,0,1,1
+2026-10-24,10:29:50,S-20261024-102950-0342,UFC Sweet Chili Sauce 320g,Condiments & Sauces,pc,1,48.0,41.16,Cash,0,0,1,1
+2026-10-24,11:28:10,S-20261024-112810-0343,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,Cash,0,0,1,1
+2026-10-24,12:28:03,S-20261024-122803-0345,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.85,Cash,0,0,1,1
+2026-10-24,12:28:03,S-20261024-122803-0345,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,2,18.0,14.26,Cash,0,0,1,1
+2026-10-24,12:28:03,S-20261024-122803-0345,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-10-24,12:37:25,S-20261024-123725-0344,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Cash,0,0,1,1
+2026-10-24,13:14:19,S-20261024-131419-0347,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-24,13:14:19,S-20261024-131419-0347,Cowbell Condensada 1kg,"Dairy, Milk & Cheese",pc,1,115.0,100.93,Cash,0,0,1,1
+2026-10-24,13:30:18,S-20261024-133018-0346,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-10-24,16:40:24,S-20261024-164024-0348,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Cash,0,0,1,1
+2026-10-24,17:49:00,S-20261024-174900-0349,UFC Banana Catsup 100g,Condiments & Sauces,pc,3,15.0,11.86,Cash,0,0,1,1
+2026-10-24,19:38:57,S-20261024-193857-0350,Alpine Evap Small,"Dairy, Milk & Cheese",pc,1,47.0,40.0,Utang,0,0,1,1
+2026-10-25,06:26:35,S-20261025-062635-0351,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,1,37.0,30.16,GCash,0,0,1,1
+2026-10-25,06:54:06,S-20261025-065406-0352,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-10-25,06:54:06,S-20261025-065406-0352,MJB Beef Tapa 1/4kg,Frozen & Processed Meats,pc,1,75.0,65.58,Cash,0,0,1,1
+2026-10-25,06:54:06,S-20261025-065406-0352,Eden Cheese 165g,"Dairy, Milk & Cheese",pc,1,62.0,54.06,Cash,0,0,1,1
+2026-10-25,07:36:27,S-20261025-073627-0353,Magnolia Cheese 180g,"Dairy, Milk & Cheese",pc,1,50.0,42.75,Cash,0,0,1,1
+2026-10-25,08:18:42,S-20261025-081842-0355,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,GCash,0,0,1,1
+2026-10-25,08:19:45,S-20261025-081945-0354,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,2,14.0,11.01,Cash,0,0,1,1
+2026-10-25,08:19:45,S-20261025-081945-0354,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-10-25,08:19:45,S-20261025-081945-0354,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-25,09:48:30,S-20261025-094830-0356,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-10-25,09:48:30,S-20261025-094830-0356,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-10-25,10:15:10,S-20261025-101510-0357,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-10-25,13:34:49,S-20261025-133449-0358,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,1,45.0,37.24,Cash,0,0,1,1
+2026-10-25,14:16:25,S-20261025-141625-0359,Doreen Condensada Small,"Dairy, Milk & Cheese",pc,1,53.0,45.62,GCash,0,0,1,1
+2026-10-25,15:14:46,S-20261025-151446-0361,Temple Black Beans,Canned Goods,pc,1,38.0,31.57,Utang,0,0,1,1
+2026-10-25,15:38:17,S-20261025-153817-0362,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-10-25,15:38:17,S-20261025-153817-0362,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,Cash,0,0,1,1
+2026-10-25,15:43:05,S-20261025-154305-0360,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,Cash,0,0,1,1
+2026-10-25,15:43:05,S-20261025-154305-0360,Temple Black Beans,Canned Goods,pc,1,38.0,31.57,Cash,0,0,1,1
+2026-10-25,16:21:50,S-20261025-162150-0363,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Utang,0,0,1,1
+2026-10-25,16:21:50,S-20261025-162150-0363,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Utang,0,0,1,1
+2026-10-25,17:47:26,S-20261025-174726-0364,Marca Piña Soy Sauce 1L,Condiments & Sauces,pc,1,70.0,60.23,Utang,0,0,1,1
+2026-10-25,20:06:10,S-20261025-200610-0365,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,GCash,0,0,1,1
+2026-10-25,21:56:39,S-20261025-215639-0366,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,Cash,0,0,1,1
+2026-10-26,06:50:10,S-20261026-065010-0367,Del Monte Tomato Sauce 200g,Tomato & Pasta Sauces,pc,2,30.0,24.8,Cash,0,0,1,1
+2026-10-26,06:58:35,S-20261026-065835-0368,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-26,06:58:35,S-20261026-065835-0368,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-10-26,08:22:38,S-20261026-082238-0369,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,2,40.0,32.74,Utang,0,0,1,1
+2026-10-26,10:54:11,S-20261026-105411-0370,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-10-26,11:27:17,S-20261026-112717-0371,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,Cash,0,0,1,1
+2026-10-26,11:56:06,S-20261026-115606-0372,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,Cash,0,0,1,1
+2026-10-26,12:23:01,S-20261026-122301-0373,Papa Catsup 320g,Condiments & Sauces,pc,1,30.0,24.74,Cash,0,0,1,1
+2026-10-26,12:23:01,S-20261026-122301-0373,Doreen Condensada Small,"Dairy, Milk & Cheese",pc,1,53.0,45.62,Cash,0,0,1,1
+2026-10-26,13:50:12,S-20261026-135012-0374,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,Cash,0,0,1,1
+2026-10-26,14:32:33,S-20261026-143233-0375,Nata Big,Sweet Preserves,pc,1,130.0,114.51,Cash,0,0,1,1
+2026-10-26,16:17:59,S-20261026-161759-0376,Beans Big,Sweet Preserves,pc,1,140.0,119.4,Cash,0,0,1,1
+2026-10-26,16:18:35,S-20261026-161835-0377,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,Utang,0,0,1,1
+2026-10-26,17:19:14,S-20261026-171914-0378,Angel All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,45.0,37.31,Cash,0,0,1,1
+2026-10-26,17:19:14,S-20261026-171914-0378,Alaska Classic Condensed Small,"Dairy, Milk & Cheese",pc,1,50.0,43.64,Cash,0,0,1,1
+2026-10-27,07:34:55,S-20261027-073455-0380,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,1,1,1
+2026-10-27,07:53:37,S-20261027-075337-0379,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,3,13.0,10.06,Cash,0,1,1,1
+2026-10-27,07:53:37,S-20261027-075337-0379,Del Monte Spaghetti Sauce - Filipino 250g,Tomato & Pasta Sauces,pc,1,45.0,38.48,Cash,0,1,1,1
+2026-10-27,07:53:37,S-20261027-075337-0379,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,1,1,1
+2026-10-27,07:53:37,S-20261027-075337-0379,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,1,1,1
+2026-10-27,10:29:30,S-20261027-102930-0381,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,2,38.0,31.28,Cash,0,1,1,1
+2026-10-27,15:47:52,S-20261027-154752-0382,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,1,1,1
+2026-10-27,16:43:55,S-20261027-164355-0383,Alaska Classic Evap Big,"Dairy, Milk & Cheese",pc,1,62.0,54.37,Utang,0,1,1,1
+2026-10-27,17:11:10,S-20261027-171110-0385,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,1,1,1
+2026-10-27,17:29:34,S-20261027-172934-0384,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,GCash,0,1,1,1
+2026-10-27,17:29:34,S-20261027-172934-0384,Purefoods Corned Beef 230g,Canned Goods,pc,1,130.0,110.68,GCash,0,1,1,1
+2026-10-27,19:27:13,S-20261027-192713-0386,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,Utang,0,1,1,1
+2026-10-27,19:27:13,S-20261027-192713-0386,Alaska Condensada Big,"Dairy, Milk & Cheese",pc,1,64.0,54.93,Utang,0,1,1,1
+2026-10-27,20:28:59,S-20261027-202859-0387,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,1,37.0,30.16,Cash,0,1,1,1
+2026-10-28,06:01:38,S-20261028-060138-0388,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,1,37.0,30.16,Cash,0,1,1,1
+2026-10-28,08:28:08,S-20261028-082808-0389,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,Cash,0,1,1,1
+2026-10-28,08:28:08,S-20261028-082808-0389,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,2,22.0,18.02,Cash,0,1,1,1
+2026-10-28,08:28:08,S-20261028-082808-0389,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,1,1,1
+2026-10-28,11:00:35,S-20261028-110035-0390,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Utang,0,1,1,1
+2026-10-28,11:48:55,S-20261028-114855-0391,Doreen Condensada Big,"Dairy, Milk & Cheese",pc,1,115.0,100.07,Utang,0,1,1,1
+2026-10-28,12:46:59,S-20261028-124659-0392,Del Monte Tomato Sauce 200g,Tomato & Pasta Sauces,pc,1,30.0,24.8,Utang,0,1,1,1
+2026-10-28,12:46:59,S-20261028-124659-0392,Purefoods Corned Beef 230g,Canned Goods,pc,1,130.0,110.68,Utang,0,1,1,1
+2026-10-28,14:25:25,S-20261028-142525-0393,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,GCash,0,1,1,1
+2026-10-28,14:25:25,S-20261028-142525-0393,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,1,38.0,31.28,GCash,0,1,1,1
+2026-10-28,19:03:46,S-20261028-190346-0395,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,3,13.0,10.06,Cash,0,1,1,1
+2026-10-28,19:03:46,S-20261028-190346-0395,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,1,1,1
+2026-10-28,19:09:16,S-20261028-190916-0394,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,Utang,0,1,1,1
+2026-10-28,19:09:16,S-20261028-190916-0394,Purefoods Corned Beef 230g,Canned Goods,pc,1,130.0,110.68,Utang,0,1,1,1
+2026-10-29,06:20:11,S-20261029-062011-0396,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,GCash,0,0,1,1
+2026-10-29,07:44:06,S-20261029-074406-0397,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,Cash,0,0,1,1
+2026-10-29,07:44:06,S-20261029-074406-0397,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,Cash,0,0,1,1
+2026-10-29,09:36:36,S-20261029-093636-0398,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,GCash,0,0,1,1
+2026-10-29,09:36:36,S-20261029-093636-0398,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,GCash,0,0,1,1
+2026-10-29,09:36:36,S-20261029-093636-0398,Jersey Condensada - Buko Pandan,"Dairy, Milk & Cheese",pc,1,65.0,54.6,GCash,0,0,1,1
+2026-10-29,10:16:26,S-20261029-101626-0399,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,3,11.0,8.58,Cash,0,0,1,1
+2026-10-29,10:16:26,S-20261029-101626-0399,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,Cash,0,0,1,1
+2026-10-29,10:16:26,S-20261029-101626-0399,Purefoods Corned Beef 230g,Canned Goods,pc,1,130.0,110.68,Cash,0,0,1,1
+2026-10-29,12:08:20,S-20261029-120820-0401,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.85,Cash,0,0,1,1
+2026-10-29,12:37:11,S-20261029-123711-0400,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-29,12:37:11,S-20261029-123711-0400,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-10-29,13:57:48,S-20261029-135748-0402,Bigtime Cheese 200g,"Dairy, Milk & Cheese",pc,1,45.0,36.37,Cash,0,0,1,1
+2026-10-29,15:47:09,S-20261029-154709-0403,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-10-29,16:23:58,S-20261029-162358-0405,Del Monte Spaghetti Sauce - Italian 500g,Tomato & Pasta Sauces,pc,1,80.0,67.36,Cash,0,0,1,1
+2026-10-29,16:23:58,S-20261029-162358-0405,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-10-29,16:36:35,S-20261029-163635-0404,Alaska Classic Evap Big,"Dairy, Milk & Cheese",pc,1,62.0,54.37,GCash,0,0,1,1
+2026-10-29,17:48:38,S-20261029-174838-0406,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,GCash,0,0,1,1
+2026-10-29,17:48:38,S-20261029-174838-0406,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,GCash,0,0,1,1
+2026-10-29,17:48:38,S-20261029-174838-0406,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,3,8.0,6.15,GCash,0,0,1,1
+2026-10-29,19:03:03,S-20261029-190303-0408,Bigtime Cheese 200g,"Dairy, Milk & Cheese",pc,1,45.0,36.37,GCash,0,0,1,1
+2026-10-29,19:37:34,S-20261029-193734-0407,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,Cash,0,0,1,1
+2026-10-29,20:01:01,S-20261029-200101-0409,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-10-29,21:28:34,S-20261029-212834-0410,Silver Swan / Datu Puti Soy Sauce 1L,Condiments & Sauces,pc,1,70.0,60.05,Cash,0,0,1,1
+2026-10-29,21:28:34,S-20261029-212834-0410,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-10-29,21:28:34,S-20261029-212834-0410,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-29,21:28:34,S-20261029-212834-0410,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-10-30,06:09:46,S-20261030-060946-0411,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,1,38.0,32.26,Cash,0,0,1,1
+2026-10-30,06:12:00,S-20261030-061200-0412,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,2,45.0,37.24,Cash,0,0,1,1
+2026-10-30,06:12:00,S-20261030-061200-0412,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,Cash,0,0,1,1
+2026-10-30,06:12:00,S-20261030-061200-0412,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-10-30,06:22:22,S-20261030-062222-0413,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,GCash,0,0,1,1
+2026-10-30,07:11:09,S-20261030-071109-0414,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,GCash,0,0,1,1
+2026-10-30,07:11:09,S-20261030-071109-0414,Temple Black Beans,Canned Goods,pc,1,38.0,31.57,GCash,0,0,1,1
+2026-10-30,07:20:00,S-20261030-072000-0415,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,Cash,0,0,1,1
+2026-10-30,07:20:00,S-20261030-072000-0415,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-10-30,08:02:31,S-20261030-080231-0418,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-10-30,08:07:03,S-20261030-080703-0417,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,0,1,1
+2026-10-30,08:37:15,S-20261030-083715-0420,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-10-30,08:38:26,S-20261030-083826-0416,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-10-30,08:38:26,S-20261030-083826-0416,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-10-30,08:38:26,S-20261030-083826-0416,Century Tuna Flakes in Oil Small,Canned Goods,pc,2,42.0,33.66,Cash,0,0,1,1
+2026-10-30,08:45:34,S-20261030-084534-0419,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-10-30,09:16:31,S-20261030-091631-0422,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,3,13.0,10.06,GCash,0,0,1,1
+2026-10-30,09:17:32,S-20261030-091732-0421,Datu Puti / Lorins Patis 350ml,Condiments & Sauces,pc,1,35.0,28.25,GCash,0,0,1,1
+2026-10-30,09:23:53,S-20261030-092353-0423,Magnolia Cheese 180g,"Dairy, Milk & Cheese",pc,1,50.0,42.75,Cash,0,0,1,1
+2026-10-30,10:06:57,S-20261030-100657-0425,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,Cash,0,0,1,1
+2026-10-30,10:06:57,S-20261030-100657-0425,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,Cash,0,0,1,1
+2026-10-30,10:15:04,S-20261030-101504-0424,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,Cash,0,0,1,1
+2026-10-30,11:12:59,S-20261030-111259-0426,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,Cash,0,0,1,1
+2026-10-30,11:12:59,S-20261030-111259-0426,Cream Cornstarch 400g,Baking Ingredients,pc,1,55.0,45.66,Cash,0,0,1,1
+2026-10-30,11:12:59,S-20261030-111259-0426,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,Cash,0,0,1,1
+2026-10-30,11:12:59,S-20261030-111259-0426,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,Cash,0,0,1,1
+2026-10-30,11:26:22,S-20261030-112622-0427,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,0,1,1
+2026-10-30,11:26:22,S-20261030-112622-0427,Jolly Garbanzos Small,Canned Goods,pc,1,38.0,30.66,Cash,0,0,1,1
+2026-10-30,11:26:22,S-20261030-112622-0427,UFC Sweet Chili Sauce 320g,Condiments & Sauces,pc,1,48.0,41.16,Cash,0,0,1,1
+2026-10-30,11:26:22,S-20261030-112622-0427,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-10-30,11:26:22,S-20261030-112622-0427,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,0,1,1
+2026-10-30,11:41:46,S-20261030-114146-0428,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,Cash,0,0,1,1
+2026-10-30,11:41:46,S-20261030-114146-0428,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-10-30,11:41:46,S-20261030-114146-0428,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,0,1,1
+2026-10-30,11:41:46,S-20261030-114146-0428,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-10-30,11:48:16,S-20261030-114816-0429,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,GCash,0,0,1,1
+2026-10-30,11:48:16,S-20261030-114816-0429,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,GCash,0,0,1,1
+2026-10-30,11:48:16,S-20261030-114816-0429,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,GCash,0,0,1,1
+2026-10-30,11:49:47,S-20261030-114947-0430,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-10-30,12:12:26,S-20261030-121226-0431,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-10-30,13:24:55,S-20261030-132455-0432,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Cash,0,0,1,1
+2026-10-30,15:03:07,S-20261030-150307-0433,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,GCash,0,0,1,1
+2026-10-30,15:41:58,S-20261030-154158-0435,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,1,45.0,37.24,Cash,0,0,1,1
+2026-10-30,15:41:58,S-20261030-154158-0435,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,Cash,0,0,1,1
+2026-10-30,15:41:58,S-20261030-154158-0435,Jolly Mushroom Whole Big,Canned Goods,pc,1,70.0,59.43,Cash,0,0,1,1
+2026-10-30,15:52:02,S-20261030-155202-0434,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,GCash,0,0,1,1
+2026-10-30,16:13:36,S-20261030-161336-0436,Magnolia Cheese 180g,"Dairy, Milk & Cheese",pc,1,50.0,42.75,GCash,0,0,1,1
+2026-10-30,16:13:36,S-20261030-161336-0436,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,GCash,0,0,1,1
+2026-10-30,17:02:14,S-20261030-170214-0437,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-10-30,17:02:14,S-20261030-170214-0437,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-10-30,17:02:14,S-20261030-170214-0437,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-30,17:02:14,S-20261030-170214-0437,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-10-30,17:41:15,S-20261030-174115-0438,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-10-30,17:41:15,S-20261030-174115-0438,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,2,13.0,10.08,Cash,0,0,1,1
+2026-10-30,17:41:15,S-20261030-174115-0438,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-10-30,17:49:43,S-20261030-174943-0439,Cream Cornstarch 200g,Baking Ingredients,pc,1,35.0,28.89,Cash,0,0,1,1
+2026-10-30,18:48:19,S-20261030-184819-0441,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-10-30,18:48:19,S-20261030-184819-0441,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,2,15.0,11.96,Cash,0,0,1,1
+2026-10-30,18:48:19,S-20261030-184819-0441,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,Cash,0,0,1,1
+2026-10-30,18:48:19,S-20261030-184819-0441,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-10-30,18:48:19,S-20261030-184819-0441,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,Cash,0,0,1,1
+2026-10-30,18:50:07,S-20261030-185007-0440,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,2,23.0,18.57,Cash,0,0,1,1
+2026-10-30,18:50:07,S-20261030-185007-0440,Jolly Mushroom Whole Small,Canned Goods,pc,1,48.0,40.16,Cash,0,0,1,1
+2026-10-30,19:35:26,S-20261030-193526-0443,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,GCash,0,0,1,1
+2026-10-30,19:35:26,S-20261030-193526-0443,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,GCash,0,0,1,1
+2026-10-30,19:35:26,S-20261030-193526-0443,Japanese Sausage 1/4kg,Frozen & Processed Meats,pc,1,55.0,47.58,GCash,0,0,1,1
+2026-10-30,19:36:04,S-20261030-193604-0442,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,GCash,0,0,1,1
+2026-10-30,19:36:04,S-20261030-193604-0442,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,GCash,0,0,1,1
+2026-10-30,19:36:04,S-20261030-193604-0442,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,GCash,0,0,1,1
+2026-10-30,20:28:16,S-20261030-202816-0444,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,0,1,1
+2026-10-31,06:05:38,S-20261031-060538-0449,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,GCash,0,0,1,1
+2026-10-31,06:05:38,S-20261031-060538-0449,Mang Tomas All-Around Sarsa 330g,Condiments & Sauces,pc,1,48.0,41.15,GCash,0,0,1,1
+2026-10-31,06:05:38,S-20261031-060538-0449,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,GCash,0,0,1,1
+2026-10-31,06:05:38,S-20261031-060538-0449,Jolly Mushroom Whole Big,Canned Goods,pc,1,70.0,59.43,GCash,0,0,1,1
+2026-10-31,06:07:12,S-20261031-060712-0447,Angel Kremdensada 400ml,"Dairy, Milk & Cheese",pc,1,70.0,61.94,Cash,0,0,1,1
+2026-10-31,06:07:12,S-20261031-060712-0447,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,1,0,1,1
+2026-10-31,06:10:03,S-20261031-061003-0448,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Cash,0,0,1,1
+2026-10-31,06:21:31,S-20261031-062131-0446,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,Cash,0,0,1,1
+2026-10-31,06:21:48,S-20261031-062148-0450,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,GCash,0,0,1,1
+2026-10-31,06:21:48,S-20261031-062148-0450,Angel All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,45.0,37.31,GCash,0,0,1,1
+2026-10-31,06:21:48,S-20261031-062148-0450,Del Monte Tomato Sauce 200g,Tomato & Pasta Sauces,pc,1,30.0,24.8,GCash,0,0,1,1
+2026-10-31,06:21:48,S-20261031-062148-0450,Alaska Classic Condensed Big,"Dairy, Milk & Cheese",pc,1,78.0,65.73,GCash,0,0,1,1
+2026-10-31,06:21:48,S-20261031-062148-0450,Purefoods Corned Beef Small,Canned Goods,pc,1,98.0,85.5,GCash,0,0,1,1
+2026-10-31,06:22:47,S-20261031-062247-0445,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,Cash,0,0,1,1
+2026-10-31,06:22:47,S-20261031-062247-0445,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-10-31,06:22:47,S-20261031-062247-0445,UFC Banana Catsup 100g,Condiments & Sauces,pc,3,15.0,11.86,Cash,1,0,1,1
+2026-10-31,07:08:58,S-20261031-070858-0452,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-10-31,07:24:43,S-20261031-072443-0453,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,Cash,0,0,1,1
+2026-10-31,07:34:48,S-20261031-073448-0451,Century Tuna Hot & Spicy Small,Canned Goods,pc,1,43.0,35.46,Cash,0,0,1,1
+2026-10-31,07:34:48,S-20261031-073448-0451,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,1,38.0,31.28,Cash,0,0,1,1
+2026-10-31,07:34:48,S-20261031-073448-0451,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,1,0,1,1
+2026-10-31,07:34:48,S-20261031-073448-0451,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-10-31,08:26:41,S-20261031-082641-0458,Daily Quezo 165g,"Dairy, Milk & Cheese",pc,1,45.0,37.21,GCash,0,0,1,1
+2026-10-31,08:26:41,S-20261031-082641-0458,Century Tuna Hot & Spicy Small,Canned Goods,pc,1,43.0,35.46,GCash,0,0,1,1
+2026-10-31,08:26:41,S-20261031-082641-0458,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,1,45.0,37.24,GCash,0,0,1,1
+2026-10-31,08:26:41,S-20261031-082641-0458,Alaska Condensada Big,"Dairy, Milk & Cheese",pc,1,64.0,54.93,GCash,0,0,1,1
+2026-10-31,08:33:38,S-20261031-083338-0455,UFC Banana Catsup 550g,Condiments & Sauces,pc,1,60.0,51.76,Cash,0,0,1,1
+2026-10-31,08:33:38,S-20261031-083338-0455,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,0,1,1
+2026-10-31,08:34:55,S-20261031-083455-0457,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,2,27.0,22.08,Cash,0,0,1,1
+2026-10-31,08:34:55,S-20261031-083455-0457,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-10-31,08:34:55,S-20261031-083455-0457,Daily Quezo 165g,"Dairy, Milk & Cheese",pc,2,45.0,37.21,Cash,0,0,1,1
+2026-10-31,08:40:31,S-20261031-084031-0454,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,1,38.0,31.28,Cash,0,0,1,1
+2026-10-31,08:47:38,S-20261031-084738-0456,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-10-31,09:52:39,S-20261031-095239-0459,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,2,10.0,7.88,Cash,0,0,1,1
+2026-10-31,09:52:39,S-20261031-095239-0459,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,Cash,0,0,1,1
+2026-10-31,09:52:39,S-20261031-095239-0459,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.58,Cash,0,0,1,1
+2026-10-31,12:00:45,S-20261031-120045-0461,Marca Piña Cane Vinegar 350ml,Condiments & Sauces,pc,2,25.0,20.52,Cash,0,0,1,1
+2026-10-31,12:00:48,S-20261031-120048-0463,Maling Luncheon Meat Local Chicken,Canned Goods,pc,1,80.0,71.72,GCash,0,0,1,1
+2026-10-31,12:00:48,S-20261031-120048-0463,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.85,GCash,0,0,1,1
+2026-10-31,12:00:48,S-20261031-120048-0463,Silver Swan / Datu Puti Soy Sauce 1L,Condiments & Sauces,pc,1,70.0,60.05,GCash,0,0,1,1
+2026-10-31,12:00:48,S-20261031-120048-0463,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,3,11.0,8.58,GCash,0,0,1,1
+2026-10-31,12:04:49,S-20261031-120449-0464,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-10-31,12:15:02,S-20261031-121502-0465,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-10-31,12:15:02,S-20261031-121502-0465,Clara Ole Carbonara Sauce 200g,Tomato & Pasta Sauces,pc,1,48.0,41.83,Cash,0,0,1,1
+2026-10-31,12:47:16,S-20261031-124716-0462,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Utang,0,0,1,1
+2026-10-31,12:47:57,S-20261031-124757-0460,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,GCash,0,0,1,1
+2026-10-31,12:47:57,S-20261031-124757-0460,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,2,27.0,22.08,GCash,0,0,1,1
+2026-10-31,12:47:57,S-20261031-124757-0460,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,GCash,0,0,1,1
+2026-10-31,14:49:35,S-20261031-144935-0466,Jersey Condensada - Chocolate,"Dairy, Milk & Cheese",pc,1,68.0,57.38,Cash,0,0,1,1
+2026-10-31,14:49:35,S-20261031-144935-0466,Dip Hot Sauce 1L,Condiments & Sauces,pc,1,55.0,47.73,Cash,0,0,1,1
+2026-10-31,16:08:45,S-20261031-160845-0469,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,1,0,1,1
+2026-10-31,16:08:45,S-20261031-160845-0469,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-10-31,16:08:45,S-20261031-160845-0469,Marca Piña Soy Sauce 1L,Condiments & Sauces,pc,1,70.0,60.23,Cash,0,0,1,1
+2026-10-31,16:08:45,S-20261031-160845-0469,UFC Banana Catsup 550g,Condiments & Sauces,pc,1,60.0,51.76,Cash,0,0,1,1
+2026-10-31,16:08:45,S-20261031-160845-0469,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,0,1,1
+2026-10-31,16:12:52,S-20261031-161252-0470,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,2,23.0,18.23,Cash,0,0,1,1
+2026-10-31,16:19:32,S-20261031-161932-0467,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Cash,0,0,1,1
+2026-10-31,16:19:32,S-20261031-161932-0467,Datu Puti / Lorins Patis 350ml,Condiments & Sauces,pc,2,35.0,28.25,Cash,0,0,1,1
+2026-10-31,16:25:39,S-20261031-162539-0468,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,2,22.0,17.42,Cash,0,0,1,1
+2026-10-31,16:25:39,S-20261031-162539-0468,Cowbell Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.69,Cash,0,0,1,1
+2026-10-31,16:25:39,S-20261031-162539-0468,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-10-31,16:32:32,S-20261031-163232-0471,Alaska Classic Evap Big,"Dairy, Milk & Cheese",pc,1,62.0,54.37,Cash,0,0,1,1
+2026-10-31,17:46:49,S-20261031-174649-0473,Cream All-Purpose Flour 70g,Baking Ingredients,pc,1,20.0,16.24,Cash,0,0,1,1
+2026-10-31,17:48:59,S-20261031-174859-0475,Century Tuna Flakes in Oil 425g,Canned Goods,pc,1,115.0,98.33,Cash,0,0,1,1
+2026-10-31,17:48:59,S-20261031-174859-0475,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,1,38.0,31.28,Cash,0,0,1,1
+2026-10-31,17:48:59,S-20261031-174859-0475,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-10-31,17:49:03,S-20261031-174903-0474,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-10-31,17:49:03,S-20261031-174903-0474,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-10-31,18:00:24,S-20261031-180024-0477,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-10-31,18:00:24,S-20261031-180024-0477,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-10-31,18:05:57,S-20261031-180557-0476,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,0,1,1
+2026-10-31,18:05:57,S-20261031-180557-0476,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-10-31,18:05:57,S-20261031-180557-0476,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-10-31,18:05:57,S-20261031-180557-0476,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-10-31,18:09:52,S-20261031-180952-0478,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Cash,0,0,1,1
+2026-10-31,18:09:52,S-20261031-180952-0478,Jolly Mushroom Sliced Big,Canned Goods,pc,1,65.0,55.66,Cash,0,0,1,1
+2026-10-31,18:27:16,S-20261031-182716-0480,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,1,38.0,32.26,Cash,0,0,1,1
+2026-10-31,18:27:16,S-20261031-182716-0480,Del Monte Tomato Paste 150g,Tomato & Pasta Sauces,pc,1,38.0,30.33,Cash,0,0,1,1
+2026-10-31,18:39:27,S-20261031-183927-0479,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,2,45.0,37.24,GCash,0,0,1,1
+2026-10-31,18:39:27,S-20261031-183927-0479,OK Cheese 200g,"Dairy, Milk & Cheese",pc,1,55.0,47.91,GCash,0,0,1,1
+2026-10-31,18:39:27,S-20261031-183927-0479,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,GCash,0,0,1,1
+2026-10-31,20:59:25,S-20261031-205925-0481,Datu Puti / Lorins Patis 350ml,Condiments & Sauces,pc,1,35.0,28.25,Cash,0,0,1,1
+2026-10-31,20:59:25,S-20261031-205925-0481,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,0,1,1
+2026-10-31,21:26:03,S-20261031-212603-0482,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,GCash,0,0,1,1
+2026-11-01,08:00:00,,,,,0,,,,0,0,0,1
+2026-11-02,06:20:32,S-20261102-062032-0483,Jersey Condensada - Chocolate,"Dairy, Milk & Cheese",pc,1,68.0,57.38,Cash,0,0,1,1
+2026-11-02,07:39:29,S-20261102-073929-0486,Daily Quezo 165g,"Dairy, Milk & Cheese",pc,1,45.0,37.21,Cash,0,0,1,1
+2026-11-02,07:49:15,S-20261102-074915-0485,OK Cheese 200g,"Dairy, Milk & Cheese",pc,1,55.0,47.91,GCash,0,0,1,1
+2026-11-02,07:50:54,S-20261102-075054-0484,Century Tuna Hot & Spicy Small,Canned Goods,pc,1,43.0,35.46,Utang,0,0,1,1
+2026-11-02,08:02:38,S-20261102-080238-0487,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,Cash,0,0,1,1
+2026-11-02,08:02:38,S-20261102-080238-0487,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-11-02,08:02:38,S-20261102-080238-0487,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-02,09:02:20,S-20261102-090220-0488,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-11-02,11:28:28,S-20261102-112828-0490,Cream Cornstarch 400g,Baking Ingredients,pc,1,55.0,45.66,Cash,0,0,1,1
+2026-11-02,11:55:59,S-20261102-115559-0489,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-11-02,13:18:46,S-20261102-131846-0491,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-11-02,13:18:46,S-20261102-131846-0491,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,Cash,0,0,1,1
+2026-11-02,14:37:56,S-20261102-143756-0492,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-11-02,16:53:16,S-20261102-165316-0493,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-11-02,16:53:16,S-20261102-165316-0493,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,Cash,0,0,1,1
+2026-11-02,16:53:16,S-20261102-165316-0493,Purefoods Chinese Luncheon Meat Small,Canned Goods,pc,1,53.0,44.12,Cash,0,0,1,1
+2026-11-02,17:05:36,S-20261102-170536-0496,Papa Catsup 320g,Condiments & Sauces,pc,2,30.0,24.74,Cash,0,0,1,1
+2026-11-02,17:05:36,S-20261102-170536-0496,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-11-02,17:05:36,S-20261102-170536-0496,UFC Mushroom Big,Canned Goods,pc,1,60.0,51.11,Cash,0,0,1,1
+2026-11-02,17:37:12,S-20261102-173712-0495,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-02,17:48:48,S-20261102-174848-0494,Marca Piña Cane Vinegar 350ml,Condiments & Sauces,pc,1,25.0,20.52,Cash,0,0,1,1
+2026-11-02,19:30:24,S-20261102-193024-0497,UFC Spaghetti Sauce 500g,Tomato & Pasta Sauces,pc,1,58.0,52.13,Cash,0,0,1,1
+2026-11-02,19:30:24,S-20261102-193024-0497,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,0,1,1
+2026-11-02,19:30:24,S-20261102-193024-0497,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,Cash,0,0,1,1
+2026-11-02,19:30:24,S-20261102-193024-0497,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,Cash,0,0,1,1
+2026-11-02,19:56:53,S-20261102-195653-0498,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,0,1,1
+2026-11-02,20:39:31,S-20261102-203931-0499,Doreen Condensada Small,"Dairy, Milk & Cheese",pc,1,53.0,45.62,Cash,0,0,1,1
+2026-11-03,06:05:03,S-20261103-060503-0500,UFC Banana Catsup 320g,Condiments & Sauces,pc,2,32.0,26.15,Cash,0,0,1,1
+2026-11-03,06:05:03,S-20261103-060503-0500,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,Cash,0,0,1,1
+2026-11-03,08:27:08,S-20261103-082708-0501,Del Monte Spaghetti Sauce - Sweet Style 900g,Tomato & Pasta Sauces,pc,1,110.0,96.67,Cash,0,0,1,1
+2026-11-03,14:25:54,S-20261103-142554-0502,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-11-03,17:07:13,S-20261103-170713-0503,Alaska Classic Evap Big,"Dairy, Milk & Cheese",pc,1,62.0,54.37,Cash,0,0,1,1
+2026-11-03,17:07:13,S-20261103-170713-0503,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,2,45.0,37.24,Cash,0,0,1,1
+2026-11-03,17:07:13,S-20261103-170713-0503,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-11-03,18:01:56,S-20261103-180156-0504,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,Cash,0,0,1,1
+2026-11-03,18:51:44,S-20261103-185144-0505,Hunt's Pork & Beans,Canned Goods,pc,1,65.0,54.64,Cash,0,0,1,1
+2026-11-03,19:50:46,S-20261103-195046-0506,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Utang,0,0,1,1
+2026-11-03,20:27:34,S-20261103-202734-0507,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,Utang,0,0,1,1
+2026-11-03,20:27:34,S-20261103-202734-0507,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Utang,0,0,1,1
+2026-11-04,07:51:42,S-20261104-075142-0509,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-11-04,07:51:42,S-20261104-075142-0509,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-11-04,07:56:05,S-20261104-075605-0508,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,Cash,0,0,1,1
+2026-11-04,08:33:28,S-20261104-083328-0510,Alaska Crema 125ml,"Dairy, Milk & Cheese",pc,1,40.0,32.4,Cash,0,0,1,1
+2026-11-04,08:33:28,S-20261104-083328-0510,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,0,1,1
+2026-11-04,08:34:51,S-20261104-083451-0511,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Utang,0,0,1,1
+2026-11-04,09:00:40,S-20261104-090040-0512,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-04,10:36:16,S-20261104-103616-0513,Ube Small,Sweet Preserves,pc,1,75.0,65.43,Cash,0,0,1,1
+2026-11-04,10:36:16,S-20261104-103616-0513,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-11-04,10:36:16,S-20261104-103616-0513,Angel All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,45.0,37.31,Cash,0,0,1,1
+2026-11-04,10:36:16,S-20261104-103616-0513,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-11-04,10:36:16,S-20261104-103616-0513,Alaska Classic Condensed Small,"Dairy, Milk & Cheese",pc,1,50.0,43.64,Cash,0,0,1,1
+2026-11-04,12:16:04,S-20261104-121604-0514,UFC Banana Catsup 200g,Condiments & Sauces,pc,2,25.0,20.69,Cash,0,0,1,1
+2026-11-04,12:16:13,S-20261104-121613-0515,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-11-04,12:17:19,S-20261104-121719-0516,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,Cash,0,0,1,1
+2026-11-04,13:32:22,S-20261104-133222-0517,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,2,40.0,32.74,Cash,0,0,1,1
+2026-11-04,15:26:38,S-20261104-152638-0518,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-11-04,15:26:38,S-20261104-152638-0518,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-11-04,15:55:27,S-20261104-155527-0519,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,0,1,1
+2026-11-04,16:40:37,S-20261104-164037-0520,Bigtime Cheese 500g,"Dairy, Milk & Cheese",pc,1,110.0,93.66,Cash,0,0,1,1
+2026-11-04,17:17:29,S-20261104-171729-0521,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,GCash,0,0,1,1
+2026-11-04,17:36:23,S-20261104-173623-0522,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Utang,0,0,1,1
+2026-11-04,18:24:19,S-20261104-182419-0523,Japanese Sausage 1/4kg,Frozen & Processed Meats,pc,1,55.0,47.58,Cash,0,0,1,1
+2026-11-05,06:23:09,S-20261105-062309-0524,Del Monte Spaghetti Sauce - Filipino 250g,Tomato & Pasta Sauces,pc,1,45.0,38.48,Cash,0,0,1,1
+2026-11-05,06:25:15,S-20261105-062515-0525,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-11-05,07:30:40,S-20261105-073040-0526,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,Cash,0,0,1,1
+2026-11-05,08:13:14,S-20261105-081314-0529,UFC Mushroom Big,Canned Goods,pc,1,60.0,51.11,GCash,0,0,1,1
+2026-11-05,08:39:55,S-20261105-083955-0528,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,Cash,0,0,1,1
+2026-11-05,08:47:13,S-20261105-084713-0527,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,3,13.0,10.06,Cash,0,0,1,1
+2026-11-05,09:09:50,S-20261105-090950-0531,Jolly Mushroom Sliced Small,Canned Goods,pc,2,45.0,35.58,Cash,0,0,1,1
+2026-11-05,09:09:50,S-20261105-090950-0531,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,1,37.0,30.16,Cash,0,0,1,1
+2026-11-05,09:14:18,S-20261105-091418-0530,Angel Kremdensada 400ml,"Dairy, Milk & Cheese",pc,1,70.0,61.94,GCash,0,0,1,1
+2026-11-05,09:14:18,S-20261105-091418-0530,Century Tuna Hot & Spicy Small,Canned Goods,pc,1,43.0,35.46,GCash,0,0,1,1
+2026-11-05,09:14:18,S-20261105-091418-0530,Jolly Mushroom Sliced Small,Canned Goods,pc,1,45.0,35.58,GCash,0,0,1,1
+2026-11-05,16:50:29,S-20261105-165029-0532,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-11-05,16:50:29,S-20261105-165029-0532,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-11-05,16:50:29,S-20261105-165029-0532,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,1,0,1,1
+2026-11-05,20:39:23,S-20261105-203923-0534,Century Tuna Hot & Spicy Small,Canned Goods,pc,1,43.0,35.46,Cash,0,0,1,1
+2026-11-05,20:39:23,S-20261105-203923-0534,Cream Cornstarch 200g,Baking Ingredients,pc,1,35.0,28.89,Cash,0,0,1,1
+2026-11-06,06:18:52,S-20261106-061852-0535,Marca Piña Soy Sauce 350ml,Condiments & Sauces,pc,1,28.0,22.98,GCash,0,1,1,1
+2026-11-06,06:18:52,S-20261106-061852-0535,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,GCash,0,1,1,1
+2026-11-06,06:18:52,S-20261106-061852-0535,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,GCash,1,1,1,1
+2026-11-06,06:18:52,S-20261106-061852-0535,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,GCash,0,1,1,1
+2026-11-06,06:40:32,S-20261106-064032-0536,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,GCash,0,1,1,1
+2026-11-06,06:40:32,S-20261106-064032-0536,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,GCash,0,1,1,1
+2026-11-06,07:04:41,S-20261106-070441-0540,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,1,1,1,1
+2026-11-06,07:49:07,S-20261106-074907-0539,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,2,20.0,16.15,Cash,0,1,1,1
+2026-11-06,07:58:55,S-20261106-075855-0538,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,1,1,1
+2026-11-06,07:58:55,S-20261106-075855-0538,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,Cash,0,1,1,1
+2026-11-06,08:44:20,S-20261106-084420-0541,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,GCash,0,1,1,1
+2026-11-06,08:54:20,S-20261106-085420-0542,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,1,1,1
+2026-11-06,08:54:20,S-20261106-085420-0542,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,2,10.0,7.88,Cash,0,1,1,1
+2026-11-06,09:01:22,S-20261106-090122-0544,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,1,1,1
+2026-11-06,09:27:28,S-20261106-092728-0545,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,1,1,1
+2026-11-06,09:27:28,S-20261106-092728-0545,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,1,1,1
+2026-11-06,09:27:28,S-20261106-092728-0545,UFC Banana Catsup 100g,Condiments & Sauces,pc,3,15.0,11.86,Cash,0,1,1,1
+2026-11-06,09:41:51,S-20261106-094151-0543,Cream All-Purpose Flour 70g,Baking Ingredients,pc,1,20.0,16.24,Cash,0,1,1,1
+2026-11-06,09:41:51,S-20261106-094151-0543,Alaska Classic Evap Big,"Dairy, Milk & Cheese",pc,1,62.0,54.37,Cash,0,1,1,1
+2026-11-06,12:00:32,S-20261106-120032-0546,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,1,1,1
+2026-11-06,17:37:01,S-20261106-173701-0547,Mang Tomas All-Around Sarsa 330g,Condiments & Sauces,pc,1,48.0,41.15,Cash,0,1,1,1
+2026-11-06,17:39:40,S-20261106-173940-0548,Alaska Classic Evap Big,"Dairy, Milk & Cheese",pc,1,62.0,54.37,Cash,0,1,1,1
+2026-11-06,18:40:10,S-20261106-184010-0549,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Cash,0,1,1,1
+2026-11-06,20:30:12,S-20261106-203012-0550,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,1,1,1
+2026-11-07,06:24:40,S-20261107-062440-0551,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,1,1,1
+2026-11-07,07:05:48,S-20261107-070548-0553,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,1,1,1
+2026-11-07,07:25:43,S-20261107-072543-0554,Alpine Evap Small,"Dairy, Milk & Cheese",pc,1,47.0,40.0,Utang,0,1,1,1
+2026-11-07,07:42:11,S-20261107-074211-0552,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,Cash,0,1,1,1
+2026-11-07,08:14:27,S-20261107-081427-0556,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Utang,0,1,1,1
+2026-11-07,08:40:03,S-20261107-084003-0555,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,GCash,0,1,1,1
+2026-11-07,08:40:03,S-20261107-084003-0555,Magnolia All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,70.0,63.27,GCash,0,1,1,1
+2026-11-07,08:54:49,S-20261107-085449-0557,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,2,8.0,6.15,Utang,0,1,1,1
+2026-11-07,11:58:54,S-20261107-115854-0558,Jolly Mushroom Pcs & Stems Big,Canned Goods,pc,1,65.0,55.71,Cash,0,1,1,1
+2026-11-07,12:00:12,S-20261107-120012-0561,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,Cash,0,1,1,1
+2026-11-07,12:26:45,S-20261107-122645-0559,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,GCash,0,1,1,1
+2026-11-07,12:26:45,S-20261107-122645-0559,Del Monte Spaghetti Sauce - Filipino 900g,Tomato & Pasta Sauces,pc,1,110.0,94.19,GCash,0,1,1,1
+2026-11-07,12:26:45,S-20261107-122645-0559,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,GCash,0,1,1,1
+2026-11-07,12:53:20,S-20261107-125320-0560,Jolly Mushroom Sliced Small,Canned Goods,pc,1,45.0,35.58,Cash,0,1,1,1
+2026-11-07,15:20:17,S-20261107-152017-0562,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,Cash,0,1,1,1
+2026-11-07,16:22:53,S-20261107-162253-0563,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Utang,0,1,1,1
+2026-11-07,16:22:53,S-20261107-162253-0563,UFC Banana Catsup 100g,Condiments & Sauces,pc,2,15.0,11.86,Utang,0,1,1,1
+2026-11-07,16:55:17,S-20261107-165517-0564,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,GCash,0,1,1,1
+2026-11-07,17:07:10,S-20261107-170710-0565,Del Monte Spaghetti Sauce - Filipino 250g,Tomato & Pasta Sauces,pc,1,45.0,38.48,GCash,0,1,1,1
+2026-11-07,17:07:10,S-20261107-170710-0565,OK Cheese 200g,"Dairy, Milk & Cheese",pc,1,55.0,47.91,GCash,0,1,1,1
+2026-11-07,17:07:10,S-20261107-170710-0565,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,GCash,0,1,1,1
+2026-11-07,18:12:09,S-20261107-181209-0567,Del Monte Tomato Sauce 200g,Tomato & Pasta Sauces,pc,1,30.0,24.8,Cash,0,1,1,1
+2026-11-07,18:23:37,S-20261107-182337-0568,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,1,1,1
+2026-11-07,18:23:37,S-20261107-182337-0568,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,2,8.0,6.15,Cash,0,1,1,1
+2026-11-07,18:50:24,S-20261107-185024-0566,Jolly Pimiento,Canned Goods,pc,1,50.0,42.86,Cash,0,1,1,1
+2026-11-07,19:19:19,S-20261107-191919-0569,UFC Spaghetti Sauce 500g,Tomato & Pasta Sauces,pc,1,58.0,52.13,Cash,0,1,1,1
+2026-11-07,21:49:29,S-20261107-214929-0570,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,GCash,0,1,1,1
+2026-11-07,21:49:29,S-20261107-214929-0570,Cream Cornstarch 200g,Baking Ingredients,pc,1,35.0,28.89,GCash,0,1,1,1
+2026-11-08,06:54:39,S-20261108-065439-0571,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-11-08,08:04:26,S-20261108-080426-0572,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-11-08,09:19:41,S-20261108-091941-0573,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-11-08,09:19:41,S-20261108-091941-0573,MJB Pork Sisig 1/4kg,Frozen & Processed Meats,pc,1,80.0,70.71,Cash,0,0,1,1
+2026-11-08,10:26:17,S-20261108-102617-0574,Angel Kremdensada 400ml,"Dairy, Milk & Cheese",pc,1,70.0,61.94,Cash,0,0,1,1
+2026-11-08,11:22:09,S-20261108-112209-0575,Marca Piña Soy Sauce 350ml,Condiments & Sauces,pc,1,28.0,22.98,Cash,0,0,1,1
+2026-11-08,11:22:09,S-20261108-112209-0575,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.85,Cash,0,0,1,1
+2026-11-08,14:24:25,S-20261108-142425-0576,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-08,15:15:53,S-20261108-151553-0577,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,2,45.0,36.5,Cash,0,0,1,1
+2026-11-08,16:10:27,S-20261108-161027-0578,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,0,1,1
+2026-11-09,06:22:16,S-20261109-062216-0579,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,0,1,1
+2026-11-09,07:00:14,S-20261109-070014-0580,Papa Catsup 320g,Condiments & Sauces,pc,1,30.0,24.74,Cash,0,0,1,1
+2026-11-09,08:11:39,S-20261109-081139-0581,Del Monte Tomato Sauce 200g,Tomato & Pasta Sauces,pc,1,30.0,24.8,Cash,0,0,1,1
+2026-11-09,09:42:06,S-20261109-094206-0582,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-11-09,12:02:09,S-20261109-120209-0583,Magnolia Quickmelt 200g,"Dairy, Milk & Cheese",pc,1,100.0,86.31,Cash,0,0,1,1
+2026-11-09,16:03:30,S-20261109-160330-0584,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Utang,0,0,1,1
+2026-11-09,17:14:04,S-20261109-171404-0587,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-11-09,17:14:04,S-20261109-171404-0587,Marca Piña Vinegar 1L,Condiments & Sauces,pc,1,55.0,46.84,Cash,0,0,1,1
+2026-11-09,17:18:53,S-20261109-171853-0586,Magnolia Cheese 180g,"Dairy, Milk & Cheese",pc,1,50.0,42.75,Utang,0,0,1,1
+2026-11-09,17:39:15,S-20261109-173915-0585,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,1,37.0,30.16,GCash,0,0,1,1
+2026-11-09,18:49:30,S-20261109-184930-0588,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-11-09,18:49:30,S-20261109-184930-0588,UFC Banana Catsup 100g,Condiments & Sauces,pc,2,15.0,11.86,Cash,0,0,1,1
+2026-11-10,06:27:14,S-20261110-062714-0589,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-11-10,07:02:46,S-20261110-070246-0591,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-10,07:02:46,S-20261110-070246-0591,UFC Banana Catsup 100g,Condiments & Sauces,pc,2,15.0,11.86,Cash,1,0,1,1
+2026-11-10,07:11:45,S-20261110-071145-0590,Alaska Evaporada Small,"Dairy, Milk & Cheese",pc,1,23.0,19.19,GCash,0,0,1,1
+2026-11-10,08:35:26,S-20261110-083526-0592,Jersey Condensada - Ube,"Dairy, Milk & Cheese",pc,1,65.0,55.88,Cash,0,0,1,1
+2026-11-10,08:35:26,S-20261110-083526-0592,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,0,1,1
+2026-11-10,09:19:50,S-20261110-091950-0593,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,0,1,1
+2026-11-10,09:20:47,S-20261110-092047-0595,Marca Piña Cane Vinegar 350ml,Condiments & Sauces,pc,1,25.0,20.52,Utang,0,0,1,1
+2026-11-10,09:36:01,S-20261110-093601-0594,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,GCash,0,0,1,1
+2026-11-10,11:09:18,S-20261110-110918-0596,Bigtime Cheese 500g,"Dairy, Milk & Cheese",pc,1,110.0,93.66,Utang,0,0,1,1
+2026-11-10,11:09:18,S-20261110-110918-0596,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Utang,0,0,1,1
+2026-11-10,12:02:39,S-20261110-120239-0597,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-11-10,12:22:30,S-20261110-122230-0598,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-11-10,14:56:56,S-20261110-145656-0599,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Utang,0,0,1,1
+2026-11-10,15:53:09,S-20261110-155309-0600,Papa Catsup 320g,Condiments & Sauces,pc,1,30.0,24.74,Cash,0,0,1,1
+2026-11-10,15:53:09,S-20261110-155309-0600,Ube Small,Sweet Preserves,pc,1,75.0,65.43,Cash,0,0,1,1
+2026-11-10,15:53:09,S-20261110-155309-0600,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,2,38.0,32.26,Cash,0,0,1,1
+2026-11-10,20:31:44,S-20261110-203144-0601,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-11-12,06:52:20,S-20261112-065220-0602,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,2,14.0,11.01,Cash,0,0,1,1
+2026-11-12,07:40:41,S-20261112-074041-0603,Cream Cornstarch 70g,Baking Ingredients,pc,2,20.0,16.08,Cash,0,0,1,1
+2026-11-12,13:42:09,S-20261112-134209-0604,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,Utang,0,0,1,1
+2026-11-12,13:42:09,S-20261112-134209-0604,Marca Piña Cane Vinegar 350ml,Condiments & Sauces,pc,1,25.0,20.52,Utang,0,0,1,1
+2026-11-12,15:25:22,S-20261112-152522-0606,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,2,14.0,11.01,Cash,0,0,1,1
+2026-11-12,15:25:22,S-20261112-152522-0606,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-11-12,15:34:34,S-20261112-153434-0605,Cream Cornstarch 70g,Baking Ingredients,pc,2,20.0,16.08,GCash,0,0,1,1
+2026-11-12,16:00:59,S-20261112-160059-0608,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,Cash,0,0,1,1
+2026-11-12,16:00:59,S-20261112-160059-0608,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-11-12,16:54:55,S-20261112-165455-0607,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,2,15.0,11.96,Utang,0,0,1,1
+2026-11-12,17:30:47,S-20261112-173047-0609,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,Cash,0,0,1,1
+2026-11-12,18:36:32,S-20261112-183632-0610,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,2,14.0,11.01,Cash,0,0,1,1
+2026-11-12,18:36:32,S-20261112-183632-0610,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-11-12,18:56:35,S-20261112-185635-0611,Maling Luncheon Meat Local Chicken,Canned Goods,pc,1,80.0,71.72,Cash,0,0,1,1
+2026-11-12,20:15:26,S-20261112-201526-0612,Angel Kremdensada 400ml,"Dairy, Milk & Cheese",pc,1,70.0,61.94,Cash,0,0,1,1
+2026-11-12,20:15:26,S-20261112-201526-0612,Alaska Classic Evap Big,"Dairy, Milk & Cheese",pc,1,62.0,54.37,Cash,0,0,1,1
+2026-11-12,20:15:26,S-20261112-201526-0612,Magnolia Quickmelt 200g,"Dairy, Milk & Cheese",pc,1,100.0,86.31,Cash,0,0,1,1
+2026-11-13,06:48:05,S-20261113-064805-0613,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,Cash,0,0,1,1
+2026-11-13,06:49:47,S-20261113-064947-0614,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-11-13,07:38:21,S-20261113-073821-0616,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.58,Cash,0,0,1,1
+2026-11-13,07:59:50,S-20261113-075950-0615,Marca Piña Vinegar 1L,Condiments & Sauces,pc,1,55.0,46.84,Cash,0,0,1,1
+2026-11-13,09:18:46,S-20261113-091846-0618,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,Cash,0,0,1,1
+2026-11-13,09:18:46,S-20261113-091846-0618,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,Cash,0,0,1,1
+2026-11-13,09:18:46,S-20261113-091846-0618,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-11-13,09:18:46,S-20261113-091846-0618,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-11-13,09:28:41,S-20261113-092841-0617,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Utang,0,0,1,1
+2026-11-13,09:28:41,S-20261113-092841-0617,Century Tuna Flakes in Oil Flat,Canned Goods,pc,1,55.0,47.66,Utang,0,0,1,1
+2026-11-13,10:53:28,S-20261113-105328-0619,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,Cash,0,0,1,1
+2026-11-13,12:28:59,S-20261113-122859-0620,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,Cash,0,0,1,1
+2026-11-13,12:47:26,S-20261113-124726-0621,Alaska Classic Condensed Small,"Dairy, Milk & Cheese",pc,1,50.0,43.64,Cash,0,0,1,1
+2026-11-13,13:13:50,S-20261113-131350-0622,Angel All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,45.0,37.31,Cash,0,0,1,1
+2026-11-13,15:12:55,S-20261113-151255-0623,Jersey Condensada - Mango,"Dairy, Milk & Cheese",pc,1,65.0,55.57,Utang,0,0,1,1
+2026-11-13,18:02:02,S-20261113-180202-0624,Angel All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,45.0,37.31,Utang,0,0,1,1
+2026-11-13,18:02:02,S-20261113-180202-0624,Alaska Classic Condensed Small,"Dairy, Milk & Cheese",pc,1,50.0,43.64,Utang,0,0,1,1
+2026-11-13,20:47:56,S-20261113-204756-0625,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Utang,0,0,1,1
+2026-11-14,07:32:07,S-20261114-073207-0626,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Cash,0,0,1,1
+2026-11-14,08:22:10,S-20261114-082210-0627,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,GCash,0,0,1,1
+2026-11-14,09:03:12,S-20261114-090312-0628,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Cash,0,0,1,1
+2026-11-14,09:28:06,S-20261114-092806-0630,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-14,09:52:35,S-20261114-095235-0629,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-11-14,09:52:35,S-20261114-095235-0629,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,3,11.0,8.58,Cash,0,0,1,1
+2026-11-14,10:11:26,S-20261114-101126-0633,Frabelle Chicken Franks 1kg,Frozen & Processed Meats,pc,2,180.0,155.68,Cash,0,0,1,1
+2026-11-14,10:11:26,S-20261114-101126-0633,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,0,1,1
+2026-11-14,10:11:26,S-20261114-101126-0633,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.58,Cash,0,0,1,1
+2026-11-14,10:11:26,S-20261114-101126-0633,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Cash,0,0,1,1
+2026-11-14,10:39:40,S-20261114-103940-0631,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,Cash,0,0,1,1
+2026-11-14,10:43:06,S-20261114-104306-0632,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-11-14,10:43:06,S-20261114-104306-0632,UFC Banana Catsup 100g,Condiments & Sauces,pc,2,15.0,11.86,Cash,1,0,1,1
+2026-11-14,12:30:14,S-20261114-123014-0634,Beans Small,Sweet Preserves,pc,1,75.0,64.06,Cash,0,0,1,1
+2026-11-14,12:48:05,S-20261114-124805-0635,Marca Piña Soy Sauce 350ml,Condiments & Sauces,pc,1,28.0,22.98,Cash,0,0,1,1
+2026-11-14,12:48:05,S-20261114-124805-0635,Bigtime Cheese 200g,"Dairy, Milk & Cheese",pc,2,45.0,36.37,Cash,0,0,1,1
+2026-11-14,12:48:05,S-20261114-124805-0635,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,1,0,1,1
+2026-11-14,12:48:05,S-20261114-124805-0635,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.85,Cash,0,0,1,1
+2026-11-14,13:18:22,S-20261114-131822-0636,Cream All-Purpose Flour 70g,Baking Ingredients,pc,1,20.0,16.24,Cash,0,0,1,1
+2026-11-14,13:18:22,S-20261114-131822-0636,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-11-14,14:01:29,S-20261114-140129-0638,Papa Catsup 320g,Condiments & Sauces,pc,1,30.0,24.74,Cash,0,0,1,1
+2026-11-14,14:36:18,S-20261114-143618-0637,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-11-14,14:36:18,S-20261114-143618-0637,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.85,Cash,0,0,1,1
+2026-11-14,15:43:33,S-20261114-154333-0639,Magnolia Cheese 180g,"Dairy, Milk & Cheese",pc,1,50.0,42.75,Cash,0,0,1,1
+2026-11-14,15:43:33,S-20261114-154333-0639,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,Cash,0,0,1,1
+2026-11-14,15:43:33,S-20261114-154333-0639,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,1,45.0,37.24,Cash,0,0,1,1
+2026-11-14,15:43:33,S-20261114-154333-0639,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,2,40.0,32.74,Cash,0,0,1,1
+2026-11-14,15:43:33,S-20261114-154333-0639,Nata Small,Sweet Preserves,pc,1,70.0,60.52,Cash,0,0,1,1
+2026-11-14,15:47:56,S-20261114-154756-0640,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,1,38.0,31.28,GCash,0,0,1,1
+2026-11-14,15:47:56,S-20261114-154756-0640,Alaska Crema 125ml,"Dairy, Milk & Cheese",pc,1,40.0,32.4,GCash,0,0,1,1
+2026-11-14,15:47:56,S-20261114-154756-0640,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,GCash,0,0,1,1
+2026-11-14,15:47:56,S-20261114-154756-0640,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,GCash,0,0,1,1
+2026-11-14,16:12:35,S-20261114-161235-0641,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,0,1,1
+2026-11-14,16:12:35,S-20261114-161235-0641,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,0,1,1
+2026-11-14,16:12:35,S-20261114-161235-0641,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,0,1,1
+2026-11-14,16:26:41,S-20261114-162641-0642,Silver Swan / Datu Puti Soy Sauce 1L,Condiments & Sauces,pc,1,70.0,60.05,Cash,0,0,1,1
+2026-11-14,16:26:41,S-20261114-162641-0642,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-11-14,17:23:57,S-20261114-172357-0644,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,Cash,0,0,1,1
+2026-11-14,17:23:57,S-20261114-172357-0644,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-11-14,17:28:36,S-20261114-172836-0643,Jersey Condensada 310ml,"Dairy, Milk & Cheese",pc,1,47.0,39.39,Cash,0,0,1,1
+2026-11-14,17:49:34,S-20261114-174934-0645,Cowbell Evap Big,"Dairy, Milk & Cheese",pc,2,35.0,28.69,GCash,0,0,1,1
+2026-11-14,17:49:34,S-20261114-174934-0645,Jolly Mushroom Whole Small,Canned Goods,pc,1,48.0,40.16,GCash,0,0,1,1
+2026-11-14,17:49:34,S-20261114-174934-0645,Marca Piña Soy Sauce 350ml,Condiments & Sauces,pc,1,28.0,22.98,GCash,0,0,1,1
+2026-11-14,18:55:07,S-20261114-185507-0646,Jersey Condensada - Buko Pandan,"Dairy, Milk & Cheese",pc,1,65.0,54.6,Cash,0,0,1,1
+2026-11-14,19:46:32,S-20261114-194632-0647,Daily Quezo 165g,"Dairy, Milk & Cheese",pc,1,45.0,37.21,GCash,0,0,1,1
+2026-11-14,21:18:49,S-20261114-211849-0648,Alaska Evaporada Small,"Dairy, Milk & Cheese",pc,1,23.0,19.19,Cash,0,0,1,1
+2026-11-15,06:15:31,S-20261115-061531-0650,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,3,11.0,8.58,Cash,0,0,1,1
+2026-11-15,06:22:33,S-20261115-062233-0649,Hunt's Pork & Beans,Canned Goods,pc,1,65.0,54.64,Cash,0,0,1,1
+2026-11-15,06:22:33,S-20261115-062233-0649,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-11-15,06:22:33,S-20261115-062233-0649,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-11-15,06:22:33,S-20261115-062233-0649,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-11-15,08:57:04,S-20261115-085704-0651,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,Cash,0,0,1,1
+2026-11-15,08:57:04,S-20261115-085704-0651,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,Cash,0,0,1,1
+2026-11-15,08:57:04,S-20261115-085704-0651,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-11-15,10:03:59,S-20261115-100359-0653,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,0,1,1
+2026-11-15,10:16:24,S-20261115-101624-0652,UFC Banana Catsup 100g,Condiments & Sauces,pc,2,15.0,11.86,Cash,0,0,1,1
+2026-11-15,11:02:13,S-20261115-110213-0656,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,GCash,0,0,1,1
+2026-11-15,11:03:41,S-20261115-110341-0654,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,0,1,1
+2026-11-15,11:29:09,S-20261115-112909-0655,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,3,15.0,11.96,Cash,0,0,1,1
+2026-11-15,12:21:28,S-20261115-122128-0658,Alaska Crema 125ml,"Dairy, Milk & Cheese",pc,2,40.0,32.4,Cash,0,0,1,1
+2026-11-15,12:33:35,S-20261115-123335-0660,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,GCash,0,0,1,1
+2026-11-15,12:33:35,S-20261115-123335-0660,Jersey Condensada - Buko Pandan,"Dairy, Milk & Cheese",pc,1,65.0,54.6,GCash,0,0,1,1
+2026-11-15,12:33:35,S-20261115-123335-0660,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,GCash,0,0,1,1
+2026-11-15,12:39:09,S-20261115-123909-0657,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,GCash,0,0,1,1
+2026-11-15,12:39:09,S-20261115-123909-0657,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,GCash,0,0,1,1
+2026-11-15,12:39:09,S-20261115-123909-0657,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,GCash,0,0,1,1
+2026-11-15,12:39:09,S-20261115-123909-0657,Jolly Garbanzos Big,Canned Goods,pc,1,65.0,56.28,GCash,0,0,1,1
+2026-11-15,12:45:54,S-20261115-124554-0659,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-11-15,13:51:22,S-20261115-135122-0661,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,1,38.0,31.28,Cash,0,0,1,1
+2026-11-15,13:51:22,S-20261115-135122-0661,Century Tuna Flakes in Oil Small,Canned Goods,pc,2,42.0,33.66,Cash,0,0,1,1
+2026-11-15,15:22:18,S-20261115-152218-0662,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,2,38.0,30.85,Cash,0,0,1,1
+2026-11-15,16:09:21,S-20261115-160921-0663,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,GCash,0,0,1,1
+2026-11-15,16:09:21,S-20261115-160921-0663,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,GCash,0,0,1,1
+2026-11-15,16:09:21,S-20261115-160921-0663,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,GCash,0,0,1,1
+2026-11-15,16:09:21,S-20261115-160921-0663,UFC Banana Catsup 550g,Condiments & Sauces,pc,1,60.0,51.76,GCash,0,0,1,1
+2026-11-15,17:13:21,S-20261115-171321-0664,Angel All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,45.0,37.31,Cash,0,0,1,1
+2026-11-15,17:13:21,S-20261115-171321-0664,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-11-15,17:13:21,S-20261115-171321-0664,Cream All-Purpose Flour 70g,Baking Ingredients,pc,1,20.0,16.24,Cash,0,0,1,1
+2026-11-15,17:24:59,S-20261115-172459-0667,UFC Banana Catsup 100g,Condiments & Sauces,pc,3,15.0,11.86,Cash,0,0,1,1
+2026-11-15,17:24:59,S-20261115-172459-0667,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-11-15,17:32:01,S-20261115-173201-0668,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,GCash,0,0,1,1
+2026-11-15,17:34:44,S-20261115-173444-0666,Jolly Garbanzos Big,Canned Goods,pc,1,65.0,56.28,GCash,0,0,1,1
+2026-11-15,17:40:03,S-20261115-174003-0669,MJB Pork Sisig 1/4kg,Frozen & Processed Meats,pc,1,80.0,70.71,Cash,0,0,1,1
+2026-11-15,17:40:03,S-20261115-174003-0669,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,Cash,0,0,1,1
+2026-11-15,17:40:03,S-20261115-174003-0669,Mang Tomas All-Around Sarsa 560g,Condiments & Sauces,pc,1,65.0,56.13,Cash,0,0,1,1
+2026-11-15,17:40:03,S-20261115-174003-0669,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,Cash,0,0,1,1
+2026-11-15,17:51:00,S-20261115-175100-0665,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-11-15,20:50:44,S-20261115-205044-0670,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-11-15,21:07:28,S-20261115-210728-0672,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,GCash,0,0,1,1
+2026-11-15,21:07:28,S-20261115-210728-0672,Bigtime Cheese 200g,"Dairy, Milk & Cheese",pc,2,45.0,36.37,GCash,0,0,1,1
+2026-11-15,21:07:28,S-20261115-210728-0672,Alaska Evaporada Small,"Dairy, Milk & Cheese",pc,1,23.0,19.19,GCash,0,0,1,1
+2026-11-15,21:07:28,S-20261115-210728-0672,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,GCash,0,0,1,1
+2026-11-15,21:24:50,S-20261115-212450-0671,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,GCash,0,0,1,1
+2026-11-16,06:40:01,S-20261116-064001-0673,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,2,45.0,37.06,Cash,0,0,1,1
+2026-11-16,06:40:01,S-20261116-064001-0673,Bigtime Cheese 200g,"Dairy, Milk & Cheese",pc,1,45.0,36.37,Cash,0,0,1,1
+2026-11-16,07:15:01,S-20261116-071501-0676,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-11-16,07:22:55,S-20261116-072255-0674,Alaska Evaporada Small,"Dairy, Milk & Cheese",pc,1,23.0,19.19,Cash,0,0,1,1
+2026-11-16,07:24:25,S-20261116-072425-0675,Daily Quezo 165g,"Dairy, Milk & Cheese",pc,1,45.0,37.21,Cash,0,0,1,1
+2026-11-16,07:24:25,S-20261116-072425-0675,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,1,38.0,31.28,Cash,0,0,1,1
+2026-11-16,07:24:25,S-20261116-072425-0675,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,1,38.0,32.26,Cash,0,0,1,1
+2026-11-16,08:15:36,S-20261116-081536-0679,Del Monte Spaghetti Sauce - Filipino 500g,Tomato & Pasta Sauces,pc,1,80.0,67.67,GCash,0,0,1,1
+2026-11-16,08:15:36,S-20261116-081536-0679,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,2,22.0,18.02,GCash,0,0,1,1
+2026-11-16,08:15:36,S-20261116-081536-0679,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,GCash,1,0,1,1
+2026-11-16,08:45:18,S-20261116-084518-0678,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,1,0,1,1
+2026-11-16,08:59:14,S-20261116-085914-0677,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,1,0,1,1
+2026-11-16,09:36:59,S-20261116-093659-0680,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,0,1,1
+2026-11-16,10:15:54,S-20261116-101554-0681,Jolly Mushroom Whole Small,Canned Goods,pc,1,48.0,40.16,GCash,0,0,1,1
+2026-11-16,10:31:49,S-20261116-103149-0682,Del Monte Tomato Paste 150g,Tomato & Pasta Sauces,pc,1,38.0,30.33,GCash,0,0,1,1
+2026-11-16,10:42:23,S-20261116-104223-0683,Clara Ole Carbonara Sauce 200g,Tomato & Pasta Sauces,pc,1,48.0,41.83,Cash,0,0,1,1
+2026-11-16,10:42:23,S-20261116-104223-0683,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,1,0,1,1
+2026-11-16,11:27:45,S-20261116-112745-0684,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-16,11:27:45,S-20261116-112745-0684,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-11-16,12:02:36,S-20261116-120236-0685,Del Monte Tomato Sauce 200g,Tomato & Pasta Sauces,pc,1,30.0,24.8,Cash,0,0,1,1
+2026-11-16,12:02:36,S-20261116-120236-0685,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,1,18.0,15.15,Cash,0,0,1,1
+2026-11-16,12:02:36,S-20261116-120236-0685,Purefoods Corned Beef Small,Canned Goods,pc,1,98.0,85.5,Cash,0,0,1,1
+2026-11-16,12:31:20,S-20261116-123120-0686,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,2,38.0,30.85,Cash,0,0,1,1
+2026-11-16,14:43:53,S-20261116-144353-0687,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,Cash,0,0,1,1
+2026-11-16,14:43:53,S-20261116-144353-0687,UFC Banana Catsup 550g,Condiments & Sauces,pc,1,60.0,51.76,Cash,0,0,1,1
+2026-11-16,16:01:36,S-20261116-160136-0689,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,GCash,0,0,1,1
+2026-11-16,16:01:36,S-20261116-160136-0689,Purefoods Corned Beef Small,Canned Goods,pc,1,98.0,85.5,GCash,0,0,1,1
+2026-11-16,16:26:33,S-20261116-162633-0688,Angel All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,45.0,37.31,GCash,0,0,1,1
+2026-11-16,16:39:11,S-20261116-163911-0690,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-11-16,16:39:11,S-20261116-163911-0690,Temple Black Beans,Canned Goods,pc,1,38.0,31.57,Cash,0,0,1,1
+2026-11-16,18:16:49,S-20261116-181649-0692,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,Cash,0,0,1,1
+2026-11-16,18:16:49,S-20261116-181649-0692,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-11-16,18:16:49,S-20261116-181649-0692,Alaska Classic Condensed Small,"Dairy, Milk & Cheese",pc,1,50.0,43.64,Cash,0,0,1,1
+2026-11-16,18:16:49,S-20261116-181649-0692,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,1,37.0,30.16,Cash,0,0,1,1
+2026-11-16,18:39:50,S-20261116-183950-0691,Magnolia Cheese 180g,"Dairy, Milk & Cheese",pc,1,50.0,42.75,Cash,0,0,1,1
+2026-11-16,18:39:50,S-20261116-183950-0691,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-11-16,18:58:11,S-20261116-185811-0693,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-11-17,06:47:30,S-20261117-064730-0694,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,2,22.0,18.02,Cash,0,0,1,1
+2026-11-17,07:31:41,S-20261117-073141-0695,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-17,08:45:58,S-20261117-084558-0696,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,GCash,0,0,1,1
+2026-11-17,08:45:58,S-20261117-084558-0696,Del Monte Spaghetti Sauce - Filipino 250g,Tomato & Pasta Sauces,pc,1,45.0,38.48,GCash,0,0,1,1
+2026-11-17,08:45:58,S-20261117-084558-0696,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,GCash,0,0,1,1
+2026-11-17,08:45:58,S-20261117-084558-0696,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,GCash,0,0,1,1
+2026-11-17,08:53:18,S-20261117-085318-0697,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-17,08:53:18,S-20261117-085318-0697,Del Monte Spaghetti Sauce - Filipino 500g,Tomato & Pasta Sauces,pc,1,80.0,67.67,Cash,0,0,1,1
+2026-11-17,08:53:18,S-20261117-085318-0697,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-11-17,11:45:53,S-20261117-114553-0698,Cowbell Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.69,Cash,0,0,1,1
+2026-11-17,11:45:53,S-20261117-114553-0698,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,0,1,1
+2026-11-17,11:45:53,S-20261117-114553-0698,Del Monte Spaghetti Sauce - Creamy & Cheese 900g,Tomato & Pasta Sauces,pc,1,115.0,96.65,Cash,0,0,1,1
+2026-11-17,14:29:21,S-20261117-142921-0699,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,GCash,0,0,1,1
+2026-11-17,15:39:07,S-20261117-153907-0700,Daily Quezo 165g,"Dairy, Milk & Cheese",pc,1,45.0,37.21,Cash,0,0,1,1
+2026-11-17,15:39:07,S-20261117-153907-0700,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,2,35.0,28.09,Cash,0,0,1,1
+2026-11-17,17:52:21,S-20261117-175221-0701,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,Cash,0,0,1,1
+2026-11-17,18:53:25,S-20261117-185325-0702,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,Cash,0,0,1,1
+2026-11-17,18:53:25,S-20261117-185325-0702,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-11-17,19:58:22,S-20261117-195822-0703,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-11-17,21:43:55,S-20261117-214355-0704,Del Monte Spaghetti Sauce - Italian 500g,Tomato & Pasta Sauces,pc,1,80.0,67.36,Cash,0,0,1,1
+2026-11-18,07:35:04,S-20261118-073504-0705,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,GCash,0,1,1,1
+2026-11-18,08:07:31,S-20261118-080731-0706,Del Monte Spaghetti Sauce - Filipino 250g,Tomato & Pasta Sauces,pc,1,45.0,38.48,Utang,0,1,1,1
+2026-11-18,08:07:31,S-20261118-080731-0706,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Utang,0,1,1,1
+2026-11-18,08:13:36,S-20261118-081336-0707,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,Cash,0,1,1,1
+2026-11-18,11:37:47,S-20261118-113747-0708,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,2,45.0,37.06,Cash,0,1,1,1
+2026-11-18,12:08:39,S-20261118-120839-0711,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,1,1,1
+2026-11-18,12:27:42,S-20261118-122742-0709,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,Utang,0,1,1,1
+2026-11-18,12:27:42,S-20261118-122742-0709,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Utang,0,1,1,1
+2026-11-18,12:43:42,S-20261118-124342-0710,Jersey Evap Big,"Dairy, Milk & Cheese",pc,2,35.0,28.43,Cash,0,1,1,1
+2026-11-18,12:43:42,S-20261118-124342-0710,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.58,Cash,0,1,1,1
+2026-11-18,16:47:44,S-20261118-164744-0712,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,1,1,1
+2026-11-18,17:19:54,S-20261118-171954-0713,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,1,1,1
+2026-11-18,17:19:54,S-20261118-171954-0713,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.58,Cash,0,1,1,1
+2026-11-18,17:19:54,S-20261118-171954-0713,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,Cash,0,1,1,1
+2026-11-18,18:26:12,S-20261118-182612-0714,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,GCash,0,1,1,1
+2026-11-18,18:26:12,S-20261118-182612-0714,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,GCash,0,1,1,1
+2026-11-18,21:04:52,S-20261118-210452-0715,Del Monte Spaghetti Sauce - Filipino 500g,Tomato & Pasta Sauces,pc,1,80.0,67.67,Cash,0,1,1,1
+2026-11-19,08:28:37,S-20261119-082837-0718,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Utang,0,1,1,1
+2026-11-19,08:28:37,S-20261119-082837-0718,Cream All-Purpose Flour 70g,Baking Ingredients,pc,1,20.0,16.24,Utang,0,1,1,1
+2026-11-19,08:33:23,S-20261119-083323-0717,Alaska Evaporada Small,"Dairy, Milk & Cheese",pc,1,23.0,19.19,GCash,0,1,1,1
+2026-11-19,08:42:24,S-20261119-084224-0716,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,GCash,0,1,1,1
+2026-11-19,08:42:24,S-20261119-084224-0716,Eden Cheese 165g,"Dairy, Milk & Cheese",pc,1,62.0,54.06,GCash,0,1,1,1
+2026-11-19,09:17:26,S-20261119-091726-0719,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,1,1,1
+2026-11-19,09:17:26,S-20261119-091726-0719,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Cash,0,1,1,1
+2026-11-19,10:16:17,S-20261119-101617-0720,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,1,1,1
+2026-11-19,10:16:17,S-20261119-101617-0720,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,Cash,0,1,1,1
+2026-11-19,10:16:17,S-20261119-101617-0720,Marca Piña Vinegar 1L,Condiments & Sauces,pc,1,55.0,46.84,Cash,0,1,1,1
+2026-11-19,11:59:48,S-20261119-115948-0721,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,1,38.0,32.26,Utang,0,1,1,1
+2026-11-19,13:20:10,S-20261119-132010-0722,Maling Luncheon Meat Local Chicken,Canned Goods,pc,1,80.0,71.72,Cash,0,1,1,1
+2026-11-19,13:20:10,S-20261119-132010-0722,Jersey All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,65.0,55.72,Cash,0,1,1,1
+2026-11-19,16:52:20,S-20261119-165220-0723,Angel Kremquezo 400ml,"Dairy, Milk & Cheese",pc,1,68.0,58.51,Cash,0,1,1,1
+2026-11-19,17:37:35,S-20261119-173735-0724,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,1,1,1
+2026-11-19,17:37:35,S-20261119-173735-0724,Alaska Crema 125ml,"Dairy, Milk & Cheese",pc,1,40.0,32.4,Cash,0,1,1,1
+2026-11-20,06:22:36,S-20261120-062236-0726,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,1,37.0,30.16,Cash,0,0,1,1
+2026-11-20,06:24:28,S-20261120-062428-0725,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,Cash,0,0,1,1
+2026-11-20,06:24:28,S-20261120-062428-0725,Alaska Evaporada Small,"Dairy, Milk & Cheese",pc,1,23.0,19.19,Cash,0,0,1,1
+2026-11-20,06:24:28,S-20261120-062428-0725,Jolly Garbanzos Big,Canned Goods,pc,1,65.0,56.28,Cash,0,0,1,1
+2026-11-20,07:09:24,S-20261120-070924-0727,Century Tuna Hot & Spicy Small,Canned Goods,pc,1,43.0,35.46,Cash,0,0,1,1
+2026-11-20,07:34:23,S-20261120-073423-0728,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-20,08:43:42,S-20261120-084342-0730,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,GCash,0,0,1,1
+2026-11-20,08:47:43,S-20261120-084743-0729,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-11-20,09:06:03,S-20261120-090603-0733,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-11-20,09:15:39,S-20261120-091539-0732,Hansung Luncheon Meat,Canned Goods,pc,1,115.0,97.5,Cash,0,0,1,1
+2026-11-20,09:15:39,S-20261120-091539-0732,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Cash,0,0,1,1
+2026-11-20,09:58:15,S-20261120-095815-0731,Cowbell Condensada Big,"Dairy, Milk & Cheese",pc,1,48.0,42.0,Cash,0,0,1,1
+2026-11-20,11:23:32,S-20261120-112332-0734,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,Cash,0,0,1,1
+2026-11-20,13:50:42,S-20261120-135042-0735,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,Cash,0,0,1,1
+2026-11-20,14:59:25,S-20261120-145925-0736,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,Cash,0,0,1,1
+2026-11-20,15:17:05,S-20261120-151705-0737,Eden Cheese 430g,"Dairy, Milk & Cheese",pc,1,155.0,132.46,Cash,0,0,1,1
+2026-11-20,16:31:29,S-20261120-163129-0738,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-11-20,16:31:29,S-20261120-163129-0738,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-11-20,17:25:06,S-20261120-172506-0739,Angel All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,45.0,37.31,Cash,0,0,1,1
+2026-11-20,17:25:06,S-20261120-172506-0739,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,Cash,0,0,1,1
+2026-11-20,18:29:55,S-20261120-182955-0741,Jolly Green Peas Small,Canned Goods,pc,2,35.0,29.08,Cash,0,0,1,1
+2026-11-20,18:59:47,S-20261120-185947-0740,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-11-20,19:09:57,S-20261120-190957-0742,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Cash,0,0,1,1
+2026-11-20,19:50:54,S-20261120-195054-0743,Angel Kremquezo 400ml,"Dairy, Milk & Cheese",pc,1,68.0,58.51,Cash,0,0,1,1
+2026-11-20,20:48:33,S-20261120-204833-0744,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,Utang,0,0,1,1
+2026-11-20,20:48:33,S-20261120-204833-0744,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Utang,0,0,1,1
+2026-11-21,06:39:53,S-20261121-063953-0745,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,2,38.0,31.28,Utang,0,0,1,1
+2026-11-21,07:39:29,S-20261121-073929-0746,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,2,13.0,10.08,GCash,0,0,1,1
+2026-11-21,07:39:29,S-20261121-073929-0746,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,GCash,0,0,1,1
+2026-11-21,08:58:44,S-20261121-085844-0747,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-21,08:58:44,S-20261121-085844-0747,Daily Quezo 165g,"Dairy, Milk & Cheese",pc,1,45.0,37.21,Cash,0,0,1,1
+2026-11-21,09:45:49,S-20261121-094549-0748,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,2,37.0,30.16,Cash,0,0,1,1
+2026-11-21,10:57:10,S-20261121-105710-0749,Nestle All-Purpose Cream 125ml,"Dairy, Milk & Cheese",pc,1,45.0,37.24,GCash,0,0,1,1
+2026-11-21,10:57:10,S-20261121-105710-0749,Nata Small,Sweet Preserves,pc,1,70.0,60.52,GCash,0,0,1,1
+2026-11-21,11:34:47,S-20261121-113447-0750,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,Cash,0,0,1,1
+2026-11-21,12:01:21,S-20261121-120121-0752,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,2,40.0,32.74,Cash,0,0,1,1
+2026-11-21,12:55:33,S-20261121-125533-0751,UFC Banana Catsup 550g,Condiments & Sauces,pc,1,60.0,51.76,GCash,0,0,1,1
+2026-11-21,12:55:33,S-20261121-125533-0751,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,GCash,0,0,1,1
+2026-11-21,14:37:56,S-20261121-143756-0753,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,2,8.0,6.15,GCash,0,0,1,1
+2026-11-21,16:52:01,S-20261121-165201-0756,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,Cash,0,0,1,1
+2026-11-21,16:52:01,S-20261121-165201-0756,Silver Swan / Datu Puti Soy Sauce 1L,Condiments & Sauces,pc,1,70.0,60.05,Cash,0,0,1,1
+2026-11-21,16:52:01,S-20261121-165201-0756,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-21,16:53:12,S-20261121-165312-0754,UFC Mushroom Small,Canned Goods,pc,1,40.0,32.06,Cash,0,0,1,1
+2026-11-21,16:55:34,S-20261121-165534-0755,Bigtime Cheese 200g,"Dairy, Milk & Cheese",pc,1,45.0,36.37,Cash,0,0,1,1
+2026-11-21,17:07:07,S-20261121-170707-0757,Century Tuna Hot & Spicy Small,Canned Goods,pc,1,43.0,35.46,Cash,0,0,1,1
+2026-11-21,18:49:51,S-20261121-184951-0758,Alaska Classic Evap Big,"Dairy, Milk & Cheese",pc,1,62.0,54.37,Cash,0,0,1,1
+2026-11-21,18:49:51,S-20261121-184951-0758,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,Cash,0,0,1,1
+2026-11-21,19:10:58,S-20261121-191058-0759,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Utang,0,0,1,1
+2026-11-21,20:44:24,S-20261121-204424-0760,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-11-22,06:02:58,S-20261122-060258-0761,Del Monte Tomato Paste 150g,Tomato & Pasta Sauces,pc,1,38.0,30.33,Cash,0,0,1,1
+2026-11-22,06:12:59,S-20261122-061259-0764,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Cash,0,0,1,1
+2026-11-22,06:15:31,S-20261122-061531-0765,Del Monte Spaghetti Sauce - Filipino 250g,Tomato & Pasta Sauces,pc,2,45.0,38.48,Cash,0,0,1,1
+2026-11-22,06:15:31,S-20261122-061531-0765,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-11-22,06:32:43,S-20261122-063243-0763,Alaska Classic Condensed Small,"Dairy, Milk & Cheese",pc,1,50.0,43.64,Cash,0,0,1,1
+2026-11-22,06:39:03,S-20261122-063903-0762,Doreen Condensada Big,"Dairy, Milk & Cheese",pc,1,115.0,100.07,GCash,0,0,1,1
+2026-11-22,07:19:45,S-20261122-071945-0766,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,Utang,0,0,1,1
+2026-11-22,07:19:45,S-20261122-071945-0766,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Utang,0,0,1,1
+2026-11-22,07:19:45,S-20261122-071945-0766,Eden Cheese 165g,"Dairy, Milk & Cheese",pc,1,62.0,54.06,Utang,0,0,1,1
+2026-11-22,08:08:28,S-20261122-080828-0767,Del Monte Spaghetti Sauce - Sweet Style 500g,Tomato & Pasta Sauces,pc,1,80.0,68.04,Cash,0,0,1,1
+2026-11-22,08:08:28,S-20261122-080828-0767,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,Cash,0,0,1,1
+2026-11-22,08:08:28,S-20261122-080828-0767,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-11-22,08:08:28,S-20261122-080828-0767,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-11-22,10:07:08,S-20261122-100708-0769,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-11-22,10:30:50,S-20261122-103050-0768,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,GCash,0,0,1,1
+2026-11-22,10:30:50,S-20261122-103050-0768,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,GCash,0,0,1,1
+2026-11-22,10:30:50,S-20261122-103050-0768,Purefoods Corned Beef 230g,Canned Goods,pc,1,130.0,110.68,GCash,0,0,1,1
+2026-11-22,10:30:50,S-20261122-103050-0768,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,GCash,0,0,1,1
+2026-11-22,11:45:30,S-20261122-114530-0770,UFC Sweet Chili Sauce 320g,Condiments & Sauces,pc,1,48.0,41.16,Cash,0,0,1,1
+2026-11-22,13:04:46,S-20261122-130446-0771,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,3,10.0,7.88,Cash,0,0,1,1
+2026-11-22,13:22:53,S-20261122-132253-0772,Marca Piña Cane Vinegar 350ml,Condiments & Sauces,pc,2,25.0,20.52,Cash,0,0,1,1
+2026-11-22,13:22:53,S-20261122-132253-0772,Magnolia All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,70.0,63.27,Cash,0,0,1,1
+2026-11-22,16:05:29,S-20261122-160529-0773,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-22,16:08:13,S-20261122-160813-0775,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-11-22,16:37:56,S-20261122-163756-0774,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,GCash,0,0,1,1
+2026-11-22,17:57:07,S-20261122-175707-0776,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Utang,0,0,1,1
+2026-11-22,17:58:47,S-20261122-175847-0777,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-11-22,18:46:55,S-20261122-184655-0778,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-11-22,19:48:06,S-20261122-194806-0779,Century Tuna Flakes in Oil 425g,Canned Goods,pc,1,115.0,98.33,Utang,0,0,1,1
+2026-11-22,20:11:00,S-20261122-201100-0780,Jolly Mushroom Pcs & Stems Small,Canned Goods,pc,1,45.0,37.25,GCash,0,0,1,1
+2026-11-22,20:11:00,S-20261122-201100-0780,Temple Black Beans,Canned Goods,pc,1,38.0,31.57,GCash,0,0,1,1
+2026-11-23,09:01:41,S-20261123-090141-0781,Del Monte Tomato Paste 150g,Tomato & Pasta Sauces,pc,1,38.0,30.33,Cash,0,1,1,1
+2026-11-23,12:50:36,S-20261123-125036-0782,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,GCash,0,1,1,1
+2026-11-23,12:50:36,S-20261123-125036-0782,Angel All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,45.0,37.31,GCash,0,1,1,1
+2026-11-23,14:05:38,S-20261123-140538-0783,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,1,1,1
+2026-11-23,14:59:48,S-20261123-145948-0784,Jersey Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.43,Cash,0,1,1,1
+2026-11-23,16:52:42,S-20261123-165242-0785,UFC Banana Catsup 550g,Condiments & Sauces,pc,1,60.0,51.76,Utang,0,1,1,1
+2026-11-23,16:52:42,S-20261123-165242-0785,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,2,22.0,18.02,Utang,0,1,1,1
+2026-11-23,17:49:42,S-20261123-174942-0786,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,2,18.0,14.26,Cash,0,1,1,1
+2026-11-23,17:49:42,S-20261123-174942-0786,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,1,1,1
+2026-11-23,17:49:42,S-20261123-174942-0786,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,1,1,1
+2026-11-23,17:49:42,S-20261123-174942-0786,Datu Puti / Lorins Patis 1L,Condiments & Sauces,pc,1,85.0,72.85,Cash,0,1,1,1
+2026-11-23,19:03:02,S-20261123-190302-0788,Jolly Mushroom Sliced Big,Canned Goods,pc,1,65.0,55.66,Cash,0,1,1,1
+2026-11-23,19:10:19,S-20261123-191019-0787,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Utang,0,1,1,1
+2026-11-23,19:10:19,S-20261123-191019-0787,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Utang,0,1,1,1
+2026-11-24,06:11:06,S-20261124-061106-0793,UFC Banana Catsup 100g,Condiments & Sauces,pc,2,15.0,11.86,Cash,0,0,1,1
+2026-11-24,06:11:06,S-20261124-061106-0793,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-11-24,06:11:06,S-20261124-061106-0793,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-11-24,06:24:18,S-20261124-062418-0789,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,2,20.0,16.15,Cash,0,0,1,1
+2026-11-24,06:31:16,S-20261124-063116-0791,Alaska Crema 250ml,"Dairy, Milk & Cheese",pc,1,70.0,58.04,Cash,0,0,1,1
+2026-11-24,06:38:30,S-20261124-063830-0792,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-11-24,06:38:30,S-20261124-063830-0792,Alaska Classic Evap Small,"Dairy, Milk & Cheese",pc,1,37.0,30.16,Cash,0,0,1,1
+2026-11-24,06:55:52,S-20261124-065552-0790,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-11-24,07:13:50,S-20261124-071350-0794,Marca Piña Vinegar 1L,Condiments & Sauces,pc,1,55.0,46.84,Cash,0,0,1,1
+2026-11-24,07:13:50,S-20261124-071350-0794,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,0,1,1
+2026-11-24,07:13:50,S-20261124-071350-0794,UFC Banana Catsup 100g,Condiments & Sauces,pc,2,15.0,11.86,Cash,0,0,1,1
+2026-11-24,07:32:05,S-20261124-073205-0795,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Utang,0,0,1,1
+2026-11-24,07:32:05,S-20261124-073205-0795,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Utang,0,0,1,1
+2026-11-24,07:37:37,S-20261124-073737-0796,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,GCash,0,0,1,1
+2026-11-24,08:02:25,S-20261124-080225-0798,Alaska Classic Evap Big,"Dairy, Milk & Cheese",pc,1,62.0,54.37,GCash,0,0,1,1
+2026-11-24,08:21:32,S-20261124-082132-0797,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,Cash,0,0,1,1
+2026-11-24,08:21:32,S-20261124-082132-0797,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Cash,0,0,1,1
+2026-11-24,11:20:44,S-20261124-112044-0799,Del Monte Spaghetti Sauce - Creamy & Cheese 900g,Tomato & Pasta Sauces,pc,1,115.0,96.65,Cash,0,0,1,1
+2026-11-24,11:20:44,S-20261124-112044-0799,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-24,11:20:44,S-20261124-112044-0799,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-11-24,12:11:43,S-20261124-121143-0800,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Cash,0,0,1,1
+2026-11-24,15:55:37,S-20261124-155537-0801,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,2,38.0,32.26,GCash,0,0,1,1
+2026-11-24,15:55:37,S-20261124-155537-0801,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,GCash,0,0,1,1
+2026-11-24,16:18:22,S-20261124-161822-0802,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,Cash,0,0,1,1
+2026-11-24,16:18:22,S-20261124-161822-0802,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,2,15.0,11.96,Cash,0,0,1,1
+2026-11-24,16:18:22,S-20261124-161822-0802,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-11-24,16:25:16,S-20261124-162516-0803,Dip Catsup 1L,Condiments & Sauces,pc,2,45.0,36.64,Cash,0,0,1,1
+2026-11-24,16:25:16,S-20261124-162516-0803,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,Cash,0,0,1,1
+2026-11-24,16:25:16,S-20261124-162516-0803,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,2,8.0,6.15,Cash,0,0,1,1
+2026-11-24,18:15:04,S-20261124-181504-0804,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,1,38.0,31.28,Cash,0,0,1,1
+2026-11-24,19:53:36,S-20261124-195336-0805,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,Utang,0,0,1,1
+2026-11-25,06:53:48,S-20261125-065348-0806,Del Monte Spaghetti Sauce - Sweet Style 500g,Tomato & Pasta Sauces,pc,1,80.0,68.04,Cash,0,0,1,1
+2026-11-25,06:53:48,S-20261125-065348-0806,Eden Cheese 165g,"Dairy, Milk & Cheese",pc,1,62.0,54.06,Cash,0,0,1,1
+2026-11-25,07:55:09,S-20261125-075509-0807,Angel All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,45.0,37.31,Cash,0,0,1,1
+2026-11-25,08:32:14,S-20261125-083214-0809,Cream All-Purpose Flour 70g,Baking Ingredients,pc,1,20.0,16.24,Utang,0,0,1,1
+2026-11-25,08:57:35,S-20261125-085735-0808,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,0,1,1
+2026-11-25,09:21:24,S-20261125-092124-0810,Del Monte Spaghetti Sauce - Filipino 500g,Tomato & Pasta Sauces,pc,1,80.0,67.67,Cash,0,0,1,1
+2026-11-25,09:21:24,S-20261125-092124-0810,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,3,13.0,10.06,Cash,0,0,1,1
+2026-11-25,09:21:24,S-20261125-092124-0810,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-25,09:21:24,S-20261125-092124-0810,OK Cheese 500g,"Dairy, Milk & Cheese",pc,1,128.0,111.72,Cash,0,0,1,1
+2026-11-25,09:21:24,S-20261125-092124-0810,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-11-25,09:21:24,S-20261125-092124-0810,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-25,11:01:43,S-20261125-110143-0811,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,Cash,0,0,1,1
+2026-11-25,13:41:32,S-20261125-134132-0812,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-11-25,13:41:32,S-20261125-134132-0812,Del Monte Tomato Sauce 200g,Tomato & Pasta Sauces,pc,1,30.0,24.8,Cash,0,0,1,1
+2026-11-25,13:41:32,S-20261125-134132-0812,Purefoods Corned Beef 230g,Canned Goods,pc,1,130.0,110.68,Cash,0,0,1,1
+2026-11-25,14:47:15,S-20261125-144715-0813,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Utang,0,0,1,1
+2026-11-25,15:40:47,S-20261125-154047-0814,UFC Sweet Chili Sauce 320g,Condiments & Sauces,pc,1,48.0,41.16,Utang,0,0,1,1
+2026-11-25,15:40:47,S-20261125-154047-0814,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Utang,0,0,1,1
+2026-11-25,17:38:41,S-20261125-173841-0815,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Utang,0,0,1,1
+2026-11-25,18:18:55,S-20261125-181855-0816,Bigtime Cheese 200g,"Dairy, Milk & Cheese",pc,1,45.0,36.37,Cash,0,0,1,1
+2026-11-26,06:02:28,S-20261126-060228-0817,Marca Piña Cane Vinegar 350ml,Condiments & Sauces,pc,1,25.0,20.52,Utang,0,0,1,1
+2026-11-26,07:31:25,S-20261126-073125-0818,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,1,38.0,32.26,Cash,0,0,1,1
+2026-11-26,07:44:32,S-20261126-074432-0819,Alaska Crema 125ml,"Dairy, Milk & Cheese",pc,1,40.0,32.4,GCash,0,0,1,1
+2026-11-26,07:44:32,S-20261126-074432-0819,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,GCash,0,0,1,1
+2026-11-26,07:44:32,S-20261126-074432-0819,UFC Banana Catsup 320g,Condiments & Sauces,pc,1,32.0,26.15,GCash,0,0,1,1
+2026-11-26,09:00:22,S-20261126-090022-0820,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-26,09:00:22,S-20261126-090022-0820,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,2,8.0,6.15,Cash,0,0,1,1
+2026-11-26,12:23:59,S-20261126-122359-0821,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-11-26,13:01:08,S-20261126-130108-0822,Jufran Catsup 320g,Condiments & Sauces,pc,1,48.0,41.68,Cash,0,0,1,1
+2026-11-26,13:13:54,S-20261126-131354-0823,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Cash,0,0,1,1
+2026-11-26,14:14:49,S-20261126-141449-0824,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.85,Utang,0,0,1,1
+2026-11-26,14:14:49,S-20261126-141449-0824,Alpine Evap Small,"Dairy, Milk & Cheese",pc,1,47.0,40.0,Utang,0,0,1,1
+2026-11-26,15:11:54,S-20261126-151154-0825,Cream All-Purpose Flour 400g,Baking Ingredients,pc,1,70.0,62.23,Cash,0,0,1,1
+2026-11-26,15:56:05,S-20261126-155605-0826,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,GCash,0,0,1,1
+2026-11-26,15:56:05,S-20261126-155605-0826,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,3,12.0,9.02,GCash,0,0,1,1
+2026-11-26,17:38:56,S-20261126-173856-0827,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,2,14.0,11.01,Cash,0,0,1,1
+2026-11-26,17:38:56,S-20261126-173856-0827,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-11-27,06:17:13,S-20261127-061713-0828,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-27,06:17:13,S-20261127-061713-0828,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-27,06:47:28,S-20261127-064728-0830,Del Monte Spaghetti Sauce - Filipino 250g,Tomato & Pasta Sauces,pc,1,45.0,38.48,Cash,0,0,1,1
+2026-11-27,06:57:38,S-20261127-065738-0829,Alaska Evaporada Small,"Dairy, Milk & Cheese",pc,2,23.0,19.19,Cash,0,0,1,1
+2026-11-27,07:31:01,S-20261127-073101-0832,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Utang,0,0,1,1
+2026-11-27,07:40:26,S-20261127-074026-0831,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.58,Utang,0,0,1,1
+2026-11-27,07:40:26,S-20261127-074026-0831,Eden Cheese 165g,"Dairy, Milk & Cheese",pc,1,62.0,54.06,Utang,0,0,1,1
+2026-11-27,08:36:22,S-20261127-083622-0833,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-11-27,09:42:13,S-20261127-094213-0835,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-27,09:42:13,S-20261127-094213-0835,Alaska Condensada Big,"Dairy, Milk & Cheese",pc,1,64.0,54.93,Cash,0,0,1,1
+2026-11-27,09:43:31,S-20261127-094331-0834,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,1,45.0,36.5,Cash,0,0,1,1
+2026-11-27,09:43:31,S-20261127-094331-0834,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-11-27,11:54:19,S-20261127-115419-0836,UFC Banana Catsup 200g,Condiments & Sauces,pc,2,25.0,20.69,Cash,0,0,1,1
+2026-11-27,14:16:26,S-20261127-141626-0837,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Cash,0,0,1,1
+2026-11-27,14:16:26,S-20261127-141626-0837,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,Cash,0,0,1,1
+2026-11-27,15:19:51,S-20261127-151951-0838,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-11-27,17:08:30,S-20261127-170830-0840,Mang Tomas All-Around Sarsa 100g,Condiments & Sauces,pc,1,18.0,14.26,Cash,0,0,1,1
+2026-11-27,17:08:30,S-20261127-170830-0840,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,2,38.0,32.26,Cash,0,0,1,1
+2026-11-27,17:45:55,S-20261127-174555-0839,Cream Cornstarch 200g,Baking Ingredients,pc,1,35.0,28.89,Cash,0,0,1,1
+2026-11-27,18:56:13,S-20261127-185613-0841,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,GCash,0,0,1,1
+2026-11-27,18:56:13,S-20261127-185613-0841,Jolly Mushroom Sliced Small,Canned Goods,pc,1,45.0,35.58,GCash,0,0,1,1
+2026-11-27,18:56:13,S-20261127-185613-0841,Jolly Mushroom Pcs & Stems Big,Canned Goods,pc,1,65.0,55.71,GCash,0,0,1,1
+2026-11-27,19:06:22,S-20261127-190622-0843,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,2,10.0,7.88,Utang,0,0,1,1
+2026-11-27,19:26:07,S-20261127-192607-0842,UFC Sweet Chili Sauce 100g,Condiments & Sauces,pc,2,18.0,15.15,Cash,0,0,1,1
+2026-11-27,19:36:19,S-20261127-193619-0844,Cowbell Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.69,GCash,0,0,1,1
+2026-11-28,06:02:07,S-20261128-060207-0845,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-28,07:08:24,S-20261128-070824-0846,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Utang,0,0,1,1
+2026-11-28,07:08:24,S-20261128-070824-0846,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,Utang,0,0,1,1
+2026-11-28,08:01:58,S-20261128-080158-0847,Marca Piña Soy Sauce 350ml,Condiments & Sauces,pc,1,28.0,22.98,Cash,0,0,1,1
+2026-11-28,08:02:58,S-20261128-080258-0848,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,Utang,0,0,1,1
+2026-11-28,08:03:08,S-20261128-080308-0849,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,Cash,0,0,1,1
+2026-11-28,09:25:52,S-20261128-092552-0851,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,GCash,0,0,1,1
+2026-11-28,09:25:52,S-20261128-092552-0851,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,GCash,0,0,1,1
+2026-11-28,09:25:52,S-20261128-092552-0851,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,GCash,0,0,1,1
+2026-11-28,09:28:36,S-20261128-092836-0850,Marca Piña Cane Vinegar 350ml,Condiments & Sauces,pc,2,25.0,20.52,GCash,0,0,1,1
+2026-11-28,12:31:04,S-20261128-123104-0852,Angel Kremquezo 400ml,"Dairy, Milk & Cheese",pc,1,68.0,58.51,Cash,0,0,1,1
+2026-11-28,12:52:11,S-20261128-125211-0854,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,2,45.0,36.5,GCash,0,0,1,1
+2026-11-28,12:54:40,S-20261128-125440-0853,Jufran Sweet Chili Sauce 330g,Condiments & Sauces,pc,1,65.0,55.58,Cash,0,0,1,1
+2026-11-28,13:03:51,S-20261128-130351-0855,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,GCash,0,0,1,1
+2026-11-28,15:21:04,S-20261128-152104-0858,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,1,22.0,18.02,Utang,0,0,1,1
+2026-11-28,15:43:10,S-20261128-154310-0856,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,3,13.0,10.06,Utang,0,0,1,1
+2026-11-28,15:43:10,S-20261128-154310-0856,Mang Tomas All-Around Sarsa 330g,Condiments & Sauces,pc,1,48.0,41.15,Utang,0,0,1,1
+2026-11-28,15:43:10,S-20261128-154310-0856,Alpine Evap Big,"Dairy, Milk & Cheese",pc,1,75.0,64.71,Utang,0,0,1,1
+2026-11-28,15:53:08,S-20261128-155308-0859,Jolly Mushroom Pcs & Stems Big,Canned Goods,pc,1,65.0,55.71,Cash,0,0,1,1
+2026-11-28,15:53:08,S-20261128-155308-0859,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,Cash,0,0,1,1
+2026-11-28,15:59:37,S-20261128-155937-0857,Marca Piña Soy Sauce 350ml,Condiments & Sauces,pc,1,28.0,22.98,Cash,0,0,1,1
+2026-11-28,15:59:37,S-20261128-155937-0857,Del Monte Tomato Paste 150g,Tomato & Pasta Sauces,pc,1,38.0,30.33,Cash,0,0,1,1
+2026-11-28,16:10:00,S-20261128-BULK03,Del Monte Spaghetti Sauce - Sweet Style 500g,Tomato & Pasta Sauces,pc,6,80.0,68.04,GCash,0,0,1,1
+2026-11-28,16:10:00,S-20261128-BULK04,Eden Cheese 165g,"Dairy, Milk & Cheese",pc,6,62.0,54.06,GCash,0,0,1,1
+2026-11-28,16:11:38,S-20261128-161138-0860,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,Cash,0,0,1,1
+2026-11-28,16:11:38,S-20261128-161138-0860,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-28,16:57:36,S-20261128-165736-0861,Jolly Mushroom Whole 100g,Canned Goods,pc,1,20.0,16.4,Cash,0,0,1,1
+2026-11-28,17:05:46,S-20261128-170546-0862,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,Cash,0,0,1,1
+2026-11-28,17:12:05,S-20261128-171205-0863,Dip Catsup 1L,Condiments & Sauces,pc,2,45.0,36.64,GCash,0,0,1,1
+2026-11-28,17:24:31,S-20261128-172431-0864,Cowbell Condensada Big,"Dairy, Milk & Cheese",pc,1,48.0,42.0,Cash,0,0,1,1
+2026-11-28,18:10:01,S-20261128-181001-0865,Jolly Garbanzos Small,Canned Goods,pc,1,38.0,30.66,Cash,0,0,1,1
+2026-11-28,18:14:09,S-20261128-181409-0867,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-11-28,18:39:00,S-20261128-183900-0866,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,GCash,0,0,1,1
+2026-11-28,18:39:00,S-20261128-183900-0866,Century Tuna Flakes in Oil Flat,Canned Goods,pc,1,55.0,47.66,GCash,0,0,1,1
+2026-11-28,19:23:34,S-20261128-192334-0869,UFC Banana Catsup 200g,Condiments & Sauces,pc,1,25.0,20.69,Cash,0,0,1,1
+2026-11-28,19:48:14,S-20261128-194814-0868,Del Monte Tomato Sauce 250g,Tomato & Pasta Sauces,pc,1,35.0,28.09,Utang,0,0,1,1
+2026-11-29,06:26:04,S-20261129-062604-0870,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,GCash,0,0,1,1
+2026-11-29,06:26:04,S-20261129-062604-0870,Cream All-Purpose Flour 70g,Baking Ingredients,pc,2,20.0,16.24,GCash,0,0,1,1
+2026-11-29,06:26:04,S-20261129-062604-0870,Century Tuna Flakes in Oil Flat,Canned Goods,pc,1,55.0,47.66,GCash,0,0,1,1
+2026-11-29,06:26:04,S-20261129-062604-0870,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.85,GCash,0,0,1,1
+2026-11-29,07:20:21,S-20261129-072021-0873,Angel All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,45.0,37.31,Cash,0,0,1,1
+2026-11-29,07:22:16,S-20261129-072216-0872,Cream All-Purpose Flour 200g,Baking Ingredients,pc,1,45.0,36.78,Cash,0,0,1,1
+2026-11-29,07:22:16,S-20261129-072216-0872,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-11-29,07:48:30,S-20261129-074830-0874,Cowbell Condensada Big,"Dairy, Milk & Cheese",pc,1,48.0,42.0,Cash,0,0,1,1
+2026-11-29,07:48:30,S-20261129-074830-0874,Jolly Mushroom Pcs & Stems 100g,Canned Goods,pc,1,20.0,16.0,Cash,0,0,1,1
+2026-11-29,07:55:05,S-20261129-075505-0871,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-29,07:55:05,S-20261129-075505-0871,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-29,10:05:51,S-20261129-100551-0875,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,0,1,1
+2026-11-29,10:05:51,S-20261129-100551-0875,Cowbell Evap Big,"Dairy, Milk & Cheese",pc,1,35.0,28.69,Cash,0,0,1,1
+2026-11-29,10:46:59,S-20261129-104659-0876,UFC Mushroom Small,Canned Goods,pc,1,40.0,32.06,Cash,0,0,1,1
+2026-11-29,11:03:40,S-20261129-110340-0877,Angel All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,45.0,37.31,GCash,0,0,1,1
+2026-11-29,11:03:40,S-20261129-110340-0877,Bigtime Cheese 200g,"Dairy, Milk & Cheese",pc,2,45.0,36.37,GCash,0,0,1,1
+2026-11-29,12:18:21,S-20261129-121821-0878,Nestle All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,78.0,65.1,Cash,0,0,1,1
+2026-11-29,12:18:21,S-20261129-121821-0878,Jersey Condensada 310ml,"Dairy, Milk & Cheese",pc,1,47.0,39.39,Cash,0,0,1,1
+2026-11-29,15:31:56,S-20261129-153156-0879,Dip Catsup 1L,Condiments & Sauces,pc,1,45.0,36.64,Cash,0,0,1,1
+2026-11-29,15:31:56,S-20261129-153156-0879,Alaska Evaporada Big,"Dairy, Milk & Cheese",pc,1,38.0,30.85,Cash,0,0,1,1
+2026-11-29,17:11:21,S-20261129-171121-0881,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Utang,0,0,1,1
+2026-11-29,17:11:21,S-20261129-171121-0881,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,2,22.0,17.94,Utang,0,0,1,1
+2026-11-29,17:47:49,S-20261129-174749-0880,Jolly Green Peas Big,Canned Goods,pc,1,60.0,51.73,GCash,0,0,1,1
+2026-11-29,18:23:25,S-20261129-182325-0883,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,GCash,0,0,1,1
+2026-11-29,18:23:25,S-20261129-182325-0883,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,2,10.0,7.88,GCash,0,0,1,1
+2026-11-29,18:23:25,S-20261129-182325-0883,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,GCash,0,0,1,1
+2026-11-29,18:23:25,S-20261129-182325-0883,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,2,11.0,8.58,GCash,0,0,1,1
+2026-11-29,18:29:07,S-20261129-182907-0882,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,3,15.0,11.96,Utang,0,0,1,1
+2026-11-29,18:29:07,S-20261129-182907-0882,Daily Quezo 165g,"Dairy, Milk & Cheese",pc,1,45.0,37.21,Utang,0,0,1,1
+2026-11-30,06:13:06,S-20261130-061306-0884,Cowbell Condensada Big,"Dairy, Milk & Cheese",pc,1,48.0,42.0,Cash,0,0,1,1
+2026-11-30,08:15:00,S-20261130-081500-0886,Kaong Small,Sweet Preserves,pc,1,75.0,65.63,GCash,0,0,1,1
+2026-11-30,08:15:00,S-20261130-081500-0886,UFC Spaghetti Sauce 500g,Tomato & Pasta Sauces,pc,1,58.0,52.13,GCash,0,0,1,1
+2026-11-30,08:22:42,S-20261130-082242-0888,Marca Piña Soy Sauce 1L,Condiments & Sauces,pc,1,70.0,60.23,Cash,0,0,1,1
+2026-11-30,08:22:42,S-20261130-082242-0888,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-30,08:22:42,S-20261130-082242-0888,Silver Swan / Datu Puti Vinegar 1L,Condiments & Sauces,pc,1,55.0,47.77,Cash,0,0,1,1
+2026-11-30,08:42:43,S-20261130-084243-0889,Nestle All-Purpose Cream 250ml,"Dairy, Milk & Cheese",pc,1,78.0,65.1,Cash,0,0,1,1
+2026-11-30,08:42:43,S-20261130-084243-0889,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-30,08:42:43,S-20261130-084243-0889,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,Cash,0,0,1,1
+2026-11-30,08:42:43,S-20261130-084243-0889,Silver Swan / Datu Puti Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.94,Cash,0,0,1,1
+2026-11-30,08:43:17,S-20261130-084317-0885,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,Cash,0,0,1,1
+2026-11-30,08:48:10,S-20261130-084810-0887,Alaska Condensada Small,"Dairy, Milk & Cheese",pc,1,40.0,32.74,GCash,0,0,1,1
+2026-11-30,09:00:31,S-20261130-090031-0890,Cream Cornstarch 70g,Baking Ingredients,pc,1,20.0,16.08,GCash,0,0,1,1
+2026-11-30,09:00:31,S-20261130-090031-0890,Cream All-Purpose Flour 70g,Baking Ingredients,pc,1,20.0,16.24,GCash,0,0,1,1
+2026-11-30,09:00:31,S-20261130-090031-0890,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,GCash,0,0,1,1
+2026-11-30,09:09:37,S-20261130-090937-0891,Century Tuna Flakes in Oil Small,Canned Goods,pc,1,42.0,33.66,Cash,0,0,1,1
+2026-11-30,09:25:04,S-20261130-092504-0892,Del Monte Spaghetti Sauce - Sweet Style 250g,Tomato & Pasta Sauces,pc,1,45.0,37.06,Cash,0,0,1,1
+2026-11-30,09:25:04,S-20261130-092504-0892,Eden Cheese Sachet,"Dairy, Milk & Cheese",pc,2,22.0,18.02,Cash,0,0,1,1
+2026-11-30,09:44:42,S-20261130-094442-0893,Marca Piña Cane Vinegar 200ml,Condiments & Sauces,pc,1,13.0,10.08,Utang,0,0,1,1
+2026-11-30,10:21:25,S-20261130-102125-0894,OK Cheese 200g,"Dairy, Milk & Cheese",pc,1,55.0,47.91,GCash,0,0,1,1
+2026-11-30,10:21:25,S-20261130-102125-0894,Maling Luncheon Meat Local Chicken,Canned Goods,pc,1,80.0,71.72,GCash,0,0,1,1
+2026-11-30,10:29:24,S-20261130-102924-0895,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,GCash,0,0,1,1
+2026-11-30,10:29:24,S-20261130-102924-0895,Jolly Mushroom Sliced Big,Canned Goods,pc,1,65.0,55.66,GCash,0,0,1,1
+2026-11-30,10:29:24,S-20261130-102924-0895,Doreen Condensada Big,"Dairy, Milk & Cheese",pc,1,115.0,100.07,GCash,0,0,1,1
+2026-11-30,10:34:33,S-20261130-103433-0896,Purefoods Corned Beef Small,Canned Goods,pc,1,98.0,85.5,Cash,0,0,1,1
+2026-11-30,10:34:33,S-20261130-103433-0896,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-11-30,11:31:06,S-20261130-113106-0897,Silver Swan / Datu Puti Soy Sauce 100ml,Condiments & Sauces,pc,1,10.0,7.88,Cash,0,0,1,1
+2026-11-30,11:31:06,S-20261130-113106-0897,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-11-30,11:31:06,S-20261130-113106-0897,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,Cash,0,0,1,1
+2026-11-30,12:34:37,S-20261130-123437-0899,MJB Hungarian Sausage 1/2kg,Frozen & Processed Meats,pc,1,140.0,121.14,GCash,0,0,1,1
+2026-11-30,12:34:37,S-20261130-123437-0899,Del Monte Tomato Paste 70g,Tomato & Pasta Sauces,pc,1,23.0,18.23,GCash,0,0,1,1
+2026-11-30,12:34:37,S-20261130-123437-0899,Marca Piña Vinegar 200ml,Condiments & Sauces,pc,3,11.0,8.85,GCash,0,0,1,1
+2026-11-30,12:52:55,S-20261130-125255-0898,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,0,1,1
+2026-11-30,12:52:55,S-20261130-125255-0898,Marca Piña Soy Sauce 200ml,Condiments & Sauces,pc,1,15.0,11.96,Cash,0,0,1,1
+2026-11-30,14:23:46,S-20261130-142346-0900,Del Monte Tomato Sauce 200g,Tomato & Pasta Sauces,pc,1,30.0,24.8,Cash,0,0,1,1
+2026-11-30,14:23:46,S-20261130-142346-0900,Purefoods Corned Beef 230g,Canned Goods,pc,1,130.0,110.68,Cash,0,0,1,1
+2026-11-30,14:51:02,S-20261130-145102-0901,Cowbell Condensada Small,"Dairy, Milk & Cheese",pc,1,38.0,31.28,Cash,0,0,1,1
+2026-11-30,14:51:02,S-20261130-145102-0901,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-30,14:51:02,S-20261130-145102-0901,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,1,8.0,6.15,Cash,0,0,1,1
+2026-11-30,14:55:05,S-20261130-145505-0902,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,2,13.0,10.06,Cash,0,0,1,1
+2026-11-30,16:26:17,S-20261130-162617-0905,Alaska Crema 125ml,"Dairy, Milk & Cheese",pc,1,40.0,32.4,GCash,0,0,1,1
+2026-11-30,16:26:17,S-20261130-162617-0905,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,GCash,0,0,1,1
+2026-11-30,16:26:17,S-20261130-162617-0905,Hansung Luncheon Meat,Canned Goods,pc,1,115.0,97.5,GCash,0,0,1,1
+2026-11-30,16:26:17,S-20261130-162617-0905,UFC Banana Catsup 100g,Condiments & Sauces,pc,1,15.0,11.86,GCash,0,0,1,1
+2026-11-30,16:27:24,S-20261130-162724-0904,Jersey Evap Big,"Dairy, Milk & Cheese",pc,2,35.0,28.43,Cash,0,0,1,1
+2026-11-30,16:27:24,S-20261130-162724-0904,Angel Evaporada 410ml,"Dairy, Milk & Cheese",pc,1,38.0,32.26,Cash,0,0,1,1
+2026-11-30,16:27:24,S-20261130-162724-0904,Del Monte Spaghetti Sauce - Italian 250g,Tomato & Pasta Sauces,pc,2,45.0,36.5,Cash,0,0,1,1
+2026-11-30,16:30:49,S-20261130-163049-0903,Marca Piña Soy Sauce 350ml,Condiments & Sauces,pc,1,28.0,22.98,Cash,0,0,1,1
+2026-11-30,16:30:49,S-20261130-163049-0903,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,Cash,0,0,1,1
+2026-11-30,16:30:49,S-20261130-163049-0903,Silver Swan / Datu Puti Soy Sauce 350ml,Condiments & Sauces,pc,1,27.0,22.08,Cash,0,0,1,1
+2026-11-30,16:30:49,S-20261130-163049-0903,Silver Swan / Datu Puti Vinegar 200ml,Condiments & Sauces,pc,1,11.0,8.58,Cash,0,0,1,1
+2026-11-30,17:11:08,S-20261130-171108-0906,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,Cash,0,0,1,1
+2026-11-30,17:14:20,S-20261130-171420-0907,Del Monte Tomato Sauce 200g,Tomato & Pasta Sauces,pc,1,30.0,24.8,GCash,0,0,1,1
+2026-11-30,17:14:20,S-20261130-171420-0907,Marca Piña Vinegar 350ml,Condiments & Sauces,pc,1,22.0,17.42,GCash,0,0,1,1
+2026-11-30,17:14:20,S-20261130-171420-0907,Purefoods Corned Beef 230g,Canned Goods,pc,1,130.0,110.68,GCash,0,0,1,1
+2026-11-30,17:48:16,S-20261130-174816-0908,Silver Swan / Datu Puti Soy Sauce 200ml,Condiments & Sauces,pc,1,14.0,11.01,GCash,0,0,1,1
+2026-11-30,18:17:11,S-20261130-181711-0910,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,2,12.0,9.02,Cash,0,0,1,1
+2026-11-30,18:17:11,S-20261130-181711-0910,Jolly Green Peas Small,Canned Goods,pc,1,35.0,29.08,Cash,0,0,1,1
+2026-11-30,18:17:11,S-20261130-181711-0910,Frabelle Chicken Franks 1 pc,Frozen & Processed Meats,pc,1,13.0,10.06,Cash,0,0,1,1
+2026-11-30,18:31:15,S-20261130-183115-0911,UFC Mushroom Big,Canned Goods,pc,1,60.0,51.11,Cash,0,0,1,1
+2026-11-30,18:31:15,S-20261130-183115-0911,Jersey Evap Big,"Dairy, Milk & Cheese",pc,2,35.0,28.43,Cash,0,0,1,1
+2026-11-30,18:55:37,S-20261130-185537-0909,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,Cash,0,0,1,1
+2026-11-30,19:46:04,S-20261130-194604-0912,Del Monte Tomato Sauce 115g,Tomato & Pasta Sauces,pc,1,23.0,18.57,Cash,0,0,1,1
+2026-11-30,19:46:04,S-20261130-194604-0912,Datu Puti / Lorins Patis 200ml,Condiments & Sauces,pc,1,20.0,16.15,Cash,0,0,1,1
+2026-11-30,19:46:04,S-20261130-194604-0912,Jolly Mushroom Sliced Small,Canned Goods,pc,2,45.0,35.58,Cash,0,0,1,1
+2026-11-30,19:46:04,S-20261130-194604-0912,Frabelle Hotdog King Size 1 pc,Frozen & Processed Meats,pc,1,12.0,9.02,Cash,0,0,1,1
+2026-11-30,19:46:04,S-20261130-194604-0912,Purefoods Corned Beef 230g,Canned Goods,pc,1,130.0,110.68,Cash,0,0,1,1
+2026-11-30,21:55:03,S-20261130-215503-0913,Silver Swan / Datu Puti Vinegar 100ml,Condiments & Sauces,pc,2,8.0,6.15,Cash,0,0,1,1

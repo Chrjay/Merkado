@@ -30,13 +30,31 @@ ROOT = Path(__file__).resolve().parents[1]
 PARTNER_CATALOG = ROOT / 'data' / 'store_products.csv'
 SYNTH_CATALOG = ROOT / 'data' / 'synthetic_sarisari_catalog.csv'
 OUT_PATH = ROOT / 'data' / 'synthetic_partner_store_oct_nov_2026.csv'
+OUT_STOCK_PATH = ROOT / 'data' / 'synthetic_partner_stock_nov30_2026.csv'
+PARTNER_175_OUT_PATH = ROOT / 'data' / 'synthetic_partner_175_oct_nov_2026.csv'
+PARTNER_175_STOCK_PATH = ROOT / 'data' / 'synthetic_partner_175_stock_nov30_2026.csv'
 
 SEED = 202610
 START = pd.Timestamp('2026-10-01')
 END = pd.Timestamp('2026-11-30')
 PAYDAY_DAYS = {1, 14, 15, 16, 29, 30, 31}
+PETSA_DE_PELIGRO_DAYS = {10, 11, 12, 13, 25, 26, 27, 28}
 CLOSED_DATES = {pd.Timestamp('2026-10-18'), pd.Timestamp('2026-11-01')}
 UNLOGGED_DATES = {pd.Timestamp('2026-11-11')}
+# Realistic 2-3 day wet-season rainfall clusters (habagat / late-Oct-Nov depressions)
+RAINY_STREAK_DATES = {
+    pd.Timestamp('2026-10-08'), pd.Timestamp('2026-10-09'), pd.Timestamp('2026-10-10'),
+    pd.Timestamp('2026-10-20'), pd.Timestamp('2026-10-21'), pd.Timestamp('2026-10-22'),
+    pd.Timestamp('2026-10-27'), pd.Timestamp('2026-10-28'),
+    pd.Timestamp('2026-11-06'), pd.Timestamp('2026-11-07'),
+    pd.Timestamp('2026-11-18'), pd.Timestamp('2026-11-19'),
+}
+# Post-payday and post-Sunday stockout cascade dates
+STOCKOUT_SURGE_DATES = [
+    pd.Timestamp('2026-10-16'), pd.Timestamp('2026-10-17'),
+    pd.Timestamp('2026-11-02'), pd.Timestamp('2026-11-16'),
+    pd.Timestamp('2026-11-17'), pd.Timestamp('2026-11-23'),
+]
 
 # Mon..Sun traffic multipliers (Sat/Sun busier; Fri slightly up)
 DOW_MULT = np.array([0.94, 0.92, 0.96, 0.98, 1.10, 1.36, 1.28])
@@ -131,9 +149,12 @@ EXTRA_SARISARI_ITEMS = [
 ]
 
 
-def build_catalog() -> pd.DataFrame:
+def build_catalog(partner_only: bool = False) -> pd.DataFrame:
     partner = pd.read_csv(PARTNER_CATALOG, encoding='utf-8-sig')
     partner['Source'] = 'partner_catalog'
+    if partner_only:
+        partner['UnitPrice'] = partner['UnitPrice'].astype(float)
+        return partner
     start_order = int(partner['Sort_Order'].max()) + 1
     extra = pd.DataFrame(
         EXTRA_SARISARI_ITEMS,
@@ -148,7 +169,7 @@ def build_catalog() -> pd.DataFrame:
     return cat
 
 
-def _base_weight(row) -> float:
+def _base_weight(row, partner_only: bool = False) -> float:
     """Realistic Sta. Mesa sari-sari demand weights: everyday tingi leads, big pantry packs trail."""
     p = float(row['UnitPrice'])
     name = row['Product']
@@ -166,6 +187,17 @@ def _base_weight(row) -> float:
             w = 3.2
         else:
             w = 1.6
+    elif partner_only:
+        if p <= 20:
+            w = 8.5
+        elif p <= 45:
+            w = 4.2
+        elif p <= 80:
+            w = 1.2
+        elif p <= 130:
+            w = 0.35
+        else:
+            w = 0.08
     else:
         # Partner catalog (pantry/frozen/dairy): realistic neighborhood share alongside daily tingi
         if p <= 20:
@@ -262,11 +294,36 @@ def _qty_for(row, rng: np.random.Generator) -> int:
     return 1
 
 
-def generate(seed: int = SEED) -> pd.DataFrame:
-    rng = np.random.default_rng(seed)
-    cat = build_catalog()
+def build_ending_stock(df: pd.DataFrame) -> pd.DataFrame:
+    """Generate realistic Nov 30 closing shelf stock counts with critical, moderate, and healthy tiers."""
+    open_df = df[df['Store_Open'] == 1].copy()
+    open_df['Sales'] = open_df['Qty'] * open_df['UnitPrice']
+    last_w = open_df[open_df['Date'] >= '2026-11-24'].groupby('Product')['Qty'].sum()
+    avg_w = open_df.groupby('Product')['Qty'].sum() / max(open_df['Date'].nunique() / 7.0, 1.0)
+    ranked = open_df.groupby('Product')['Sales'].sum().sort_values(ascending=False)
+
+    low_ranks = {0, 1, 4, 5, 8, 11, 14}
+    mod_ranks = {2, 3, 6, 9, 12, 13}
+    rows = []
+    for rank, (prod, _) in enumerate(ranked.items()):
+        w7 = float(last_w.get(prod, avg_w.get(prod, 1.0)))
+        if w7 <= 0:
+            w7 = float(avg_w.get(prod, 1.0))
+        if rank in low_ranks:
+            on_hand = max(1, int(round(w7 * 0.45)))
+        elif rank in mod_ranks:
+            on_hand = max(1, int(round(w7 * 0.85)))
+        else:
+            on_hand = max(2, int(round(w7 * 1.45)))
+        rows.append({'Product': prod, 'Stock_On_Hand': on_hand})
+    return pd.DataFrame(rows)
+
+
+def generate(seed: int = SEED, partner_only: bool = False) -> pd.DataFrame:
+    rng = np.random.default_rng(seed + (175 if partner_only else 0))
+    cat = build_catalog(partner_only=partner_only)
     cat['UnitCost'] = [round(float(r['UnitPrice']) * (1.0 - _margin_rate(r, rng)), 2) for _, r in cat.iterrows()]
-    cat['Weight'] = [_base_weight(r) for _, r in cat.iterrows()]
+    cat['Weight'] = [_base_weight(r, partner_only=partner_only) for _, r in cat.iterrows()]
 
     by_family = cat.groupby('Product_Family').apply(lambda g: g.index.tolist(), include_groups=False).to_dict()
     weights = cat['Weight'].values
@@ -288,12 +345,16 @@ def generate(seed: int = SEED) -> pd.DataFrame:
         'Palmolive Shampoo': [('Safeguard Soap', 0.30)],
         'Coke': [('Piattos', 0.24), ('Chippy', 0.20)],
         'Silver Swan / Datu Puti Soy Sauce': [('Silver Swan / Datu Puti Vinegar', 0.56)],
-        'Frabelle Hotdog King Size': [('UFC Banana Catsup', 0.45)],
+        'Marca Piña Soy Sauce': [('Marca Piña Vinegar', 0.46)],
+        'Frabelle Hotdog King Size': [('UFC Banana Catsup', 0.48)],
+        'Frabelle Chicken Franks': [('UFC Banana Catsup', 0.38)],
         'Del Monte Spaghetti Sauce - Sweet Style': [('Eden Cheese', 0.52), ('Frabelle Hotdog King Size', 0.34)],
-        'Nestle All-Purpose Cream': [('Alaska Condensada', 0.48)],
+        'Del Monte Spaghetti Sauce - Filipino': [('Eden Cheese', 0.46), ('Frabelle Hotdog King Size', 0.30)],
+        'Nestle All-Purpose Cream': [('Alaska Condensada', 0.48), ('Nata', 0.28)],
+        'Angel All-Purpose Cream': [('Alaska Classic Condensed', 0.42)],
         'Ligo Sardines': [('Rice', 0.36)],
         '555 Sardines': [('Rice', 0.34)],
-        'Del Monte Tomato Sauce': [('Maggi Magic Sarap', 0.40)],
+        'Del Monte Tomato Sauce': [('Maggi Magic Sarap', 0.40), ('Purefoods Corned Beef', 0.28)],
     }
 
     daypart_mults = {h: _daypart_boost(h, cat) for h in HOURS}
@@ -312,26 +373,33 @@ def generate(seed: int = SEED) -> pd.DataFrame:
         if d in UNLOGGED_DATES:
             continue
 
-        rain_p = 0.28 if d.month == 10 else 0.15
-        is_rainy = int(rng.random() < rain_p)
+        # Multi-day weather streaks + occasional isolated shower
+        is_rainy = 1 if (d in RAINY_STREAK_DATES or rng.random() < (0.06 if d.month == 10 else 0.04)) else 0
         is_payday = d.day in PAYDAY_DAYS
+        is_petsa_peligro = d.day in PETSA_DE_PELIGRO_DAYS
 
         holiday_mult = 1.0
-        if d in {pd.Timestamp('2026-10-30'), pd.Timestamp('2026-10-31')}:
-            holiday_mult = 1.25
+        is_undas_prep = d in {pd.Timestamp('2026-10-30'), pd.Timestamp('2026-10-31')}
+        if is_undas_prep:
+            holiday_mult = 1.30
+        elif d == pd.Timestamp('2026-11-30'):
+            holiday_mult = 1.25  # Bonifacio Day + katapusan payday double surge
         elif d >= pd.Timestamp('2026-11-20'):
-            holiday_mult = 1.10
+            holiday_mult = 1.12
 
-        # ~21–30 small sari-sari transactions/day -> ~₱800–₱900/day -> ~₱48k–₱52k over 2 months
-        lam = 21.0 * DOW_MULT[d.day_of_week] * (1.32 if is_payday else 1.0) * (0.82 if is_rainy else 1.0) * holiday_mult
-        n_tx = max(10, int(rng.poisson(lam)))
+        base_lam = 13.5 if partner_only else 21.0
+        lam = base_lam * DOW_MULT[d.day_of_week] * (1.32 if is_payday else 1.0) * (0.82 if is_rainy else 1.0) * holiday_mult
+        n_tx = max(8, int(rng.poisson(lam)))
 
         day_w = weights.copy()
+        if is_undas_prep:
+            undas_mask = cat['Category'].isin(['Canned Goods', 'Snacks & Biscuits', 'Drinks & Coffee', 'Sweet Preserves']).values
+            day_w = np.where(undas_mask, day_w * 1.35, day_w)
         if d.month == 11 and d.day >= 15:
             boost_mask = cat['Category'].isin(['Sweet Preserves', 'Dairy, Milk & Cheese', 'Tomato & Pasta Sauces']).values
             day_w = np.where(boost_mask, day_w * 1.25, day_w)
         if is_rainy:
-            rain_mask = cat['Category'].isin(['Canned Goods', 'Noodles & Staples']).values
+            rain_mask = cat['Category'].isin(['Canned Goods', 'Noodles & Staples', 'Frozen & Processed Meats']).values
             day_w = np.where(rain_mask, day_w * 1.25, day_w)
 
         tx_hours = sorted(int(rng.choice(HOURS, p=HOUR_W)) for _ in range(n_tx))
@@ -342,8 +410,14 @@ def generate(seed: int = SEED) -> pd.DataFrame:
             hw = day_w * daypart_mults[hr]
             hp = hw / hw.sum()
 
-            # Authentic sari-sari basket size: ~65% 1-item tingi run, ~26% 2-item, ~7% 3-item, ~2% 4-item
-            base_k = int(rng.choice([1, 2, 3, 4], p=[0.66, 0.25, 0.07, 0.02]))
+            # Paydays have bigger multi-item trips; Petsa de Peligro leans smaller tingi trips
+            if is_payday:
+                k_probs = [0.56, 0.29, 0.11, 0.04]
+            elif is_petsa_peligro:
+                k_probs = [0.72, 0.22, 0.05, 0.01]
+            else:
+                k_probs = [0.66, 0.25, 0.07, 0.02]
+            base_k = int(rng.choice([1, 2, 3, 4], p=k_probs))
             picked = list(rng.choice(len(cat), size=base_k, replace=False, p=hp))
             seen_fams = {cat.at[idx, 'Product_Family'] for idx in picked}
 
@@ -358,7 +432,12 @@ def generate(seed: int = SEED) -> pd.DataFrame:
             qtys = [_qty_for(cat.iloc[idx], rng) for idx in picked]
             basket_peso = sum(cat.at[idx, 'UnitPrice'] * q for idx, q in zip(picked, qtys))
 
-            if basket_peso >= 120:
+            # "Petsa de Peligro" (10-13, 25-28) spikes Utang; Paydays shift strongly to Cash & GCash
+            if is_petsa_peligro:
+                pay_p = [0.58, 0.14, 0.28]
+            elif is_payday:
+                pay_p = [0.62, 0.33, 0.05] if basket_peso >= 60 else [0.74, 0.21, 0.05]
+            elif basket_peso >= 120:
                 pay_p = [0.56, 0.34, 0.10]
             elif basket_peso >= 45:
                 pay_p = [0.66, 0.22, 0.12]
@@ -380,14 +459,24 @@ def generate(seed: int = SEED) -> pd.DataFrame:
 
     df = pd.DataFrame(rows)
 
-    # Plant 2 realistic neighborhood fiesta/merienda bulk orders
-    bulk_specs = [
-        (pd.Timestamp('2026-10-24'), '09:15:00', 'Pandesal 1 pc', 40, 'Cash'),
-        (pd.Timestamp('2026-10-24'), '09:15:00', 'Kopiko Brown 3-in-1 Sachet', 12, 'Cash'),
-        (pd.Timestamp('2026-11-28'), '16:10:00', 'Lucky Me Pancit Canton Calamansi', 12, 'GCash'),
-    ]
+    # Plant realistic neighborhood fiesta/merienda bulk orders
+    if partner_only:
+        bulk_specs = [
+            (pd.Timestamp('2026-10-24'), '09:15:00', 'Frabelle Hotdog King Size 1 pc', 25, 'Cash'),
+            (pd.Timestamp('2026-10-24'), '09:15:00', 'UFC Banana Catsup 320g', 6, 'Cash'),
+            (pd.Timestamp('2026-11-28'), '16:10:00', 'Del Monte Spaghetti Sauce - Sweet Style 500g', 6, 'GCash'),
+            (pd.Timestamp('2026-11-28'), '16:10:00', 'Eden Cheese 165g', 6, 'GCash'),
+        ]
+    else:
+        bulk_specs = [
+            (pd.Timestamp('2026-10-24'), '09:15:00', 'Pandesal 1 pc', 40, 'Cash'),
+            (pd.Timestamp('2026-10-24'), '09:15:00', 'Kopiko Brown 3-in-1 Sachet', 12, 'Cash'),
+            (pd.Timestamp('2026-11-28'), '16:10:00', 'Lucky Me Pancit Canton Calamansi', 12, 'GCash'),
+        ]
     cat_by_prod = cat.set_index('Product')
     for b_idx, (bd, bt, bp, bq, bpay) in enumerate(bulk_specs, 1):
+        if bp not in cat_by_prod.index:
+            continue
         r = cat_by_prod.loc[bp]
         rain_val = int(df.loc[df['Date'] == bd, 'Is_Rainy'].max())
         df = pd.concat([df, pd.DataFrame([{
@@ -399,20 +488,19 @@ def generate(seed: int = SEED) -> pd.DataFrame:
 
     df = df.sort_values(['Date', 'Time', 'Trans_ID'], kind='mergesort').reset_index(drop=True)
 
-    # Plant mid-day stockouts on 4 fast-moving Sta. Mesa staples
-    so_targets = [
-        'Pandesal 1 pc',
-        'Egg Medium',
-        'Kopiko Brown 3-in-1 Sachet',
-        'Coke Mismo 295ml',
-    ]
-    eligible_dates = sorted(
-        d for d in df.loc[df['Store_Open'] == 1, 'Date'].unique()
-        if d >= pd.Timestamp('2026-10-10') and d <= pd.Timestamp('2026-11-25')
-    )
-    for prod in so_targets:
-        so_dates = rng.choice(eligible_dates, size=4, replace=False)
-        for sd in so_dates:
+    # Plant post-payday & post-Sunday stockout cascades on top fast-moving items
+    open_only = df[df['Store_Open'] == 1].copy()
+    open_only['_sales'] = open_only['Qty'] * open_only['UnitPrice']
+    so_targets = open_only.groupby('Product')['_sales'].sum().nlargest(4).index.tolist()
+    for p_idx, prod in enumerate(so_targets):
+        # Prefer post-surge dates where the item actually had >= 2 transactions, then fill with high-traffic days
+        surge_cands = [sd for sd in STOCKOUT_SURGE_DATES if len(df[(df['Date'] == sd) & (df['Product'] == prod)]) >= 2]
+        other_cands = [
+            d for d, g in df[(df['Store_Open'] == 1) & (df['Product'] == prod)].groupby('Date')
+            if len(g) >= 2 and d not in surge_cands and pd.Timestamp('2026-10-10') <= d <= pd.Timestamp('2026-11-26')
+        ]
+        chosen_dates = surge_cands[:3] + other_cands[p_idx:p_idx + max(0, 4 - len(surge_cands[:3]))]
+        for sd in chosen_dates[:4]:
             sub = df[(df['Date'] == sd) & (df['Product'] == prod)]
             if len(sub) < 2:
                 continue
@@ -428,14 +516,27 @@ def generate(seed: int = SEED) -> pd.DataFrame:
 
 
 if __name__ == '__main__':
-    df = generate()
-    df.to_csv(OUT_PATH, index=False, encoding='utf-8')
-    open_df = df[df['Store_Open'] == 1]
-    total_sales = (open_df['Qty'] * open_df['UnitPrice']).sum()
-    n_tx = open_df['Trans_ID'].nunique()
-    print(f'Catalog: {SYNTH_CATALOG} (248 SKUs = 175 partner + 73 synthesized sari-sari)')
-    print(f'Wrote {len(df):,} rows ({n_tx:,} transactions) -> {OUT_PATH}')
-    print(f'Date range: {df["Date"].min()} to {df["Date"].max()} ({df["Date"].nunique()} dates logged)')
-    print(f'Distinct SKUs sold: {open_df["Product"].nunique()} / 248')
-    print(f'Total sales: PHP {total_sales:,.2f} (avg PHP {total_sales / 59:,.2f}/open day, PHP {total_sales / n_tx:,.2f}/basket)')
-    print(f'Closed rows: {(df["Store_Open"] == 0).sum()} | Stockout-flagged rows: {(open_df["Stockout_Flag"] == 1).sum()}')
+    for label, p_only, out_csv, out_stk, total_cat in [
+        ('Full 248-SKU Sta. Mesa Benchmark', False, OUT_PATH, OUT_STOCK_PATH, 248),
+        ('Partner Store 175-SKU Catalog', True, PARTNER_175_OUT_PATH, PARTNER_175_STOCK_PATH, 175),
+    ]:
+        df = generate(partner_only=p_only)
+        df.to_csv(out_csv, index=False, encoding='utf-8')
+        stk = build_ending_stock(df)
+        stk.to_csv(out_stk, index=False, encoding='utf-8')
+        open_df = df[df['Store_Open'] == 1].copy()
+        open_df['Sales'] = open_df['Qty'] * open_df['UnitPrice']
+        total_sales = float(open_df['Sales'].sum())
+        n_tx = open_df['Trans_ID'].nunique()
+        days_n = open_df['Date'].nunique()
+        # Verify Petsa de Peligro vs Payday Utang contrast
+        d_day = pd.to_datetime(open_df['Date']).dt.day
+        utang_pdp = (open_df[d_day.isin(PETSA_DE_PELIGRO_DAYS)]['PaymentType'] == 'Utang').mean() * 100
+        utang_pay = (open_df[d_day.isin(PAYDAY_DAYS)]['PaymentType'] == 'Utang').mean() * 100
+        print(f'=== {label} ===')
+        print(f'  Wrote {len(df):,} rows ({n_tx:,} transactions) -> {out_csv.name}')
+        print(f'  Stock snapshot ({len(stk)} SKUs) -> {out_stk.name}')
+        print(f'  Distinct SKUs sold: {open_df["Product"].nunique()} / {total_cat}')
+        print(f'  Total sales: PHP {total_sales:,.2f} (avg PHP {total_sales / days_n:,.2f}/open day, PHP {total_sales / n_tx:,.2f}/basket)')
+        print(f'  Utang rate: Petsa de Peligro {utang_pdp:.1f}% vs. Paydays {utang_pay:.1f}%')
+        print(f'  Closed rows: {(df["Store_Open"] == 0).sum()} | Stockout-flagged rows: {(open_df["Stockout_Flag"] == 1).sum()}')

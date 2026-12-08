@@ -1,35 +1,31 @@
 antecedents,consequents,support,confidence,lift,baskets,fisher_p,significant
-UFC Banana Catsup,Frabelle Hotdog King Size,0.018,0.524,19.289,11,0.0,True
-Frabelle Hotdog King Size,UFC Banana Catsup,0.018,0.647,19.289,11,0.0,True
-Rice,Ligo Sardines,0.022,0.538,18.726,14,0.0,True
-Ligo Sardines,Rice,0.022,0.778,18.726,14,0.0,True
-Downy Fabcon,Surf Powder,0.048,0.652,10.744,30,0.0,True
-Surf Powder,Downy Fabcon,0.048,0.789,10.744,30,0.0,True
-Sunsilk Shampoo,Safeguard Soap,0.034,0.525,10.602,21,0.0,True
-Safeguard Soap,Sunsilk Shampoo,0.034,0.677,10.602,21,0.0,True
-Silver Swan / Datu Puti Vinegar,Silver Swan / Datu Puti Soy Sauce,0.026,0.485,10.117,16,0.0,True
-Silver Swan / Datu Puti Soy Sauce,Silver Swan / Datu Puti Vinegar,0.026,0.533,10.117,16,0.0,True
-Piattos,Coke,0.013,0.727,8.278,8,0.0,True
-Coke,Piattos,0.013,0.145,8.278,8,0.0,True
-Downy Fabcon,Tide Powder,0.011,0.152,7.938,7,0.0,True
-Tide Powder,Downy Fabcon,0.011,0.583,7.938,7,0.0,True
-Kopiko Brown 3-in-1,Pandesal,0.059,0.661,5.17,37,0.0,True
-Pandesal,Kopiko Brown 3-in-1,0.059,0.462,5.17,37,0.0,True
-Coke,Chippy,0.014,0.164,4.268,9,0.0,True
-Chippy,Coke,0.014,0.375,4.268,9,0.0,True
-SkyFlakes,Kopiko Brown 3-in-1,0.022,0.35,3.912,14,0.0,True
-Kopiko Brown 3-in-1,SkyFlakes,0.022,0.25,3.912,14,0.0,True
-Lucky Me Instant Mami,Egg,0.038,0.649,3.76,24,0.0,True
-Egg,Lucky Me Instant Mami,0.038,0.222,3.76,24,0.0,True
-Nescafe Creamy White,SkyFlakes,0.022,0.23,3.592,14,0.0,True
-SkyFlakes,Nescafe Creamy White,0.022,0.35,3.592,14,0.0,True
-Egg,Lucky Me Pancit Canton,0.085,0.491,3.413,53,0.0,True
-Lucky Me Pancit Canton,Egg,0.085,0.589,3.413,53,0.0,True
-Coke,Lucky Me Pancit Canton,0.04,0.455,3.162,25,0.0,True
-Lucky Me Pancit Canton,Coke,0.04,0.278,3.162,25,0.0,True
-Nescafe Creamy White,Pandesal,0.035,0.361,2.822,22,0.0,True
-Pandesal,Nescafe Creamy White,0.035,0.275,2.822,22,0.0,True
-SkyFlakes,Pandesal,0.019,0.3,2.348,12,0.002,True
-Pandesal,SkyFlakes,0.019,0.15,2.348,12,0.002,True
-Egg,Coke,0.03,0.176,2.002,19,0.001,True
-Coke,Egg,0.03,0.345,2.002,19,0.001,True
+Ligo Sardines,Rice,0.016,0.625,18.542,10,0.0,True
+Rice,Ligo Sardines,0.016,0.476,18.542,10,0.0,True
+Frabelle Hotdog King Size,UFC Banana Catsup,0.024,0.789,13.662,15,0.0,True
+UFC Banana Catsup,Frabelle Hotdog King Size,0.024,0.417,13.662,15,0.0,True
+Silver Swan / Datu Puti Vinegar,Silver Swan / Datu Puti Soy Sauce,0.029,0.514,13.35,18,0.0,True
+Silver Swan / Datu Puti Soy Sauce,Silver Swan / Datu Puti Vinegar,0.029,0.75,13.35,18,0.0,True
+Frabelle Chicken Franks,UFC Banana Catsup,0.016,0.714,12.361,10,0.0,True
+UFC Banana Catsup,Frabelle Chicken Franks,0.016,0.278,12.361,10,0.0,True
+Tide Powder,Downy Fabcon,0.024,0.789,10.692,15,0.0,True
+Downy Fabcon,Tide Powder,0.024,0.326,10.692,15,0.0,True
+Downy Fabcon,Surf Powder,0.039,0.522,9.85,24,0.0,True
+Surf Powder,Downy Fabcon,0.039,0.727,9.85,24,0.0,True
+Safeguard Soap,Sunsilk Shampoo,0.029,0.581,9.275,18,0.0,True
+Sunsilk Shampoo,Safeguard Soap,0.029,0.462,9.275,18,0.0,True
+Chippy,Coke,0.013,0.421,5.143,8,0.0,True
+Coke,Chippy,0.013,0.157,5.143,8,0.0,True
+Nescafe Creamy White,Pandesal,0.056,0.614,4.782,35,0.0,True
+Pandesal,Nescafe Creamy White,0.056,0.438,4.782,35,0.0,True
+Pandesal,Kopiko Brown 3-in-1,0.042,0.325,4.05,26,0.0,True
+Kopiko Brown 3-in-1,Pandesal,0.042,0.52,4.05,26,0.0,True
+Egg,Lucky Me Pancit Canton,0.079,0.557,3.69,49,0.0,True
+Lucky Me Pancit Canton,Egg,0.079,0.521,3.69,49,0.0,True
+Kopiko Brown 3-in-1,SkyFlakes,0.016,0.2,3.368,10,0.0,True
+SkyFlakes,Kopiko Brown 3-in-1,0.016,0.27,3.368,10,0.0,True
+Lucky Me Instant Mami,Egg,0.016,0.385,2.723,10,0.001,True
+Egg,Lucky Me Instant Mami,0.016,0.114,2.723,10,0.001,True
+Lucky Me Pancit Canton,Coke,0.029,0.191,2.339,18,0.0,True
+Coke,Lucky Me Pancit Canton,0.029,0.353,2.339,18,0.0,True
+Pandesal,SkyFlakes,0.013,0.1,1.684,8,0.087,False
+SkyFlakes,Pandesal,0.013,0.216,1.684,8,0.087,False
