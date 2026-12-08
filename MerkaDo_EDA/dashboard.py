@@ -1959,7 +1959,10 @@ with t4:
                 else 'Choose a safety buffer level or edit "Stock on hand" to recalculate weekly purchasing quantities live.',
             )
             plan_df = restock_df[['Series', 'Model', 'Forecast next 7 days', '80% range', 'Suggested stock (units)']].copy()
-            plan_df['Stock on hand'] = restock_df['Stock on hand'].fillna(0).astype(int) if 'Stock on hand' in restock_df.columns else 0
+            if 'Stock on hand' in restock_df.columns:
+                plan_df['Stock on hand'] = pd.to_numeric(restock_df['Stock on hand'], errors='coerce').astype(float)
+            else:
+                plan_df['Stock on hand'] = np.nan
 
             active_tier = '80% (Standard)'
             if sens_df is not None and not sens_df.empty:
@@ -1981,41 +1984,107 @@ with t4:
                         for s, orig in zip(plan_df['Series'], plan_df['80% range'])
                     ]
 
+            def _shelf_status(s_val, fc_val, sug_val):
+                if pd.isna(s_val):
+                    return 'Di naitala · Bilangin' if tl else 'Unrecorded · Check shelf'
+                if int(round(float(s_val))) == 0:
+                    return 'Ubos na (0) · Urgent' if tl else 'Out of stock (0) · Urgent'
+                if float(fc_val) > float(s_val):
+                    return 'Kulang sa forecast · Urgent' if tl else 'Below 7d forecast · Urgent'
+                if int(sug_val) > int(round(float(s_val))):
+                    return 'Dagdagan (buffer)' if tl else 'Top-up safety buffer'
+                return 'Sapat ang stock' if tl else 'Sufficient stock'
+
+            plan_df['Shelf Status'] = [
+                _shelf_status(s_v, fc_v, sug_v)
+                for s_v, fc_v, sug_v in zip(
+                    plan_df['Stock on hand'], plan_df['Forecast next 7 days'], plan_df['Suggested stock (units)']
+                )
+            ]
+
             range_hdr = f'{active_tier.split()[0]} Range'
             plan_cfg = {
                 'Forecast next 7 days': st.column_config.NumberColumn('Forecast (7d)', format='%.1f'),
                 '80% range': st.column_config.TextColumn(range_hdr),
                 'Suggested stock (units)': st.column_config.NumberColumn('Suggested Stock', format='%d units'),
-                'Stock on hand': st.column_config.NumberColumn('Stock on hand', min_value=0, step=1),
+                'Stock on hand': st.column_config.NumberColumn(
+                    'Stock on hand', min_value=0, step=1, format='%d',
+                    help='Leave blank if unrecorded, or enter actual shelf count to calculate To Order.',
+                ),
             }
             edited = st.data_editor(
                 plan_df,
-                disabled=['Series', 'Model', 'Forecast next 7 days', '80% range', 'Suggested stock (units)'],
+                disabled=['Series', 'Model', 'Forecast next 7 days', '80% range', 'Suggested stock (units)', 'Shelf Status'],
                 hide_index=True,
                 width='stretch',
                 column_config=plan_cfg,
-                key=f'restock_editor_{active_tier}',
+                key=f'restock_editor_{selected_run}_{active_tier}',
             )
-            edited['To order (units)'] = np.maximum(0, edited['Suggested stock (units)'] - edited['Stock on hand']).astype(int)
-            edited['Restock soon'] = edited['Forecast next 7 days'] > edited['Stock on hand']
-            order_view = edited[~edited['Series'].str.startswith('TOTAL') & (edited['To order (units)'] > 0)].sort_values(
+            rec_mask = edited['Stock on hand'].notna()
+            edited['To order (units)'] = np.where(
+                rec_mask,
+                np.maximum(0, edited['Suggested stock (units)'] - edited['Stock on hand'].fillna(0)),
+                np.nan,
+            )
+            edited['Restock soon'] = np.where(
+                rec_mask,
+                edited['Forecast next 7 days'] > edited['Stock on hand'].fillna(0),
+                False,
+            )
+            sku_mask = ~edited['Series'].str.startswith('TOTAL')
+            order_view = edited[sku_mask & rec_mask & (edited['To order (units)'] > 0)].sort_values(
                 ['Restock soon', 'To order (units)'], ascending=[False, False]
-            )
+            ).copy()
+            unrec_view = edited[sku_mask & ~rec_mask].sort_values(
+                'Suggested stock (units)', ascending=False
+            ).copy()
+
             if len(order_view):
+                order_view['Stock on hand'] = order_view['Stock on hand'].round().astype(int)
+                order_view['To order (units)'] = order_view['To order (units)'].round().astype(int)
+                order_view['Shelf Status'] = [
+                    _shelf_status(s_v, fc_v, sug_v)
+                    for s_v, fc_v, sug_v in zip(
+                        order_view['Stock on hand'], order_view['Forecast next 7 days'], order_view['Suggested stock (units)']
+                    )
+                ]
                 tot_order_units = int(order_view['To order (units)'].sum())
                 n_urgent = int(order_view['Restock soon'].sum())
-                st.markdown(f'**Shopping List ({len(order_view)} SKUs to restock · {tot_order_units:,} total units · {n_urgent} urgent)**')
+                st.markdown(f'**Shopping List — Counted SKUs ({len(order_view)} SKUs to restock · {tot_order_units:,} total units · {n_urgent} urgent)**')
                 order_cfg = {
                     'Suggested stock (units)': st.column_config.NumberColumn('Suggested Stock', format='%d units'),
                     'Stock on hand': st.column_config.NumberColumn('Stock on hand', format='%d units'),
                     'To order (units)': st.column_config.NumberColumn('To Order', format='%d units'),
                 }
                 st.dataframe(
-                    order_view[['Series', 'Suggested stock (units)', 'Stock on hand', 'To order (units)', 'Restock soon']],
+                    order_view[['Series', 'Suggested stock (units)', 'Stock on hand', 'To order (units)', 'Shelf Status', 'Restock soon']],
                     width='stretch', hide_index=True, column_config=order_cfg,
                 )
-            else:
-                st.success('All tracked SKUs currently have sufficient shelf stock for the selected service level.')
+            elif len(rec_mask[sku_mask & rec_mask]):
+                st.success('All counted SKUs currently have sufficient shelf stock for the selected service level.')
+
+            if len(unrec_view):
+                tot_unrec_sug = int(unrec_view['Suggested stock (units)'].sum())
+                unrec_title = (
+                    f'**Walang Naitalang Stock — Bilangin Muna sa Shelf ({len(unrec_view)} SKUs · {tot_unrec_sug:,} target units)**'
+                    if tl
+                    else f'**Unrecorded Stock — Check Shelf First ({len(unrec_view)} SKUs · {tot_unrec_sug:,} target units needed)**'
+                )
+                st.markdown(unrec_title)
+                st.caption(
+                    'Walang naitalang ending count para sa mga item na ito. Bilangin muna ang natitira sa shelf o i-type ito sa "Stock on hand" sa itaas.'
+                    if tl
+                    else 'No ending stock was logged for these SKUs. Check the shelf before buying, or type the count into "Stock on hand" above to compute To Order.'
+                )
+                unrec_view['Shelf Status'] = 'Di naitala · Bilangin muna' if tl else 'Unrecorded · Check shelf first'
+                unrec_cfg = {
+                    'Forecast next 7 days': st.column_config.NumberColumn('Forecast (7d)', format='%.1f'),
+                    'Suggested stock (units)': st.column_config.NumberColumn('Target Shelf Stock', format='%d units'),
+                }
+                st.dataframe(
+                    unrec_view[['Series', 'Forecast next 7 days', 'Suggested stock (units)', 'Shelf Status']],
+                    width='stretch', hide_index=True, column_config=unrec_cfg,
+                )
 
         if (tune_df is not None and not tune_df.empty) or (sens_df is not None and not sens_df.empty):
             with st.container(border=True):
@@ -2081,19 +2150,39 @@ with t5:
 
     if restock_df is not None:
         rs_tab = restock_df[~restock_df['Series'].str.startswith('TOTAL')].copy()
-        if 'To order (units)' in rs_tab.columns and 'Restock soon' in rs_tab.columns:
+        if 'Stock on hand' in rs_tab.columns:
             rs_tab['_sort_urgent'] = rs_tab['Restock soon'].fillna(False).astype(int)
-            rs_tab = rs_tab[rs_tab['To order (units)'].fillna(0) > 0].sort_values(
+            rs_counted = rs_tab[rs_tab['Stock on hand'].notna() & (rs_tab['To order (units)'].fillna(0) > 0)].sort_values(
                 ['_sort_urgent', 'To order (units)'], ascending=[False, False]
             )
-        for _, r in rs_tab.head(6).iterrows():
+            rs_unrec = rs_tab[rs_tab['Stock on hand'].isna()].sort_values('Suggested stock (units)', ascending=False)
+            n_unrec_take = min(2, len(rs_unrec))
+            rs_pick = pd.concat([rs_counted.head(6 - n_unrec_take), rs_unrec.head(n_unrec_take)])
+            if len(rs_pick) < 6 and len(rs_unrec) > n_unrec_take:
+                rs_pick = pd.concat([rs_pick, rs_unrec.iloc[n_unrec_take:6 - len(rs_pick) + n_unrec_take]])
+        else:
+            rs_pick = rs_tab.head(6)
+
+        for _, r in rs_pick.iterrows():
             sug = int(r['Suggested stock (units)'])
             s_name = str(r['Series'])
-            has_ord = 'To order (units)' in rs_tab.columns and pd.notna(r.get('To order (units)'))
-            if has_ord:
+            if 'Stock on hand' in rs_pick.columns and pd.isna(r.get('Stock on hand')):
+                if tl:
+                    restock_items.append(
+                        f'<div class="report-item"><div>Bilangin muna: <strong>{escape(s_name)}</strong> · CHECK SHELF</div>'
+                        f'<div class="report-item-sub">Target: {sug} · Natira: Di naitala · Forecast: {r["Forecast next 7 days"]:.1f}</div></div>'
+                    )
+                    restock_md.append(f'- Bilangin muna: **{s_name}** (Target: {sug}, stock on hand unrecorded, forecast: {r["Forecast next 7 days"]:.1f}).')
+                else:
+                    restock_items.append(
+                        f'<div class="report-item"><div>Check shelf: <strong>{escape(s_name)}</strong> · CHECK SHELF</div>'
+                        f'<div class="report-item-sub">Target: {sug} units needed · Stock on hand: Unrecorded · Forecast: {r["Forecast next 7 days"]:.1f}</div></div>'
+                    )
+                    restock_md.append(f'- Check shelf: **{s_name}** · CHECK SHELF (Target: {sug} units needed, stock on hand unrecorded, forecast: {r["Forecast next 7 days"]:.1f}).')
+            elif 'To order (units)' in rs_pick.columns and pd.notna(r.get('To order (units)')):
                 ord_u = int(r['To order (units)'])
                 on_h = int(r['Stock on hand'])
-                urgent_txt = ' · URGENT' if bool(r.get('Restock soon')) else ''
+                urgent_txt = (' · UBOS NA (0)' if tl else ' · OUT OF STOCK (0)') if on_h == 0 else (' · URGENT' if bool(r.get('Restock soon')) else '')
                 if tl:
                     restock_items.append(
                         f'<div class="report-item"><div>Bumili ng <strong>+{ord_u} {escape(s_name)}</strong>{escape(urgent_txt)}</div>'

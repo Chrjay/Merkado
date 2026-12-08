@@ -1,9 +1,9 @@
-- Dataset: Sta. Mesa Oct-Nov 2026 Sari-Sari Store (248-SKU Benchmark)
-- Names: 181 raw -> 181 standard ({'exact': 181}).
-- 2445 rows, 61 days, 181 products; 0 missing values; 0 duplicate rows (removed).
-- 96 unusually high product-days to check; 2 closed and 1 unlogged days.
-- ABC: {'A': 89, 'B': 53, 'C': 39}; top 20% of items = 50% of sales.
-- Demand types: {'intermittent': 167, 'lumpy': 12, 'smooth': 1, 'erratic': 1}.
+- Dataset: Oct-Nov 2026 Sari-Sari Store (248 SKUs)
+- Names: 181 raw -> 174 standard ({'exact': 125, 'unmatched (check)': 49, 'fuzzy (check)': 7}).
+- 2445 rows, 61 days, 174 products; 0 missing values; 0 duplicate rows (removed).
+- 89 unusually high product-days to check; 2 closed and 1 unlogged days.
+- ABC: {'A': 86, 'B': 51, 'C': 37}; top 20% of items = 51% of sales.
+- Demand types: {'intermittent': 161, 'lumpy': 10, 'erratic': 2, 'smooth': 1}.
 - Regression: payday +37.2 units/day (p = 0.000), Sat +38.9, Sun +13.7 vs. Mon.
-- Baskets: transaction baskets; single-item share 57.3%; 30 rules kept, 28 significant.
-- Chosen 7-day model: TOTAL (all products): Linear regression (MASE 0.37); Egg Medium: Linear regression (MASE 0.9); Pandesal 1 pc: Linear regression (MASE 0.74); Lucky Me Pancit Canton Chilimansi: Linear regression (MASE 0.58); Safeguard Soap 60g: Holt-Winters (MASE 0.6); Kopiko Brown 3-in-1 Sachet: Linear regression (MASE 0.69); Coke Mismo 295ml: Holt-Winters (MASE 0.39); Nescafe Creamy White 3-in-1: Linear regression (MASE 0.71); Lucky Me Pancit Canton Calamansi: TSB (MASE 1.24); Rice Sinandomeng 1kg: Linear regression (MASE 0.68); Downy Fabric Cond Sachet: Holt-Winters (MASE 0.67); Lucky Me Pancit Canton Original: Linear regression (MASE 0.71); Rice Regular 1kg: Naive (last week) (MASE 0.39); Royal Mismo 295ml: Linear regression (MASE 0.81); Sunsilk Shampoo Sachet: TSB (MASE 0.32); Argentina Corned Beef 150g: Croston (SBA) (MASE 0.6).
+- Baskets: transaction baskets; single-item share 57.3%; 32 rules kept, 28 significant.
+- Chosen 7-day model: TOTAL (all products): Linear regression (MASE 0.37); Egg Medium: Linear regression (MASE 0.9); Lucky Me Pancit Canton Chilimansi: Linear regression (MASE 0.94); Pandesal 1 pc: Linear regression (MASE 0.74); Safeguard Soap 60g: Holt-Winters (MASE 0.6); Kopiko Brown 3-in-1 Sachet: Linear regression (MASE 0.69); Coke Mismo 295ml: Holt-Winters (MASE 0.39); Nescafe Creamy White 3-in-1: Linear regression (MASE 0.71); Rice Sinandomeng 1kg: Linear regression (MASE 0.68); Ligo Sardines Green 155g: Croston (SBA) (MASE 0.54); Downy Fabric Cond Sachet: Holt-Winters (MASE 0.67); Lucky Me Pancit Canton Original: Linear regression (MASE 0.71); Rice Regular 1kg: Naive (last week) (MASE 0.39); Royal Mismo 295ml: Linear regression (MASE 0.81); Sunsilk Shampoo Sachet: TSB (MASE 0.32); Argentina Corned Beef 150g: Croston (SBA) (MASE 0.6).

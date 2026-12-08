@@ -1,4 +1,4 @@
-- Dataset: Partner Store 175-SKU Catalog (Oct-Nov 2026 Benchmark)
+- Dataset: Partner Store 175-SKU Catalog (Oct-Nov 2026)
 - Names: 146 raw -> 146 standard ({'exact': 146}).
 - 1540 rows, 61 days, 146 products; 0 missing values; 0 duplicate rows (removed).
 - 84 unusually high product-days to check; 2 closed and 1 unlogged days.

@@ -295,28 +295,36 @@ def _qty_for(row, rng: np.random.Generator) -> int:
 
 
 def build_ending_stock(df: pd.DataFrame) -> pd.DataFrame:
-    """Generate realistic Nov 30 closing shelf stock counts with critical, moderate, and healthy tiers."""
+    """Generate realistic Nov 30 closing shelf stock with out-of-stock, low, unrecorded, moderate, and sufficient tiers."""
     open_df = df[df['Store_Open'] == 1].copy()
     open_df['Sales'] = open_df['Qty'] * open_df['UnitPrice']
     last_w = open_df[open_df['Date'] >= '2026-11-24'].groupby('Product')['Qty'].sum()
     avg_w = open_df.groupby('Product')['Qty'].sum() / max(open_df['Date'].nunique() / 7.0, 1.0)
     ranked = open_df.groupby('Product')['Sales'].sum().sort_values(ascending=False)
 
-    low_ranks = {0, 1, 4, 5, 8, 11, 14}
-    mod_ranks = {2, 3, 6, 9, 12, 13}
+    zero_ranks = {4}
+    low_ranks = {0, 1, 5, 8, 11}
+    unrecorded_ranks = {3, 10, 14}
+    mod_ranks = {2, 6, 9, 12}
     rows = []
     for rank, (prod, _) in enumerate(ranked.items()):
         w7 = float(last_w.get(prod, avg_w.get(prod, 1.0)))
         if w7 <= 0:
             w7 = float(avg_w.get(prod, 1.0))
-        if rank in low_ranks:
+        if rank in zero_ranks:
+            on_hand = 0
+        elif rank in unrecorded_ranks or (rank >= 15 and rank % 5 == 0):
+            on_hand = None
+        elif rank in low_ranks:
             on_hand = max(1, int(round(w7 * 0.45)))
         elif rank in mod_ranks:
             on_hand = max(1, int(round(w7 * 0.85)))
         else:
             on_hand = max(2, int(round(w7 * 1.45)))
         rows.append({'Product': prod, 'Stock_On_Hand': on_hand})
-    return pd.DataFrame(rows)
+    out = pd.DataFrame(rows)
+    out['Stock_On_Hand'] = pd.array(out['Stock_On_Hand'], dtype='Int64')
+    return out
 
 
 def generate(seed: int = SEED, partner_only: bool = False) -> pd.DataFrame:
@@ -535,7 +543,7 @@ if __name__ == '__main__':
         utang_pay = (open_df[d_day.isin(PAYDAY_DAYS)]['PaymentType'] == 'Utang').mean() * 100
         print(f'=== {label} ===')
         print(f'  Wrote {len(df):,} rows ({n_tx:,} transactions) -> {out_csv.name}')
-        print(f'  Stock snapshot ({len(stk)} SKUs) -> {out_stk.name}')
+        print(f'  Stock snapshot ({len(stk)} SKUs: {int(stk["Stock_On_Hand"].notna().sum())} counted, {int(stk["Stock_On_Hand"].isna().sum())} unrecorded, {int((stk["Stock_On_Hand"] == 0).sum())} out-of-stock) -> {out_stk.name}')
         print(f'  Distinct SKUs sold: {open_df["Product"].nunique()} / {total_cat}')
         print(f'  Total sales: PHP {total_sales:,.2f} (avg PHP {total_sales / days_n:,.2f}/open day, PHP {total_sales / n_tx:,.2f}/basket)')
         print(f'  Utang rate: Petsa de Peligro {utang_pdp:.1f}% vs. Paydays {utang_pay:.1f}%')
