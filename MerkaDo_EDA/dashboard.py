@@ -673,7 +673,7 @@ def discover_runs() -> dict[str, dict]:
             'out': oct_nov_dir,
             'csv': oct_nov_csv,
             'is_mock': True,
-            'subtitle': 'Sta. Mesa synthetic benchmark · 248-SKU catalog · Oct 1 – Nov 30, 2026',
+            'subtitle': 'Sta. Mesa sample store benchmark · 248-SKU catalog · Oct 1 – Nov 30, 2026',
         }
 
     p175_dir = ROOT / 'reports' / 'oct_nov_partner_175'
@@ -843,7 +843,7 @@ summary_txt = (out_dir / 'eda_summary.txt').read_text(encoding='utf-8') if (out_
 # Top header
 pill_cls = 'mock' if run_info['is_mock'] else 'live'
 pill_text = (
-    ('Synthetic / Testing Only' if not tl else 'Mock Data · Testing Lang')
+    ('Demo Dataset' if not tl else 'Demo · Sample Data')
     if run_info['is_mock']
     else ('Live Partner Store' if not tl else 'Totoong Tindahan')
 )
