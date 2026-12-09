@@ -1,17 +1,17 @@
 Series,Model,Forecast next 7 days,Past bias,80% range,Suggested stock (units),Backtest weeks,Why this model,Stock on hand,To order (units),Restock soon
-TOTAL (all products),Linear regression,444.3,-7.0,391 to 492,493,22,lowest backtest MAE,,,
-Egg Medium,Linear regression,36.4,-8.5,29 to 66,67,22,lowest backtest MAE,15,52,True
-Lucky Me Pancit Canton Chilimansi,Linear regression,15.5,-4.5,14 to 29,30,22,lowest backtest MAE,9,21,True
-Pandesal 1 pc,Linear regression,79.9,13.1,41 to 89,90,22,lowest backtest MAE,41,49,True
-Safeguard Soap 60g,Holt-Winters,10.7,0.3,7 to 13,13,22,lowest backtest MAE,,,
-Kopiko Brown 3-in-1 Sachet,Linear regression,12.1,3.4,4 to 14,15,22,lowest backtest MAE,0,15,True
-Coke Mismo 295ml,Holt-Winters,6.7,0.7,5 to 8,8,22,lowest backtest MAE,3,5,True
-Nescafe Creamy White 3-in-1,Linear regression,11.7,-1.1,7 to 17,17,22,lowest backtest MAE,8,9,True
-Rice Sinandomeng 1kg,Linear regression,1.9,0.1,1 to 3,3,22,lowest backtest MAE,1,2,True
-Ligo Sardines Green 155g,Croston (SBA),2.7,-0.6,1 to 6,7,22,lowest backtest MAE,3,4,False
-Downy Fabric Cond Sachet,Holt-Winters,10.0,-1.4,7 to 16,16,22,lowest backtest MAE,13,3,False
-Lucky Me Pancit Canton Original,Linear regression,5.4,-1.5,3 to 12,12,22,lowest backtest MAE,,,
-Rice Regular 1kg,Naive (last week),1.0,0.1,0 to 2,2,22,lowest backtest MAE,1,1,False
-Royal Mismo 295ml,Linear regression,3.8,-0.4,2 to 8,8,22,lowest backtest MAE,3,5,True
-Sunsilk Shampoo Sachet,TSB,14.3,-1.4,9 to 22,22,22,lowest backtest MAE,26,0,False
-Argentina Corned Beef 150g,Croston (SBA),2.6,-0.0,1 to 4,4,22,lowest backtest MAE,,,
+TOTAL (all products),Linear regression,433.5,-39.2,433 to 547,548,22,lowest backtest MAE [range widened to include the forecast: past bias is large relative to the spread],,,
+Egg Medium,Linear regression,37.2,-10.4,29 to 67,68,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",15,53,True
+Lucky Me Pancit Canton Chilimansi,Linear regression,14.7,-6.2,9 to 30,31,22,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",9,22,True
+Pandesal 1 pc,Linear regression,77.3,-1.5,51 to 106,107,22,lowest backtest MAE,41,66,True
+Coke Mismo 295ml,Holt-Winters,6.6,0.4,5 to 8,9,22,lowest backtest MAE,3,6,True
+Nescafe Creamy White 3-in-1,Linear regression,12.4,-0.9,8 to 18,18,22,lowest backtest MAE,8,10,True
+Safeguard Soap 60g,Croston (SBA),5.1,-0.7,1 to 11,11,22,lowest backtest MAE,,,
+Kopiko Brown 3-in-1 Sachet,Linear regression,11.0,3.7,1 to 14,14,22,lowest backtest MAE,0,14,True
+Rice Sinandomeng 1kg,TSB,1.5,0.6,0 to 2,3,22,lowest backtest MAE,1,2,True
+Ligo Sardines Green 155g,Linear regression,3.7,-0.2,2 to 6,7,22,lowest backtest MAE,3,4,True
+Lucky Me Pancit Canton Original,Linear regression,5.6,-0.4,3 to 8,8,22,lowest backtest MAE,,,
+Downy Fabric Cond Sachet,Linear regression,9.4,-1.0,6 to 14,15,22,lowest backtest MAE,13,2,False
+Rice Regular 1kg,Naive (last week),2.0,-0.4,2 to 4,4,22,lowest backtest MAE,1,3,True
+Royal Mismo 295ml,Linear regression,3.7,-0.6,2 to 7,8,22,lowest backtest MAE,3,5,True
+Sunsilk Shampoo Sachet,TSB,10.1,-2.4,9 to 17,18,22,lowest backtest MAE,26,0,False
+Payless Xtra Big Canton,Holt-Winters,3.1,-0.3,2 to 4,5,22,lowest backtest MAE,3,2,True

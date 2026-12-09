@@ -1,9 +1,0 @@
-- Dataset: Partner Store 175-SKU Catalog (Oct-Nov 2026)
-- Names: 146 raw -> 146 standard ({'exact': 146}).
-- 1540 rows, 61 days, 146 products; 0 missing values; 0 duplicate rows (removed).
-- 84 unusually high product-days to check; 2 closed and 1 unlogged days.
-- ABC: {'A': 78, 'B': 40, 'C': 28}; top 20% of items = 44% of sales.
-- Demand types: {'intermittent': 143, 'lumpy': 3}.
-- Regression: payday +25.5 units/day (p = 0.000), Sat +18.9, Sun +5.0 vs. Mon.
-- Baskets: transaction baskets; single-item share 56.9%; 28 rules kept, 22 significant.
-- Chosen 7-day model: TOTAL (all products): Linear regression (MASE 0.65); Frabelle Hotdog King Size 1 pc: Holt-Winters (MASE 0.62); Purefoods Corned Beef 230g: Naive (last week) (MASE 0.61); Frabelle Chicken Franks 1 pc: Average (MASE 0.87); UFC Banana Catsup 320g: Naive (last week) (MASE 0.64); UFC Banana Catsup 100g: Linear regression (MASE 0.44); Alaska Condensada Small: Linear regression (MASE 0.49); Eden Cheese 165g: Naive (last week) (MASE 1.16); Silver Swan / Datu Puti Vinegar 200ml: Linear regression (MASE 0.73); Eden Cheese Sachet: TSB (MASE 1.28); Del Monte Spaghetti Sauce - Sweet Style 250g: Linear regression (MASE 1.45); Del Monte Spaghetti Sauce - Italian 250g: Croston (SBA) (MASE 0.76); Dip Catsup 1L: Holt-Winters (MASE 1.44); Silver Swan / Datu Puti Soy Sauce 200ml: Holt-Winters (MASE 0.69); Alaska Evaporada Big: Linear regression (MASE 1.02); Cream All-Purpose Flour 200g: Linear regression (MASE 1.19).

@@ -43,30 +43,10 @@ def discover_runs() -> dict[str, dict]:
             'subtitle': f'Live Supabase database{synced_note}',
         }
 
-    oct_nov_dir = ROOT / 'reports' / 'oct_nov_synthetic'
-    oct_nov_csv = ROOT / 'data' / 'synthetic_partner_store_oct_nov_2026.csv'
-    if oct_nov_dir.exists() and oct_nov_csv.exists():
-        runs['Oct–Nov 2026 Sari-Sari Store (248 SKUs)'] = {
-            'out': oct_nov_dir,
-            'csv': oct_nov_csv,
-            'is_mock': False,
-            'subtitle': 'Sta. Mesa Store Dataset · 248-SKU catalog · Oct 1 – Nov 30, 2026',
-        }
-
-    p175_dir = ROOT / 'reports' / 'oct_nov_partner_175'
-    p175_csv = ROOT / 'data' / 'synthetic_partner_175_oct_nov_2026.csv'
-    if p175_dir.exists() and p175_csv.exists():
-        runs['Partner Store 175-SKU Catalog (Oct–Nov 2026)'] = {
-            'out': p175_dir,
-            'csv': p175_csv,
-            'is_mock': True,
-            'subtitle': 'Strict 175-SKU partner store price list · Oct 1 – Nov 30, 2026',
-        }
-
     reports_dir = ROOT / 'reports'
     if reports_dir.exists():
         for d in sorted(reports_dir.iterdir(), reverse=True):
-            if d.is_dir() and d.name not in {'supabase_live', 'oct_nov_synthetic', 'oct_nov_partner_175'} and (d / 'eda_summary.txt').exists():
+            if d.is_dir() and d.name != 'supabase_live' and (d / 'eda_summary.txt').exists():
                 csv_guess = ROOT / 'data' / 'store_log.csv'
                 runs[f'Weekly Report: {d.name}'] = {
                     'out': d,
@@ -118,8 +98,17 @@ def load_sales_log(path: str | Path) -> pd.DataFrame:
     return _load_sales_log_cached(str(p), p.stat().st_mtime)
 
 
+@st.cache_data
+def _load_text_cached(path: str, mtime: float) -> str:
+    return Path(path).read_text(encoding='utf-8')
+
+
+def load_text(path: str | Path) -> str:
+    p = Path(path)
+    return _load_text_cached(str(p), p.stat().st_mtime) if p.exists() else ''
+
+
 def load_artifacts(out_dir: Path) -> dict:
-    summary_path = out_dir / 'eda_summary.txt'
     return {
         'abc_df': load_csv(out_dir / 'abc_analysis.csv'),
         'demand_df': load_csv(out_dir / 'demand_types.csv'),
@@ -130,5 +119,5 @@ def load_artifacts(out_dir: Path) -> dict:
         'restock_df': load_csv(out_dir / 'restock_next7.csv'),
         'tune_df': load_csv(out_dir / 'hyperparam_tuning.csv'),
         'sens_df': load_csv(out_dir / 'sensitivity_analysis.csv'),
-        'summary_txt': summary_path.read_text(encoding='utf-8') if summary_path.exists() else '',
+        'summary_txt': load_text(out_dir / 'eda_summary.txt'),
     }

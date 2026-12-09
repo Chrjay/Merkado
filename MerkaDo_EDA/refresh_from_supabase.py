@@ -1,11 +1,20 @@
-"""One-command pipeline: pull latest data from Supabase, run merkado_eda.ipynb,
-and update reports/supabase_live/ + data/store_log.csv for the Streamlit dashboard.
+"""Supabase sync pipeline for the MerkaDo Streamlit dashboard.
+
+Modes:
+  - Quick sync (~3s): pulls latest reporting views from Supabase and updates
+    data/store_log.csv + outputs/backup/<today>/ + last_synced.txt.
+    Immediately updates Tab 1 KPIs, Daily Sales, Monthly Stats & Calendar.
+  - Full recompute (~2m): also executes merkado_eda.ipynb headlessly into
+    reports/supabase_live/ to refresh ABC, Apriori bundles, 7-model forecasts,
+    and Restock suggestions.
 
 Usage (from MerkaDo_EDA/):
+    python refresh_from_supabase.py --quick
     python refresh_from_supabase.py
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import os
 import shutil
@@ -13,9 +22,7 @@ import sys
 import time
 from pathlib import Path
 
-import nbformat
 import pandas as pd
-from nbclient import NotebookClient
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / 'data'
@@ -38,8 +45,7 @@ def _load_category_map() -> dict[str, str]:
     return cat_map
 
 
-def refresh(db_url: str | None = None, label: str = 'Live Store (Supabase)') -> dict:
-    t0 = time.perf_counter()
+def pull_from_supabase(db_url: str | None = None) -> tuple[pd.DataFrame, dict, str]:
     url = (db_url or os.environ.get('MERKADO_DB_URL', '')).strip()
     if not url:
         raise RuntimeError('MERKADO_DB_URL is not set. Configure the read-only Supabase pooler URL first.')
@@ -50,12 +56,10 @@ def refresh(db_url: str | None = None, label: str = 'Live Store (Supabase)') -> 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. Pull latest reporting views from Supabase and save backup under outputs/backup/
     raw, stock = from_db(url, out=OUTPUTS_DIR, backup=True)
     if raw is None or raw.empty:
         raise RuntimeError('Supabase returned 0 rows from reporting.v_sales_log.')
 
-    # Enrich Category from local catalog if present (never fabricates rows/prices)
     cat_map = _load_category_map()
     if cat_map and 'Category' not in raw.columns:
         mapped = raw['Product'].astype(str).map(cat_map)
@@ -63,40 +67,51 @@ def refresh(db_url: str | None = None, label: str = 'Live Store (Supabase)') -> 
             raw['Category'] = mapped.fillna('Other')
 
     raw.to_csv(STORE_LOG_PATH, index=False, encoding='utf-8-sig')
+    return raw, stock, url
 
-    # 2. Execute merkado_eda.ipynb into reports/supabase_live/ using the same Supabase DB
-    env_prev = {k: os.environ.get(k) for k in ('MERKADO_DB_URL', 'MERKADO_OUT', 'MERKADO_LABEL', 'MPLBACKEND')}
-    os.environ['MERKADO_DB_URL'] = url
-    os.environ['MERKADO_OUT'] = str(REPORT_DIR)
-    os.environ['MERKADO_LABEL'] = label
-    os.environ['MPLBACKEND'] = 'Agg'
 
-    try:
-        nb = nbformat.read(NOTEBOOK_PATH, as_version=4)
-        client = NotebookClient(
-            nb,
-            timeout=600,
-            kernel_name='python3',
-            resources={'metadata': {'path': str(ROOT)}},
-        )
-        client.execute()
-    finally:
-        for k, v in env_prev.items():
-            if v is None:
-                os.environ.pop(k, None)
-            else:
-                os.environ[k] = v
+def refresh(db_url: str | None = None, label: str = 'Live Store (Supabase)', quick: bool = False) -> dict:
+    t0 = time.perf_counter()
+    raw, stock, url = pull_from_supabase(db_url)
 
-    # Keep backup exclusively in outputs/backup/ (gitignored) instead of reports/supabase_live/backup/
-    nested_backup = REPORT_DIR / 'backup'
-    if nested_backup.exists():
-        shutil.rmtree(nested_backup, ignore_errors=True)
+    # If reports/supabase_live has never been built yet, force full recompute so Tabs 2-5 exist
+    needs_full = (not quick) or not (REPORT_DIR / 'eda_summary.txt').exists()
+    if needs_full:
+        import nbformat
+        from nbclient import NotebookClient
+
+        env_prev = {k: os.environ.get(k) for k in ('MERKADO_DB_URL', 'MERKADO_OUT', 'MERKADO_LABEL', 'MPLBACKEND')}
+        os.environ['MERKADO_DB_URL'] = url
+        os.environ['MERKADO_OUT'] = str(REPORT_DIR)
+        os.environ['MERKADO_LABEL'] = label
+        os.environ['MPLBACKEND'] = 'Agg'
+
+        try:
+            nb = nbformat.read(NOTEBOOK_PATH, as_version=4)
+            client = NotebookClient(
+                nb,
+                timeout=600,
+                kernel_name='python3',
+                resources={'metadata': {'path': str(ROOT)}},
+            )
+            client.execute()
+        finally:
+            for k, v in env_prev.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+        nested_backup = REPORT_DIR / 'backup'
+        if nested_backup.exists():
+            shutil.rmtree(nested_backup, ignore_errors=True)
 
     synced_at = dt.datetime.now().strftime('%b %d, %Y · %I:%M %p')
     (REPORT_DIR / 'last_synced.txt').write_text(synced_at, encoding='utf-8')
 
     elapsed = time.perf_counter() - t0
     return {
+        'mode': 'full' if needs_full else 'quick',
         'rows': len(raw),
         'stock_skus': len(stock),
         'synced_at': synced_at,
@@ -107,15 +122,16 @@ def refresh(db_url: str | None = None, label: str = 'Live Store (Supabase)') -> 
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description='Refresh MerkaDo dashboard data from Supabase.')
+    parser.add_argument('--quick', action='store_true', help='Pull live sales & stock only (~3s); skip notebook recompute.')
+    args = parser.parse_args()
     try:
-        info = refresh()
+        info = refresh(quick=args.quick)
     except Exception as exc:
         print(f'ERROR: {exc}', file=sys.stderr)
         return 1
-    print(
-        f"Synced {info['rows']:,} rows & {info['stock_skus']} stock counts from Supabase "
-        f"in {info['elapsed_s']}s -> {info['report_dir']}"
-    )
+    tag = 'Quick-synced' if info['mode'] == 'quick' else 'Full recompute complete:'
+    print(f"{tag} {info['rows']:,} rows & {info['stock_skus']} stock counts in {info['elapsed_s']}s")
     return 0
 
 

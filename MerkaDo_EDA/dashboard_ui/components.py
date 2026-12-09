@@ -21,22 +21,49 @@ GRID = '#efeae0'
 
 PLOT_CONFIG = {'displayModeBar': False, 'responsive': True}
 CSS_PATH = Path(__file__).resolve().parent / 'styles.css'
+DARK_CSS_PATH = Path(__file__).resolve().parent / 'styles_dark.css'
 
 
-def inject_styles() -> None:
-    st.markdown(f'<style>{CSS_PATH.read_text(encoding="utf-8")}</style>', unsafe_allow_html=True)
+def is_dark() -> bool:
+    return bool(st.session_state.get('dark_mode', False))
+
+
+def chart_ink() -> str:
+    return '#f2efe9' if is_dark() else INK
+
+
+@st.cache_data
+def _load_css_cached(dark: bool, mtime_base: float, mtime_dark: float) -> str:
+    css = CSS_PATH.read_text(encoding='utf-8')
+    if dark and DARK_CSS_PATH.exists():
+        css = css + '\n' + DARK_CSS_PATH.read_text(encoding='utf-8')
+    return f'<style>{css}</style>'
+
+
+def inject_styles(dark: bool = False) -> None:
+    mt_base = CSS_PATH.stat().st_mtime if CSS_PATH.exists() else 0.0
+    mt_dark = DARK_CSS_PATH.stat().st_mtime if DARK_CSS_PATH.exists() else 0.0
+    st.markdown(_load_css_cached(dark, mt_base, mt_dark), unsafe_allow_html=True)
 
 
 def style_fig(fig: go.Figure, height: int = 330, top: int = 24, bottom: int = 16, right: int = 14) -> go.Figure:
+    dark = is_dark()
+    ink = '#f2efe9' if dark else INK
+    muted = '#a8a196' if dark else MUTED
+    border = '#3a352d' if dark else BORDER
+    grid = '#2c2822' if dark else GRID
+    hover_bg = '#2a2722' if dark else INK
+    hover_fg = '#f2efe9' if dark else SURFACE
     fig.update_layout(
         height=height,
         margin=dict(l=8, r=right, t=top, b=bottom),
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',
-        font=dict(family='Inter, system-ui, sans-serif', color=INK, size=12),
-        hoverlabel=dict(bgcolor=INK, bordercolor=INK, font=dict(color=SURFACE, size=12)),
-        xaxis=dict(showgrid=False, linecolor=BORDER, tickfont=dict(color=MUTED, size=11), title_font=dict(color=MUTED, size=11)),
-        yaxis=dict(showgrid=True, gridcolor=GRID, zeroline=False, tickfont=dict(color=MUTED, size=11), title_font=dict(color=MUTED, size=11)),
+        transition=dict(duration=320, easing='cubic-in-out'),
+        font=dict(family='Inter, system-ui, sans-serif', color=ink, size=12),
+        hoverlabel=dict(bgcolor=hover_bg, bordercolor=border if dark else INK, font=dict(color=hover_fg, size=12)),
+        xaxis=dict(showgrid=False, linecolor=border, tickfont=dict(color=muted, size=11), title_font=dict(color=muted, size=11)),
+        yaxis=dict(showgrid=True, gridcolor=grid, zeroline=False, tickfont=dict(color=muted, size=11), title_font=dict(color=muted, size=11)),
     )
     return fig
 

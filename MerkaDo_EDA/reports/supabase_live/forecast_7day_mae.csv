@@ -1,17 +1,17 @@
 ,Naive (last week),7-day MA,Holt-Winters,Linear regression,Croston (SBA),TSB,Average,Best,Chosen,Why,Bias,MAE_SD,MASE,Demand type
-TOTAL (all products),125.1,125.1,73.2,31.9,69.2,72.3,82.6,Linear regression,Linear regression,lowest backtest MAE,-7.0,24.7,0.37,aggregate
-Egg Medium,17.8,17.8,17.6,12.2,16.7,16.1,16.2,Linear regression,Linear regression,lowest backtest MAE,-8.5,10.4,0.9,smooth
-Lucky Me Pancit Canton Chilimansi,7.4,7.4,6.2,5.6,6.5,6.2,6.5,Linear regression,Linear regression,lowest backtest MAE,-4.5,5.2,0.94,erratic
-Pandesal 1 pc,36.0,36.0,19.7,18.3,22.6,23.6,26.3,Linear regression,Linear regression,lowest backtest MAE,13.1,15.2,0.74,erratic
-Safeguard Soap 60g,2.4,2.4,1.9,1.9,2.0,2.1,2.0,Holt-Winters,Holt-Winters,lowest backtest MAE,0.3,1.5,0.6,intermittent
-Kopiko Brown 3-in-1 Sachet,8.7,8.7,6.2,4.5,5.8,6.4,6.5,Linear regression,Linear regression,lowest backtest MAE,3.4,2.8,0.69,lumpy
-Coke Mismo 295ml,2.2,2.2,1.1,1.3,1.4,1.5,1.5,Holt-Winters,Holt-Winters,lowest backtest MAE,0.7,0.8,0.39,intermittent
-Nescafe Creamy White 3-in-1,5.5,5.5,3.6,3.1,4.1,3.9,4.2,Linear regression,Linear regression,lowest backtest MAE,-1.1,1.9,0.71,intermittent
-Rice Sinandomeng 1kg,1.5,1.5,0.9,0.8,1.1,1.0,1.1,Linear regression,Linear regression,lowest backtest MAE,0.1,0.7,0.68,intermittent
-Ligo Sardines Green 155g,1.7,1.7,1.4,1.3,1.2,1.5,1.3,Croston (SBA),Croston (SBA),lowest backtest MAE,-0.6,1.1,0.54,intermittent
-Downy Fabric Cond Sachet,6.0,6.0,3.4,3.5,3.7,4.0,4.5,Holt-Winters,Holt-Winters,lowest backtest MAE,-1.4,1.9,0.67,intermittent
-Lucky Me Pancit Canton Original,3.4,3.4,3.4,2.9,3.0,3.0,3.1,Linear regression,Linear regression,lowest backtest MAE,-1.5,2.2,0.71,intermittent
-Rice Regular 1kg,0.6,0.6,1.1,1.1,0.8,0.8,0.8,Naive (last week),Naive (last week),lowest backtest MAE,0.1,0.7,0.39,intermittent
-Royal Mismo 295ml,3.7,3.7,2.2,2.1,2.3,2.3,2.7,Linear regression,Linear regression,lowest backtest MAE,-0.4,1.5,0.81,intermittent
-Sunsilk Shampoo Sachet,4.4,4.4,5.2,4.4,3.7,3.6,3.9,TSB,TSB,lowest backtest MAE,-1.4,2.8,0.32,intermittent
-Argentina Corned Beef 150g,1.3,1.3,1.1,1.1,1.0,1.2,1.2,Croston (SBA),Croston (SBA),lowest backtest MAE,-0.0,0.8,0.6,intermittent
+TOTAL (all products),110.9,110.9,65.8,44.7,81.0,77.7,79.5,Linear regression,Linear regression,lowest backtest MAE,-39.2,41.6,0.44,aggregate
+Egg Medium,20.5,20.5,17.5,13.9,15.2,15.2,17.0,Linear regression,Linear regression,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-10.4,9.8,1.02,smooth
+Lucky Me Pancit Canton Chilimansi,11.9,11.9,9.0,8.5,10.4,10.1,10.2,Linear regression,Linear regression,"lowest backtest MAE (WARNING: MASE >= 1, no better than the naive error scale)",-6.2,5.6,1.45,erratic
+Pandesal 1 pc,37.3,37.3,21.0,17.9,25.5,25.6,27.7,Linear regression,Linear regression,lowest backtest MAE,-1.5,13.1,0.78,erratic
+Coke Mismo 295ml,1.7,1.7,1.3,1.7,1.6,1.6,1.5,Holt-Winters,Holt-Winters,lowest backtest MAE,0.4,0.7,0.48,intermittent
+Nescafe Creamy White 3-in-1,5.9,5.9,3.8,3.1,4.1,4.3,4.4,Linear regression,Linear regression,lowest backtest MAE,-0.9,1.9,0.66,intermittent
+Safeguard Soap 60g,3.1,3.1,3.0,2.7,2.6,3.0,2.9,Croston (SBA),Croston (SBA),lowest backtest MAE,-0.7,1.8,0.94,intermittent
+Kopiko Brown 3-in-1 Sachet,8.6,8.6,5.4,5.1,5.5,6.3,6.4,Linear regression,Linear regression,lowest backtest MAE,3.7,3.3,0.74,lumpy
+Rice Sinandomeng 1kg,1.3,1.3,1.1,1.1,1.3,1.0,1.2,TSB,TSB,lowest backtest MAE,0.6,0.7,0.71,intermittent
+Ligo Sardines Green 155g,2.3,2.3,1.4,1.3,1.6,1.9,1.7,Linear regression,Linear regression,lowest backtest MAE,-0.2,1.0,0.62,intermittent
+Lucky Me Pancit Canton Original,3.4,3.4,2.8,1.9,2.3,2.6,2.6,Linear regression,Linear regression,lowest backtest MAE,-0.4,1.0,0.48,intermittent
+Downy Fabric Cond Sachet,5.2,5.2,3.2,2.8,3.3,3.5,3.8,Linear regression,Linear regression,lowest backtest MAE,-1.0,1.9,0.51,intermittent
+Rice Regular 1kg,0.6,0.6,0.8,0.8,0.7,0.7,0.7,Naive (last week),Naive (last week),lowest backtest MAE,-0.4,0.8,0.49,intermittent
+Royal Mismo 295ml,4.0,4.0,2.3,2.0,2.5,2.5,2.9,Linear regression,Linear regression,lowest backtest MAE,-0.6,1.3,0.67,intermittent
+Sunsilk Shampoo Sachet,4.2,4.2,5.4,4.9,4.2,3.8,4.0,TSB,TSB,lowest backtest MAE,-2.4,2.7,0.39,intermittent
+Payless Xtra Big Canton,1.4,1.4,0.7,0.8,0.7,1.0,1.0,Holt-Winters,Holt-Winters,lowest backtest MAE,-0.3,0.6,0.29,intermittent

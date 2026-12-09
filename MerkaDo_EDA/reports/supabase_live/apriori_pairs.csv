@@ -1,17 +1,19 @@
 antecedents,consequents,support,confidence,lift,baskets,fisher_p,significant
-Frabelle Hotdog King Size 1 pc,UFC Banana Catsup,0.024,0.789,13.684,15,0.0,True
-Silver Swan / Datu Puti Soy Sauce,Silver Swan / Datu Puti Vinegar,0.029,0.75,13.371,18,0.0,True
-Frabelle Chicken Franks 1 pc,UFC Banana Catsup,0.016,0.714,12.381,10,0.0,True
-Tide Powder Sachet,Downy Fabric Cond Sachet,0.024,0.789,10.709,15,0.0,True
-Surf Powder Sachet,Downy Fabric Cond Sachet,0.038,0.727,9.866,24,0.0,True
-Safeguard Soap 60g,Sunsilk Shampoo Sachet,0.029,0.581,9.29,18,0.0,True
-Chippy BBQ Small,Coke Mismo 295ml,0.013,0.421,5.59,8,0.0,True
-Nescafe Creamy White 3-in-1,Pandesal 1 pc,0.056,0.614,4.789,35,0.0,True
-Kopiko Brown 3-in-1 Sachet,Pandesal 1 pc,0.042,0.52,4.056,26,0.0,True
-Lucky Me Pancit Canton Chilimansi,Egg Medium,0.059,0.569,4.036,37,0.0,True
-Lucky Me Pancit Canton Original,Coke Mismo 295ml,0.013,0.258,3.426,8,0.001,True
-SkyFlakes Crackers Single,Kopiko Brown 3-in-1 Sachet,0.016,0.27,3.373,10,0.0,True
-Lucky Me Pancit Canton Original,Egg Medium,0.022,0.452,3.202,14,0.0,True
-Lucky Me Instant Mami Beef,Egg Medium,0.013,0.444,3.152,8,0.002,True
-SkyFlakes Crackers Single,Pandesal 1 pc,0.013,0.216,1.686,8,0.087,False
-Coke Mismo 295ml,Lucky Me Pancit Canton Chilimansi,0.013,0.17,1.634,8,0.102,False
+Rice Regular 1kg,Ligo Sardines Green 155g,0.01,0.636,21.795,7,0.0,True
+Frabelle Hotdog King Size 1 pc,UFC Banana Catsup,0.023,0.8,13.7,16,0.0,True
+Silver Swan / Datu Puti Soy Sauce,Silver Swan / Datu Puti Vinegar,0.029,0.741,13.353,20,0.0,True
+Frabelle Chicken Franks 1 pc,UFC Banana Catsup,0.016,0.733,12.558,11,0.0,True
+Tide Powder Sachet,Downy Fabric Cond Sachet,0.023,0.8,10.745,16,0.0,True
+Surf Powder Sachet,Downy Fabric Cond Sachet,0.038,0.703,9.438,26,0.0,True
+Safeguard Soap 60g,Sunsilk Shampoo Sachet,0.029,0.606,9.435,20,0.0,True
+Chippy BBQ Small,Coke Mismo 295ml,0.013,0.429,5.756,9,0.0,True
+Piattos Cheese Small,Coke Mismo 295ml,0.01,0.412,5.531,7,0.0,True
+Nescafe Creamy White 3-in-1,Pandesal 1 pc,0.055,0.567,4.415,38,0.0,True
+Lucky Me Pancit Canton Chilimansi,Egg Medium,0.06,0.586,4.136,41,0.0,True
+Kopiko Brown 3-in-1 Sachet,Pandesal 1 pc,0.038,0.51,3.968,26,0.0,True
+SkyFlakes Crackers Single,Kopiko Brown 3-in-1 Sachet,0.016,0.289,3.888,11,0.0,True
+Lucky Me Pancit Canton Original,Egg Medium,0.023,0.471,3.323,16,0.0,True
+Lucky Me Instant Mami Beef,Egg Medium,0.015,0.455,3.21,10,0.0,True
+Lucky Me Pancit Canton Original,Coke Mismo 295ml,0.012,0.235,3.16,8,0.002,True
+Coke Mismo 295ml,Lucky Me Pancit Canton Chilimansi,0.013,0.176,1.727,9,0.064,False
+SkyFlakes Crackers Single,Pandesal 1 pc,0.012,0.211,1.639,8,0.1,False

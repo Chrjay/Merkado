@@ -6,8 +6,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from dashboard_ui.components import (
-    AMBER, CLAY, INK, PLOT_CONFIG, SURFACE, TEAL, TEAL_900, TEAL_SOFT,
-    card_header, insight_banner, style_fig,
+    AMBER, CLAY, PLOT_CONFIG, SURFACE, TEAL, TEAL_900, TEAL_SOFT,
+    card_header, chart_ink, insight_banner, style_fig,
 )
 from dashboard_ui.data import PAYDAY_DAYS, DashboardContext
 
@@ -155,7 +155,7 @@ def render(ctx: DashboardContext) -> None:
             fig_m.add_trace(go.Scatter(
                 x=m_df['MAE'] + m_df['SD'], y=m_df['Model'], mode='text',
                 text=[f'  {mae:.1f} ± {sd:.1f}' if sd > 0 else f'  {mae:.1f}' for mae, sd in zip(m_df['MAE'], m_df['SD'])],
-                textposition='middle right', textfont=dict(color=INK, size=10, family='Inter'),
+                textposition='middle right', textfont=dict(color=chart_ink(), size=10, family='Inter'),
                 cliponaxis=False, showlegend=False, hoverinfo='skip',
             ))
             max_m = float((m_df['MAE'] + m_df['SD']).max()) if len(m_df) else 10.0
@@ -208,7 +208,7 @@ def render(ctx: DashboardContext) -> None:
                 marker=dict(color=CLAY, size=9, symbol='diamond'),
                 text=[f'  {int(sug)}  ({lo:.0f}–{hi:.0f})' for sug, lo, hi in zip(skus_rs['Suggested stock (units)'], skus_rs['lo'], skus_rs['hi'])],
                 textposition='middle right', cliponaxis=False,
-                textfont=dict(color=INK, size=11, family='Inter'),
+                textfont=dict(color=chart_ink(), size=11, family='Inter'),
                 customdata=np.column_stack([skus_rs['lo'], skus_rs['hi']]),
                 hovertemplate='%{y}<br>Suggested stock: %{x} units<br>80% range: %{customdata[0]:.0f} to %{customdata[1]:.0f} units<extra></extra>',
             ))

@@ -6,8 +6,8 @@ from plotly.subplots import make_subplots
 import streamlit as st
 
 from dashboard_ui.components import (
-    AMBER, BLUE, INK, PLOT_CONFIG, SURFACE, TEAL,
-    card_header, insight_banner, stat_strip, style_fig,
+    AMBER, BLUE, PLOT_CONFIG, SURFACE, TEAL,
+    card_header, chart_ink, insight_banner, stat_strip, style_fig,
 )
 from dashboard_ui.data import DashboardContext
 
@@ -285,7 +285,7 @@ def render(ctx: DashboardContext) -> None:
                         marker=dict(color=[pal[k] for k in dt_bar['Key']], cornerradius=6),
                         text=[f'{c} SKUs' for c in dt_bar['Count']],
                         textposition='outside', cliponaxis=False,
-                        textfont=dict(color=INK, size=12, family='Inter'),
+                        textfont=dict(color=chart_ink(), size=12, family='Inter'),
                         customdata=dt_bar['Note'],
                         hovertemplate='<b>%{y}</b>: %{x} products<br>%{customdata}<extra></extra>',
                     ))

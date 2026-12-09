@@ -1,13 +1,16 @@
 """Tab 1: Sales Overview & Time Patterns."""
+import calendar
+import datetime as dt
 from html import escape
+import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
 from dashboard_ui.components import (
-    AMBER, BLUE, CLAY, INK, MUTED, PLOT_CONFIG, SURFACE, TEAL, TEAL_900, TEAL_MID, TEAL_SOFT,
-    card_header, insight_banner, kpi_row, stat_strip, style_fig,
+    AMBER, BLUE, CLAY, MUTED, PLOT_CONFIG, SURFACE, TEAL, TEAL_900, TEAL_MID, TEAL_SOFT,
+    card_header, chart_ink, insight_banner, kpi_row, stat_strip, style_fig,
 )
 from dashboard_ui.data import PAYDAY_DAYS, DashboardContext
 
@@ -105,7 +108,8 @@ def render(ctx: DashboardContext) -> None:
 
     kpi_row([
         ('Kabuuang Benta' if tl else 'Total Sales', f'₱{total_sales:,.0f}', f'₱{total_sales / max(n_open, 1):,.0f} / open day', True),
-        ('Tubò (Gross Profit)' if tl else 'Gross Profit', f'₱{total_profit:,.0f}' if has_profit else f'{n_skus:,} SKUs',
+        (('Tubò (Gross Profit)' if tl else 'Gross Profit') if has_profit else ('Mga Aktibong SKU' if tl else 'Active SKUs'),
+         f'₱{total_profit:,.0f}' if has_profit else f'{n_skus:,} SKUs',
          f'{margin_pct:.1f}% retail margin' if has_profit else 'Active items sold', False),
         ('Mga Transaksyon' if tl else 'Transactions', f'{n_tx:,}', f'{n_tx / max(n_open, 1):.1f} trips / day', False),
         ('Avg Basket', f'₱{total_sales / max(n_tx, 1):,.2f}', f'{total_units / max(n_tx, 1):.1f} units / trip', False),
@@ -156,6 +160,8 @@ def render(ctx: DashboardContext) -> None:
             (rain_title, rain_head, rain_meta, BLUE, MUTED, rain_bar),
         ])
 
+    _render_monthly_breakdown(ctx, open_df, raw_df, has_tx, has_profit)
+
     col_l, col_m, col_r = st.columns([1.15, 0.95, 1.15])
 
     with col_l:
@@ -169,7 +175,7 @@ def render(ctx: DashboardContext) -> None:
                 marker=dict(color=[TEAL if d in ('Sat', 'Sun') else '#7cc4bc' for d in dow['Day']], cornerradius=6),
                 text=[f'₱{v:,.0f}' for v in dow['Sales']],
                 textposition='outside', cliponaxis=False,
-                textfont=dict(color=INK, size=10, family='Inter'),
+                textfont=dict(color=chart_ink(), size=10, family='Inter'),
                 hovertemplate='%{x}: ₱%{y:,.0f} avg<extra></extra>',
             ))
             style_fig(fig_dow, height=268, top=20)
@@ -193,9 +199,9 @@ def render(ctx: DashboardContext) -> None:
                 fig_pay.update_layout(
                     height=268, margin=dict(l=4, r=4, t=10, b=36),
                     paper_bgcolor='rgba(0,0,0,0)',
-                    font=dict(family='Inter, system-ui, sans-serif', size=11),
+                    font=dict(family='Inter, system-ui, sans-serif', color=chart_ink(), size=11),
                     legend=dict(orientation='h', yanchor='top', y=-0.04, xanchor='center', x=0.5),
-                    annotations=[dict(text=f'<b>₱{total_sales/1000:.1f}k</b>', x=0.5, y=0.5, font_size=15, showarrow=False, font_color=INK)],
+                    annotations=[dict(text=f'<b>₱{total_sales/1000:.1f}k</b>', x=0.5, y=0.5, font_size=15, showarrow=False, font_color=chart_ink())],
                 )
                 st.plotly_chart(fig_pay, width='stretch', config=PLOT_CONFIG)
                 day_num = open_df['Date'].dt.day
@@ -227,7 +233,7 @@ def render(ctx: DashboardContext) -> None:
                     marker=dict(color=[TEAL, '#7cc4bc', TEAL_MID, '#5ea8a0'], cornerradius=6),
                     text=[f'₱{v/1000:.1f}k' if v >= 1000 else f'₱{v:,.0f}' for v in td['Sales']],
                     textposition='outside', cliponaxis=False,
-                    textfont=dict(color=INK, size=10, family='Inter'),
+                    textfont=dict(color=chart_ink(), size=10, family='Inter'),
                     hovertemplate='%{x}: ₱%{y:,.0f}<extra></extra>',
                 ))
                 style_fig(fig_dp, height=268, top=20)
@@ -253,3 +259,243 @@ def render(ctx: DashboardContext) -> None:
             style_fig(fig_cat, height=max(260, len(cat_s) * 28 + 50), top=8)
             fig_cat.update_layout(xaxis_title='PHP (₱)', yaxis=dict(showgrid=False))
             st.plotly_chart(fig_cat, width='stretch', config=PLOT_CONFIG)
+
+
+def _render_monthly_breakdown(
+    ctx: DashboardContext,
+    open_df: pd.DataFrame,
+    raw_df: pd.DataFrame | None,
+    has_tx: bool,
+    has_profit: bool,
+) -> None:
+    tl = ctx.tl
+    d_start = (ctx.d_start if ctx.d_start is not None else open_df['Date'].min()).date()
+    d_end = (ctx.d_end if ctx.d_end is not None else open_df['Date'].max()).date()
+
+    # Store-level calendar facts (from raw_df within active date range so category/payment filters don't turn open days into "unlogged")
+    src = raw_df if raw_df is not None else open_df
+    src_in = src[(src['Date'].dt.date >= d_start) & (src['Date'].dt.date <= d_end)]
+    closed_dates: set[dt.date] = set(src_in.loc[src_in['Store_Open'] == 0, 'Date'].dt.date.unique())
+    logged_open_dates: set[dt.date] = set(src_in.loc[src_in['Store_Open'] != 0, 'Date'].dt.date.unique()) - closed_dates
+    rainy_dates: set[dt.date] = (
+        set(src_in.loc[(src_in['Store_Open'] != 0) & (src_in['Is_Rainy'] == 1), 'Date'].dt.date.unique())
+        if 'Is_Rainy' in src_in.columns
+        else set()
+    )
+
+    # Filtered daily metrics (respects Category / Payment filters)
+    day_sales_map: dict[dt.date, float] = {}
+    day_trips_map: dict[dt.date, int] = {}
+    day_units_map: dict[dt.date, int] = {}
+    sales_col = 'Sales' if 'Sales' in open_df.columns else 'Base_Qty'
+    for d_ts, grp in open_df.groupby('Date'):
+        d_key = d_ts.date()
+        day_sales_map[d_key] = float(grp[sales_col].sum())
+        day_trips_map[d_key] = int(grp['Trans_ID'].nunique()) if has_tx else len(grp)
+        day_units_map[d_key] = int(grp['Base_Qty'].sum())
+
+    # Enumerate all (year, month) periods spanned by [d_start, d_end]
+    months: list[tuple[int, int]] = []
+    cur_y, cur_m = d_start.year, d_start.month
+    while (cur_y, cur_m) <= (d_end.year, d_end.month):
+        months.append((cur_y, cur_m))
+        cur_y, cur_m = (cur_y + 1, 1) if cur_m == 12 else (cur_y, cur_m + 1)
+    if not months:
+        return
+
+    # Build monthly statistics table
+    m_rows = []
+    for y, m in months:
+        ndays = calendar.monthrange(y, m)[1]
+        in_range = [dt.date(y, m, d) for d in range(1, ndays + 1) if d_start <= dt.date(y, m, d) <= d_end]
+        n_open_m = sum(1 for d in in_range if d in logged_open_dates)
+        n_closed_m = sum(1 for d in in_range if d in closed_dates)
+        n_unlogged_m = len(in_range) - n_open_m - n_closed_m
+        cov_pct = (n_open_m + n_closed_m) / max(len(in_range), 1) * 100.0
+
+        m_slice = open_df[(open_df['Date'].dt.year == y) & (open_df['Date'].dt.month == m)]
+        m_sales = float(m_slice[sales_col].sum()) if len(m_slice) else 0.0
+        m_units = int(m_slice['Base_Qty'].sum()) if len(m_slice) else 0
+        m_tx = int(m_slice['Trans_ID'].nunique()) if (has_tx and len(m_slice)) else len(m_slice)
+        row_d = {
+            'Month': dt.date(y, m, 1).strftime('%b %Y'),
+            'Total Sales': m_sales,
+            'Avg / Open Day': m_sales / max(n_open_m, 1),
+            'Transactions': m_tx,
+            'Avg Basket': m_sales / max(m_tx, 1),
+            'Units': m_units,
+            'Open Logged': n_open_m,
+            'Closed': n_closed_m,
+            'Unlogged': n_unlogged_m,
+            'Coverage_%': cov_pct,
+        }
+        if has_profit:
+            m_prof = float(m_slice['Profit'].sum()) if len(m_slice) else 0.0
+            row_d['Profit'] = m_prof
+            row_d['Margin_%'] = (m_prof / m_sales * 100.0) if m_sales > 0 else 0.0
+        m_rows.append(row_d)
+
+    m_df = pd.DataFrame(m_rows)
+
+    with st.container(border=True):
+        card_header(
+            'Buwanang Estadistika at Kalendaryo ng Tala' if tl else 'Monthly Statistics & Logging Calendar',
+            'Ipinapakita bawat buwan ang benta, mga araw na may aktwal na tala, sarado, at kulang na araw.'
+            if tl
+            else 'Per-month performance plus day-by-day audit of logged open days, closed days, and unlogged gaps.',
+        )
+
+        col_order = ['Month', 'Total Sales', 'Avg / Open Day']
+        if has_profit:
+            col_order += ['Profit', 'Margin_%']
+        col_order += ['Transactions', 'Avg Basket', 'Units', 'Open Logged', 'Closed', 'Unlogged', 'Coverage_%']
+
+        m_cfg = {
+            'Total Sales': st.column_config.NumberColumn('Total Sales' if not tl else 'Kabuuang Benta', format='₱%,.0f'),
+            'Avg / Open Day': st.column_config.NumberColumn('Avg / Open Day', format='₱%,.0f'),
+            'Profit': st.column_config.NumberColumn('Gross Profit', format='₱%,.0f'),
+            'Margin_%': st.column_config.NumberColumn('Margin', format='%.1f%%'),
+            'Transactions': st.column_config.NumberColumn('Trips', format='%d'),
+            'Avg Basket': st.column_config.NumberColumn('Avg Basket', format='₱%,.2f'),
+            'Units': st.column_config.NumberColumn('Units', format='%d'),
+            'Open Logged': st.column_config.NumberColumn('Open Logged' if not tl else 'Bukas (May Tala)', format='%d d'),
+            'Closed': st.column_config.NumberColumn('Closed' if not tl else 'Sarado', format='%d d'),
+            'Unlogged': st.column_config.NumberColumn('Unlogged' if not tl else 'Walang Tala', format='%d d'),
+            'Coverage_%': st.column_config.ProgressColumn('Logged Coverage', format='%.1f%%', min_value=0, max_value=100),
+        }
+        st.dataframe(m_df[col_order], width='stretch', hide_index=True, column_config=m_cfg)
+
+        # Year + Month controls (aligned same-height segmented pills) + color-scale selector
+        years = sorted({y for y, _ in months})
+        year_labels = [str(y) for y in years]
+        c_yr, c_mo, c_sc = st.columns([0.75, 1.55, 1.15])
+        with c_yr:
+            st.markdown(f'<div class="sb-label" style="margin:0 0 6px 0;">{"Taon" if tl else "Year"}</div>', unsafe_allow_html=True)
+            if len(year_labels) <= 5:
+                sel_y_str = st.segmented_control(
+                    'Year',
+                    year_labels,
+                    default=year_labels[-1],
+                    label_visibility='collapsed',
+                    key=f'monthly_cal_yr_{ctx.selected_run}_{d_start}_{d_end}',
+                ) or year_labels[-1]
+                sel_y = int(sel_y_str)
+            else:
+                sel_y = st.selectbox(
+                    'Year',
+                    years,
+                    index=len(years) - 1,
+                    label_visibility='collapsed',
+                    key=f'monthly_cal_yr_{ctx.selected_run}_{d_start}_{d_end}',
+                )
+        yr_months = [m for y, m in months if y == sel_y]
+        yr_month_labels = [dt.date(sel_y, m, 1).strftime('%b') for m in yr_months]
+        with c_mo:
+            st.markdown(f'<div class="sb-label" style="margin:0 0 6px 0;">{"Buwan" if tl else "Month"}</div>', unsafe_allow_html=True)
+            sel_m_short = st.segmented_control(
+                'Month',
+                yr_month_labels,
+                default=yr_month_labels[-1],
+                label_visibility='collapsed',
+                key=f'monthly_cal_mo_{ctx.selected_run}_{sel_y}_{d_start}_{d_end}',
+            ) or yr_month_labels[-1]
+        with c_sc:
+            scale_opts = ['Buwan na ito', 'Lahat ng buwan'] if tl else ['This month', 'All months']
+            st.markdown(f'<div class="sb-label" style="margin:0 0 6px 0;">{"Sukatan ng Kulay" if tl else "Color Scale"}</div>', unsafe_allow_html=True)
+            scale_mode = st.segmented_control(
+                'Color scale',
+                scale_opts,
+                default=scale_opts[0],
+                label_visibility='collapsed',
+                key=f'monthly_cal_sc_{ctx.selected_run}_{"tl" if tl else "en"}',
+            ) or scale_opts[0]
+
+        sel_m = yr_months[yr_month_labels.index(sel_m_short)]
+        sel_label = dt.date(sel_y, sel_m, 1).strftime('%b %Y')
+        sel_idx = months.index((sel_y, sel_m))
+        sel_row = m_rows[sel_idx]
+
+        # Selected-month summary chips + legend
+        unlogged_chip = (
+            f'<span class="chip-tag warn">{sel_row["Unlogged"]} {"walang tala" if tl else "unlogged"}</span>'
+            if sel_row['Unlogged'] > 0
+            else f'<span class="chip-tag teal">0 {"walang tala" if tl else "unlogged"}</span>'
+        )
+        st.markdown(
+            f'<div class="bundle-meta" style="margin: 8px 0 4px 0;">'
+            f'<span class="chip-tag teal">{sel_label} · {sel_row["Open Logged"]} {"araw may tala" if tl else "open days logged"}</span>'
+            f'<span class="chip-tag">{sel_row["Closed"]} {"sarado" if tl else "closed"}</span>'
+            f'{unlogged_chip}'
+            f'<span class="chip-tag">₱{sel_row["Total Sales"]:,.0f} total · ₱{sel_row["Avg / Open Day"]:,.0f}/open day</span>'
+            f'</div>'
+            f'<div class="cal-legend">'
+            f'<span class="cal-leg-item"><span class="cal-swatch open-lo"></span><span class="cal-swatch open-hi"></span>{"Bukas / May tala (mas madilim = mas mataas na benta)" if tl else "Logged open day (darker = higher sales)"}</span>'
+            f'<span class="cal-leg-item"><span class="cal-swatch closed"></span>{"Sarado (Store_Open = 0)" if tl else "Closed (marked closed)"}</span>'
+            f'<span class="cal-leg-item"><span class="cal-swatch unlogged"></span>{"Walang tala (missing day)" if tl else "Unlogged / missing day"}</span>'
+            f'<span class="cal-leg-item"><span class="cal-tag pay">PAY</span>Payday · <span class="cal-tag rain">RAIN</span>{"Maulan" if tl else "Rainy"}</span>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+
+        # Compute quartile thresholds (either for selected month or across all logged open days in range)
+        ndays_sel = calendar.monthrange(sel_y, sel_m)[1]
+        if scale_mode == scale_opts[1]:
+            scale_vals = [day_sales_map.get(d, 0.0) for d in logged_open_dates]
+        else:
+            scale_vals = [
+                day_sales_map.get(dt.date(sel_y, sel_m, d), 0.0)
+                for d in range(1, ndays_sel + 1)
+                if d_start <= dt.date(sel_y, sel_m, d) <= d_end and dt.date(sel_y, sel_m, d) in logged_open_dates
+            ]
+        q25, q50, q75 = (np.percentile(scale_vals, [25, 50, 75]) if scale_vals else (0.0, 0.0, 0.0))
+
+        dow_hdrs = ['Lun', 'Mar', 'Miy', 'Huw', 'Biy', 'Sab', 'Lin'] if tl else ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+        cal_cells = [f'<div class="cal-dow">{h}</div>' for h in dow_hdrs]
+
+        for week in calendar.monthcalendar(sel_y, sel_m):
+            for day_num in week:
+                if day_num == 0:
+                    cal_cells.append('<div class="cal-cell blank"></div>')
+                    continue
+                cur_d = dt.date(sel_y, sel_m, day_num)
+                if cur_d < d_start or cur_d > d_end:
+                    cal_cells.append(f'<div class="cal-cell outside"><div class="cal-top"><span class="cal-day">{day_num}</span></div></div>')
+                    continue
+
+                badges = []
+                if day_num in PAYDAY_DAYS:
+                    badges.append('<span class="cal-tag pay">PAY</span>')
+                if cur_d in rainy_dates:
+                    badges.append('<span class="cal-tag rain">RAIN</span>')
+                badge_html = f'<span class="cal-badges">{"".join(badges)}</span>' if badges else ''
+
+                if cur_d in closed_dates:
+                    tip = f'{cur_d.strftime("%b %d, %Y (%a)")} · Closed store day'
+                    cal_cells.append(
+                        f'<div class="cal-cell closed" title="{escape(tip)}">'
+                        f'<div class="cal-top"><span class="cal-day">{day_num}</span>{badge_html}</div>'
+                        f'<div class="cal-status">{"Sarado" if tl else "Closed"}</div>'
+                        f'</div>'
+                    )
+                elif cur_d in logged_open_dates:
+                    val = day_sales_map.get(cur_d, 0.0)
+                    trips = day_trips_map.get(cur_d, 0)
+                    units = day_units_map.get(cur_d, 0)
+                    lvl = 4 if (val >= q75 and val > 0) else (3 if val >= q50 else (2 if val >= q25 else 1))
+                    tip = f'{cur_d.strftime("%b %d, %Y (%a)")} · Logged Open · ₱{val:,.0f} · {trips} trips · {units} units'
+                    cal_cells.append(
+                        f'<div class="cal-cell open-{lvl}" title="{escape(tip)}">'
+                        f'<div class="cal-top"><span class="cal-day">{day_num}</span>{badge_html}</div>'
+                        f'<div><div class="cal-val">₱{val:,.0f}</div><div class="cal-sub">{trips} {"trips" if not tl else "benta"}</div></div>'
+                        f'</div>'
+                    )
+                else:
+                    tip = f'{cur_d.strftime("%b %d, %Y (%a)")} · Unlogged / missing from store log'
+                    cal_cells.append(
+                        f'<div class="cal-cell unlogged" title="{escape(tip)}">'
+                        f'<div class="cal-top"><span class="cal-day">{day_num}</span>{badge_html}</div>'
+                        f'<div class="cal-status">{"Walang tala" if tl else "Unlogged"}</div>'
+                        f'</div>'
+                    )
+
+        st.markdown(f'<div class="cal-wrap"><div class="cal-grid">{"".join(cal_cells)}</div></div>', unsafe_allow_html=True)
