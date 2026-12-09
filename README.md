@@ -37,6 +37,7 @@ the log format the notebook expects. If the database is unreachable or
 
 ```
 MerkaDo/
+├── .github/workflows/      # CI workflow (lint, typecheck, test, build)
 ├── merkado-app/            # Store-facing POS PWA
 │   ├── src/
 │   │   ├── screens/        # Login, Benta, Araw, Stock, Ngayon, Settings (Taglish)
@@ -50,14 +51,18 @@ MerkaDo/
 │   │   └── migrations/
 │   ├── CONTRACT.md         # app ↔ DB ↔ notebook interface contract
 │   └── vercel.json         # SPA rewrites, PWA cache headers
-├── MerkaDo_EDA/            # Analysis pipeline
+├── MerkaDo_EDA/            # Analysis pipeline & analytics dashboard
 │   ├── merkado_eda.ipynb   # sections 0-12: cleaning → ABC → Apriori → forecast → restock
+│   ├── dashboard.py        # Streamlit analytics dashboard
 │   ├── merkado_db.py       # Supabase reader + CSV fallback + weekly backup
-│   ├── data/               # proxy + mock CSVs (not real store data)
+│   ├── data/               # proxy + synthetic/partner CSVs
 │   ├── outputs/            # generated CSVs/figures/backup/<date>/
-│   ├── reports/            # weekly snapshots
-│   └── tests/              # pytest for merkado_db
-└── Architecture/           # design docs (v1 app arch, v2 supabase arch)
+│   ├── reports/            # saved report snapshots
+│   └── tests/              # pytest for merkado_db + synthetic generators
+└── docs/                   # project documentation
+    ├── architecture/       # v1 app arch, v2 supabase arch
+    ├── eda/                # EDA notebook build & setup notes (code.md, plan.md)
+    └── requirements/       # course/project requirements PDF
 ```
 
 ## Tech stack

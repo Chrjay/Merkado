@@ -1,7 +1,7 @@
 # MerkaDo Build Contract (authoritative interfaces)
 
-Source designs: `../Architecture/MerkaDo_POS_Architecture.md` (v1, **front end**) and
-`../Architecture/MerkaDo_POS_Architecture_v2_supabase_plainjs.md` (v2, **database**, Appendix A).
+Source designs: `../docs/architecture/MerkaDo_POS_Architecture.md` (v1, **front end**) and
+`../docs/architecture/MerkaDo_POS_Architecture_v2_supabase_plainjs.md` (v2, **database**, Appendix A).
 Where this file and the designs disagree, **this file wins**. Do not change an interface here
 without asking the coordinator.
 

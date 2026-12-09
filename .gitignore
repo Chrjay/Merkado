@@ -1,10 +1,14 @@
 .venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 node_modules/
 dist/
 .env
 .env.local
 *.log
 .ipynb_checkpoints/
+MerkaDo_EDA/outputs/backup/
 merkado-app/test-results/
 merkado-app/playwright-report/
 .vercel
