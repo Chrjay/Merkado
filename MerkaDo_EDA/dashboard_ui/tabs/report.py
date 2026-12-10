@@ -3,6 +3,7 @@ from html import escape
 import pandas as pd
 import streamlit as st
 
+from dashboard_ui.analytics import compute_abc_and_demand, compute_filtered_forecast, compute_market_basket
 from dashboard_ui.components import insight_banner
 from dashboard_ui.data import DashboardContext
 from dashboard_ui.pdf_report import build_owner_report_pdf
@@ -13,8 +14,18 @@ def _item_card(title_html: str, sub_text: str) -> str:
 
 
 def render(ctx: DashboardContext) -> None:
-    tl, restock_df, pairs_df, rules_df = ctx.tl, ctx.restock_df, ctx.pairs_df, ctx.rules_df
-    abc_df, demand_df, summary_txt = ctx.abc_df, ctx.demand_df, ctx.summary_txt
+    tl, summary_txt = ctx.tl, ctx.summary_txt
+    is_filtered = ctx.active_filters > 0 and ctx.open_df is not None
+
+    if is_filtered:
+        abc_df, demand_df = compute_abc_and_demand(ctx.open_df)
+        pairs_df, rules_df = compute_market_basket(ctx.open_df)
+        _, _, restock_df, _ = compute_filtered_forecast(ctx.open_df, base_restock=ctx.restock_df)
+        min_bask_report = 2 if len(ctx.open_df) < 350 else (3 if len(ctx.open_df) < 700 else 5)
+    else:
+        restock_df, pairs_df, rules_df = ctx.restock_df, ctx.pairs_df, ctx.rules_df
+        abc_df, demand_df = ctx.abc_df, ctx.demand_df
+        min_bask_report = 5
 
     restock_items, bundle_items, slow_items = [], [], []
     restock_md, bundle_md, slow_md = [], [], []
@@ -22,9 +33,9 @@ def render(ctx: DashboardContext) -> None:
     bundle_pdf: list[tuple[str, str, str]] = []
     slow_pdf: list[tuple[str, str, str]] = []
 
-    if restock_df is not None:
+    if restock_df is not None and not restock_df.empty:
         rs_tab = restock_df[~restock_df['Series'].str.startswith('TOTAL')].copy()
-        if 'Stock on hand' in rs_tab.columns:
+        if 'Stock on hand' in rs_tab.columns and rs_tab['Stock on hand'].notna().any():
             rs_tab['_sort_urgent'] = rs_tab['Restock soon'].fillna(False).astype(int)
             rs_counted = rs_tab[rs_tab['Stock on hand'].notna() & (rs_tab['To order (units)'].fillna(0) > 0)].sort_values(
                 ['_sort_urgent', 'To order (units)'], ascending=[False, False]
@@ -35,7 +46,7 @@ def render(ctx: DashboardContext) -> None:
             if len(rs_pick) < 6 and len(rs_unrec) > n_unrec_take:
                 rs_pick = pd.concat([rs_pick, rs_unrec.iloc[n_unrec_take:6 - len(rs_pick) + n_unrec_take]])
         else:
-            rs_pick = rs_tab.head(6)
+            rs_pick = rs_tab.sort_values('Suggested stock (units)', ascending=False).head(6)
 
         for _, r in rs_pick.iterrows():
             sug, s_name, fc = int(r['Suggested stock (units)']), str(r['Series']), float(r['Forecast next 7 days'])
@@ -76,9 +87,12 @@ def render(ctx: DashboardContext) -> None:
                     f'{"ngayong linggo" if tl else "this week"} (forecast: {fc:.1f}, range: {r["80% range"]}).'
                 )
 
-    mb_best = pairs_df if pairs_df is not None else rules_df
+    mb_best = pairs_df if (pairs_df is not None and not pairs_df.empty) else rules_df
     if mb_best is not None and len(mb_best):
-        for _, r in mb_best[(mb_best['significant'] == True) & (mb_best['baskets'] >= 5)].head(4).iterrows():  # noqa: E712
+        mb_sig = mb_best[(mb_best['significant'] == True) & (mb_best['baskets'] >= min_bask_report)]  # noqa: E712
+        if mb_sig.empty and is_filtered:
+            mb_sig = mb_best[mb_best['baskets'] >= min_bask_report]
+        for _, r in mb_sig.head(4).iterrows():
             a, c = str(r['antecedents']), str(r['consequents'])
             head_plain = f'{"Itabi" if tl else "Bundle"}: {a} + {c}'
             head = f'{"Itabi" if tl else "Bundle"}: <strong>{escape(a)}</strong> + <strong>{escape(c)}</strong>' if tl else f'Bundle <strong>{escape(a)}</strong> + <strong>{escape(c)}</strong>'
@@ -90,7 +104,7 @@ def render(ctx: DashboardContext) -> None:
                 if tl else f'- Shelve or bundle **{a}** with **{c}** ({int(r["baskets"])} baskets, {r["lift"]:.2f}× lift).'
             )
 
-    if abc_df is not None and demand_df is not None:
+    if abc_df is not None and demand_df is not None and not abc_df.empty and not demand_df.empty:
         m_slow = abc_df.merge(demand_df[['Product', 'Demand_type', 'Zero_sale_days_%']], on='Product', how='left')
         for _, r in m_slow[(m_slow['ABC'] == 'C') & (m_slow['Demand_type'].isin(['intermittent', 'lumpy']))].head(6).iterrows():
             p_name = str(r['Product'])
@@ -107,18 +121,27 @@ def render(ctx: DashboardContext) -> None:
     s2 = '02 · Pagsamahin / Itabi' if tl else '02 · Bundle & Shelve Together'
     s3 = '03 · Mabagal Mabenta' if tl else '03 · Slow-Moving Watchlist'
 
+    period_lbl = ctx.selected_run
+    if ctx.d_start is not None and ctx.d_end is not None:
+        span = f'{ctx.d_start.strftime("%b %d")} – {ctx.d_end.strftime("%b %d, %Y")}'
+        period_lbl = f'{ctx.selected_run} · {span}' + (' (Filtered)' if is_filtered else '')
+
+    pills = ['Tagalog / English ready', 'Exportable .pdf / .md']
+    if is_filtered:
+        pills.insert(0, 'Live filtered view' if not tl else 'Base sa filter')
+
     insight_banner(
         'WEEKLY BRIEF',
         f'Ready-to-act checklist: <b>{len(restock_items)} priority restocks</b>, <b>{len(bundle_items)} validated shelf bundles</b>, '
         f'and <b>{len(slow_items)} slow-moving SKUs</b> to avoid overstocking.',
-        ['Tagalog / English ready', 'Exportable .pdf / .md'],
+        pills,
     )
 
     sheet_html = (
         f'<div class="report-sheet">'
         f'<div class="report-header">'
         f'<div><h2 class="report-h2">{escape(h1)}</h2>'
-        f'<div class="report-sub">{escape(ctx.selected_run)}</div></div>'
+        f'<div class="report-sub">{escape(period_lbl)}</div></div>'
         f'<span class="chip-tag teal">MerkaDo Action Sheet</span>'
         f'</div>'
         f'<div class="report-grid">'
@@ -137,12 +160,12 @@ def render(ctx: DashboardContext) -> None:
 
     pdf_bytes = build_owner_report_pdf(
         title=h1,
-        dataset_label=ctx.selected_run,
+        dataset_label=period_lbl,
         sections=[(s1, restock_pdf), (s2, bundle_pdf), (s3, slow_pdf)],
         stats_line=stats_line,
         tl=tl,
     )
-    report_md = '\n'.join([f'# {h1} · {ctx.selected_run}', '', f'## {s1}', *restock_md, '', f'## {s2}', *bundle_md, '', f'## {s3}', *slow_md])
+    report_md = '\n'.join([f'# {h1} · {period_lbl}', '', f'## {s1}', *restock_md, '', f'## {s2}', *bundle_md, '', f'## {s3}', *slow_md])
 
     st.write('')
     dl_pdf, dl_md, _ = st.columns([1.15, 1.15, 2.0])

@@ -5,6 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard_ui.analytics import compute_filtered_forecast
 from dashboard_ui.components import (
     AMBER, CLAY, PLOT_CONFIG, SURFACE, TEAL, TEAL_900, TEAL_SOFT,
     card_header, chart_ink, insight_banner, style_fig,
@@ -84,89 +85,144 @@ def _shelf_status(s_val, fc_val, sug_val, tl: bool) -> str:
 
 
 def render(ctx: DashboardContext) -> None:
-    tl, fc7_df, fc7_sd_df, restock_df = ctx.tl, ctx.fc7_df, ctx.fc7_sd_df, ctx.restock_df
-    tune_df, sens_df, raw_df = ctx.tune_df, ctx.sens_df, ctx.raw_df
+    tl = ctx.tl
+    is_filtered = ctx.active_filters > 0 and ctx.open_df is not None
+    if is_filtered:
+        fc7_df, fc7_sd_df, restock_df, sens_df = compute_filtered_forecast(ctx.open_df, base_restock=ctx.restock_df)
+        tune_df = None
+        hist_src = ctx.open_df
+    else:
+        fc7_df, fc7_sd_df, restock_df = ctx.fc7_df, ctx.fc7_sd_df, ctx.restock_df
+        tune_df, sens_df = ctx.tune_df, ctx.sens_df
+        hist_src = ctx.raw_df
 
-    if fc7_df is None or restock_df is None:
-        st.info('Forecast outputs not found (needs ≥24 days of store logs).')
+    if fc7_df is None or fc7_df.empty or restock_df is None or restock_df.empty:
+        st.info('Walang sapat na data para sa napiling filter.' if (is_filtered and tl) else 'Forecast outputs not found for the active selection.')
         return
 
     fc7 = fc7_df.rename(columns={fc7_df.columns[0]: 'Series'}).copy()
     model_cols = [c for c in MODEL_CANDIDATES if c in fc7.columns]
-    mase_ok = int((fc7['MASE'] < 1.0).sum()) if 'MASE' in fc7.columns else 0
+    has_backtest = not ('Backtest_weeks' in fc7.columns and (fc7['Backtest_weeks'] == 0).all())
+    mase_ok = int((fc7['MASE'] < 1.0).sum()) if (has_backtest and 'MASE' in fc7.columns) else 0
     tot_row = fc7[fc7['Series'].str.startswith('TOTAL')]
-    tot_summary = (
-        f'Store-wide winner: <b>{escape(str(tot_row.iloc[0]["Chosen"]))}</b> (MASE {tot_row.iloc[0]["MASE"]}); '
-        if len(tot_row)
-        else ''
-    )
     tot_sug = int(restock_df[~restock_df['Series'].str.startswith('TOTAL')]['Suggested stock (units)'].sum())
-    insight_banner(
-        'KEY TAKEAWAY',
-        f'{tot_summary}<b>{mase_ok} of {len(fc7)}</b> series achieve <b>MASE &lt; 1.0</b> across rolling backtests, '
-        f'with <b>{tot_sug:,} units</b> recommended across top SKUs next week.',
-        [f'{len(fc7)} tracked series', f'{tot_sug:,} suggested units'],
-    )
+    fc_pills = [f'{len(fc7)} tracked series', f'{tot_sug:,} suggested units']
+    if is_filtered:
+        fc_pills.insert(0, 'Base sa filter' if tl else 'Live filtered view')
+    if has_backtest:
+        tot_summary = (
+            f'Store-wide winner: <b>{escape(str(tot_row.iloc[0]["Chosen"]))}</b> (MASE {tot_row.iloc[0]["MASE"]}); '
+            if len(tot_row)
+            else ''
+        )
+        fc_headline = (
+            f'{tot_summary}<b>{mase_ok} of {len(fc7)}</b> series achieve <b>MASE &lt; 1.0</b> across rolling backtests, '
+            f'with <b>{tot_sug:,} units</b> recommended across top SKUs next week.'
+        )
+    else:
+        n_sel_days = int(hist_src['Date'].nunique()) if (hist_src is not None and len(hist_src)) else 0
+        fc_headline = (
+            f'Short filter window (<b>{n_sel_days} open days</b> — needs ≥14 days for rolling MAE backtest); '
+            f'showing <b>7-day rate projections</b> with <b>{tot_sug:,} units</b> suggested across top SKUs.'
+        )
+    insight_banner('KEY TAKEAWAY', fc_headline, fc_pills)
 
     c_sel, c_chart = st.columns([1.0, 1.35])
     with c_sel:
         with st.container(border=True):
-            card_header('Model Backtest Comparison', 'Rolling-origin 7-day MAE ± SD across test windows (lower is better)')
+            if has_backtest:
+                card_header('Model Backtest Comparison', 'Rolling-origin 7-day MAE ± SD across test windows (lower is better)')
+            else:
+                card_header(
+                    'Next-7-Day Prediction by Model',
+                    'Selected range has <14 open days (too short for MAE backtesting) — showing each model\'s 7-day forecast',
+                )
             chosen_series = st.selectbox('Series', fc7['Series'].tolist(), label_visibility='collapsed')
             row = fc7[fc7['Series'] == chosen_series].iloc[0]
 
-            sd_lookup = {}
-            if fc7_sd_df is not None:
-                sd_clean = fc7_sd_df.rename(columns={fc7_sd_df.columns[0]: 'Series'})
-                sd_match = sd_clean[sd_clean['Series'] == chosen_series]
-                if len(sd_match):
-                    sd_row = sd_match.iloc[0]
-                    sd_lookup = {m: float(sd_row[m]) for m in model_cols if m in sd_match.columns}
+            if has_backtest:
+                sd_lookup = {}
+                if fc7_sd_df is not None:
+                    sd_clean = fc7_sd_df.rename(columns={fc7_sd_df.columns[0]: 'Series'})
+                    sd_match = sd_clean[sd_clean['Series'] == chosen_series]
+                    if len(sd_match):
+                        sd_row = sd_match.iloc[0]
+                        sd_lookup = {m: float(sd_row[m]) for m in model_cols if m in sd_match.columns}
 
-            win_mae = float(row[row['Chosen']]) if row['Chosen'] in fc7.columns else 0.0
-            win_sd = float(row['MAE_SD']) if 'MAE_SD' in fc7.columns else sd_lookup.get(str(row['Chosen']), 0.0)
-            mae_chip = f'<span class="chip-tag">MAE {win_mae:.1f} ± {win_sd:.1f}</span>' if win_sd > 0 else f'<span class="chip-tag">MAE {win_mae:.1f}</span>'
+                win_mae = float(row[row['Chosen']]) if row['Chosen'] in fc7.columns else 0.0
+                win_sd = float(row['MAE_SD']) if 'MAE_SD' in fc7.columns else sd_lookup.get(str(row['Chosen']), 0.0)
+                mae_chip = f'<span class="chip-tag">MAE {win_mae:.1f} ± {win_sd:.1f}</span>' if win_sd > 0 else f'<span class="chip-tag">MAE {win_mae:.1f}</span>'
 
-            st.markdown(
-                f'<div class="bundle-meta" style="margin: 6px 0 12px 0;">'
-                f'<span class="chip-tag teal">Winner: {escape(str(row["Chosen"]))}</span>'
-                f'{mae_chip}'
-                f'<span class="chip-tag">MASE {row["MASE"]}</span>'
-                f'<span class="chip-tag">Bias {row["Bias"]:+.1f}</span>'
-                f'<span class="chip-tag">{escape(str(row["Demand type"]))}</span>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
+                st.markdown(
+                    f'<div class="bundle-meta" style="margin: 6px 0 12px 0;">'
+                    f'<span class="chip-tag teal">Winner: {escape(str(row["Chosen"]))}</span>'
+                    f'{mae_chip}'
+                    f'<span class="chip-tag">MASE {row["MASE"]}</span>'
+                    f'<span class="chip-tag">Bias {row["Bias"]:+.1f}</span>'
+                    f'<span class="chip-tag">{escape(str(row["Demand type"]))}</span>'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
 
-            m_df = pd.DataFrame({
-                'Model': model_cols,
-                'MAE': [float(row[m]) for m in model_cols],
-                'SD': [sd_lookup.get(m, 0.0) for m in model_cols],
-            }).sort_values('MAE')
-            bar_kwargs = dict(
-                x=m_df['MAE'], y=m_df['Model'], orientation='h',
-                marker=dict(color=[TEAL if m == row['Chosen'] else '#cbd5e1' for m in m_df['Model']], cornerradius=5),
-                customdata=m_df['SD'],
-                hovertemplate='%{y}: %{x:.1f} ± %{customdata:.1f} MAE<extra></extra>',
-            )
-            if m_df['SD'].max() > 0:
-                bar_kwargs['error_x'] = dict(type='data', array=m_df['SD'], color='#64748b', thickness=1.4, width=3)
-            fig_m = go.Figure(go.Bar(**bar_kwargs))
-            fig_m.add_trace(go.Scatter(
-                x=m_df['MAE'] + m_df['SD'], y=m_df['Model'], mode='text',
-                text=[f'  {mae:.1f} ± {sd:.1f}' if sd > 0 else f'  {mae:.1f}' for mae, sd in zip(m_df['MAE'], m_df['SD'])],
-                textposition='middle right', textfont=dict(color=chart_ink(), size=10, family='Inter'),
-                cliponaxis=False, showlegend=False, hoverinfo='skip',
-            ))
-            max_m = float((m_df['MAE'] + m_df['SD']).max()) if len(m_df) else 10.0
-            style_fig(fig_m, height=308, top=8, right=92)
-            fig_m.update_layout(
-                showlegend=False,
-                xaxis=dict(title='7-Day MAE ± SD (units/week)', range=[0, max(5.0, max_m) * 1.28]),
-                yaxis=dict(autorange='reversed', showgrid=False),
-            )
-            st.plotly_chart(fig_m, width='stretch', config=PLOT_CONFIG)
-            st.caption(f'Selection note: {row["Why"]}')
+                m_df = pd.DataFrame({
+                    'Model': model_cols,
+                    'MAE': [float(row[m]) for m in model_cols],
+                    'SD': [sd_lookup.get(m, 0.0) for m in model_cols],
+                }).sort_values('MAE')
+                bar_kwargs = dict(
+                    x=m_df['MAE'], y=m_df['Model'], orientation='h',
+                    marker=dict(color=[TEAL if m == row['Chosen'] else '#cbd5e1' for m in m_df['Model']], cornerradius=5),
+                    customdata=m_df['SD'],
+                    hovertemplate='%{y}: %{x:.1f} ± %{customdata:.1f} MAE<extra></extra>',
+                )
+                if m_df['SD'].max() > 0:
+                    bar_kwargs['error_x'] = dict(type='data', array=m_df['SD'], color='#64748b', thickness=1.4, width=3)
+                fig_m = go.Figure(go.Bar(**bar_kwargs))
+                fig_m.add_trace(go.Scatter(
+                    x=m_df['MAE'] + m_df['SD'], y=m_df['Model'], mode='text',
+                    text=[f'  {mae:.1f} ± {sd:.1f}' if sd > 0 else f'  {mae:.1f}' for mae, sd in zip(m_df['MAE'], m_df['SD'])],
+                    textposition='middle right', textfont=dict(color=chart_ink(), size=10, family='Inter'),
+                    cliponaxis=False, showlegend=False, hoverinfo='skip',
+                ))
+                max_m = float((m_df['MAE'] + m_df['SD']).max()) if len(m_df) else 10.0
+                style_fig(fig_m, height=308, top=8, right=92)
+                fig_m.update_layout(
+                    showlegend=False,
+                    xaxis=dict(title='7-Day MAE ± SD (units/week)', range=[0, max(5.0, max_m) * 1.28]),
+                    yaxis=dict(autorange='reversed', showgrid=False),
+                )
+                st.plotly_chart(fig_m, width='stretch', config=PLOT_CONFIG)
+                st.caption(f'Selection note: {row["Why"]}')
+            else:
+                st.markdown(
+                    f'<div class="bundle-meta" style="margin: 6px 0 12px 0;">'
+                    f'<span class="chip-tag teal">Active: {escape(str(row["Chosen"]))}</span>'
+                    f'<span class="chip-tag warn">Backtest needs ≥14 days</span>'
+                    f'<span class="chip-tag">{escape(str(row["Demand type"]))}</span>'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
+                m_df = pd.DataFrame({
+                    'Model': model_cols,
+                    'Forecast': [float(row[m]) for m in model_cols],
+                }).sort_values('Forecast', ascending=False)
+                fig_m = go.Figure(go.Bar(
+                    x=m_df['Forecast'], y=m_df['Model'], orientation='h',
+                    marker=dict(color=[TEAL if m == row['Chosen'] else TEAL_SOFT for m in m_df['Model']], cornerradius=5),
+                    text=[f'  {v:.1f}' for v in m_df['Forecast']],
+                    textposition='outside', cliponaxis=False,
+                    textfont=dict(color=chart_ink(), size=10, family='Inter'),
+                    hovertemplate='%{y}: %{x:.1f} units (next 7d)<extra></extra>',
+                ))
+                max_m = float(m_df['Forecast'].max()) if len(m_df) else 10.0
+                style_fig(fig_m, height=308, top=8, right=64)
+                fig_m.update_layout(
+                    showlegend=False,
+                    xaxis=dict(title='Predicted Next-7-Day Demand (units)', range=[0, max(5.0, max_m) * 1.24]),
+                    yaxis=dict(autorange='reversed', showgrid=False),
+                )
+                st.plotly_chart(fig_m, width='stretch', config=PLOT_CONFIG)
+                st.caption('Expand the sidebar Date range to ≥14 open days to score rolling-origin MAE across models.')
 
     with c_chart:
         with st.container(border=True):
@@ -221,8 +277,8 @@ def render(ctx: DashboardContext) -> None:
             )
             st.plotly_chart(fig_rs, width='stretch', config=PLOT_CONFIG)
 
-    if raw_df is not None and len(raw_df):
-        raw_open = raw_df[raw_df['Store_Open'] != 0].copy()
+    if hist_src is not None and len(hist_src):
+        raw_open = hist_src[hist_src['Store_Open'] != 0].copy() if 'Store_Open' in hist_src.columns else hist_src.copy()
         chosen_model = str(row['Chosen'])
         all_d, act_s, fit_s, fut_d, fc_d, lo_d, hi_d, fc_7, lo_7, hi_7, unit_lbl, is_php = _build_series_timeline(
             raw_open, restock_df, chosen_series, chosen_model
@@ -341,7 +397,7 @@ def render(ctx: DashboardContext) -> None:
             plan_df,
             disabled=['Series', 'Model', 'Forecast next 7 days', '80% range', 'Suggested stock (units)', 'Shelf Status'],
             hide_index=True, width='stretch', column_config=plan_cfg,
-            key=f'restock_editor_{ctx.selected_run}_{active_tier}',
+            key=f'restock_editor_{ctx.selected_run}_{active_tier}_{ctx.d_start}_{ctx.d_end}_{ctx.active_filters}',
         )
         rec_mask = edited['Stock on hand'].notna()
         edited['To order (units)'] = np.where(rec_mask, np.maximum(0, edited['Suggested stock (units)'] - edited['Stock on hand'].fillna(0)), np.nan)

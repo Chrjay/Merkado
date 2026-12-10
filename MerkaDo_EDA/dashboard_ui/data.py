@@ -27,6 +27,7 @@ class DashboardContext:
     tune_df: pd.DataFrame | None
     sens_df: pd.DataFrame | None
     summary_txt: str
+    active_filters: int = 0
 
 
 def discover_runs() -> dict[str, dict]:

@@ -5,15 +5,26 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard_ui.analytics import compute_market_basket
 from dashboard_ui.components import CLAY, PLOT_CONFIG, TEAL, card_header, insight_banner, style_fig
 from dashboard_ui.data import DashboardContext
 
 
 def render(ctx: DashboardContext) -> None:
-    tl, pairs_df, rules_df, open_df = ctx.tl, ctx.pairs_df, ctx.rules_df, ctx.open_df
-    mb_src = pairs_df if pairs_df is not None else rules_df
+    tl, open_df = ctx.tl, ctx.open_df
+    is_filtered = ctx.active_filters > 0 and open_df is not None
+    if is_filtered:
+        pairs_df, rules_df = compute_market_basket(open_df)
+    else:
+        pairs_df, rules_df = ctx.pairs_df, ctx.rules_df
+
+    mb_src = pairs_df if (pairs_df is not None and not pairs_df.empty) else rules_df
     if mb_src is None or mb_src.empty:
-        st.info('No Apriori rules found in this output folder.')
+        st.info(
+            'Walang sapat na multi-item baskets sa napiling filter.'
+            if (is_filtered and tl)
+            else ('No co-occurring pairs meet the minimum threshold for the active filters.' if is_filtered else 'No Apriori rules found in this output folder.')
+        )
         return
 
     sig_src = mb_src[mb_src['significant'] == True]  # noqa: E712
@@ -28,6 +39,8 @@ def render(ctx: DashboardContext) -> None:
         mb_headline = f'Found <b>{len(mb_src)} candidate co-occurring pairs</b> across multi-item trips.'
 
     mb_pills = [f'{len(mb_src)} total rules']
+    if is_filtered:
+        mb_pills.insert(0, 'Base sa filter' if tl else 'Live filtered view')
     if open_df is not None and 'Trans_ID' in open_df.columns and open_df['Trans_ID'].notna().any():
         avg_items = len(open_df) / max(int(open_df['Trans_ID'].nunique()), 1)
         mb_pills.append(f'{avg_items:.1f} lines / trip')
@@ -36,12 +49,15 @@ def render(ctx: DashboardContext) -> None:
     with st.container(border=True):
         card_header('Market Basket Controls', 'Filter Apriori rules by Fisher significance, lift, and basket count')
         f1, f2, f3, f4 = st.columns([1.2, 0.9, 1.1, 1.1])
-        both = pairs_df is not None and rules_df is not None
-        view_mode = f1.segmented_control('View', ['Unique Pairs', 'All Directions'] if both else ['Rules'], default='Unique Pairs' if both else 'Rules')
-        base_rules = (pairs_df if view_mode == 'Unique Pairs' else rules_df).copy()
-        sig_only = f2.toggle('Fisher p < 0.05 only', value=True)
-        min_lift = f3.slider('Min Lift', 1.0, float(max(2.0, round(base_rules['lift'].max(), 1))), 1.0, 0.2)
-        min_bask = f4.slider('Min Baskets', 1, int(max(5, base_rules['baskets'].max())), 5, 1)
+        both = pairs_df is not None and not pairs_df.empty and rules_df is not None and not rules_df.empty
+        view_mode = f1.segmented_control('View', ['Unique Pairs', 'All Directions'] if both else ['Rules'], default='Unique Pairs' if both else 'Rules') or ('Unique Pairs' if both else 'Rules')
+        base_rules = (pairs_df if (view_mode == 'Unique Pairs' and pairs_df is not None and not pairs_df.empty) else mb_src).copy()
+        sig_only = f2.toggle('Fisher p < 0.05 only', value=bool((base_rules['significant'] == True).any()))  # noqa: E712
+        max_lift = float(max(2.0, round(float(base_rules['lift'].max()), 1)))
+        min_lift = f3.slider('Min Lift', 1.0, max_lift, 1.0, 0.2)
+        max_bask = int(max(3, int(base_rules['baskets'].max())))
+        default_bask = min(5 if not is_filtered else 3, max_bask)
+        min_bask = f4.slider('Min Baskets', 1, max_bask, default_bask, 1)
 
     filt = base_rules[(base_rules['lift'] >= min_lift) & (base_rules['baskets'] >= min_bask)]
     if sig_only:

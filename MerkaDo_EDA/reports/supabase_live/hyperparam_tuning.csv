@@ -1,5 +1,5 @@
 Model_Family,Parameter_Grid,Default_Param,Best_Param,Default_Mean_MAE,Tuned_Mean_MAE,Improvement_%
-Rolling Mean (MA),"k in {3, 7, 14}",k = 7,k = 14,14.23,8.54,40.0
-Croston (SBA),"alpha in {0.05, 0.10, 0.20, 0.30}",alpha = 0.1,alpha = 0.05,9.07,8.88,2.0
-TSB,"(a, b) in {(0.05,0.05), (0.10,0.10), (0.20,0.10), (0.20,0.20)}","(0.1, 0.1)","(0.05, 0.05)",9.35,8.88,5.0
-Linear Regression (Ridge),"alpha in {0.5, 1.0, 5.0, 10.0}",alpha = 5.0,alpha = 1.0,6.01,5.98,0.5
+Rolling Mean (MA),"k in {3, 7, 14}",k = 7,k = 14,13.89,8.33,40.0
+Croston (SBA),"alpha in {0.05, 0.10, 0.20, 0.30}",alpha = 0.1,alpha = 0.05,10.16,8.97,11.7
+TSB,"(a, b) in {(0.05,0.05), (0.10,0.10), (0.20,0.10), (0.20,0.20)}","(0.1, 0.1)","(0.05, 0.05)",10.06,8.83,12.3
+Linear Regression (Ridge),"alpha in {0.5, 1.0, 5.0, 10.0}",alpha = 5.0,alpha = 0.5,7.08,7.0,1.1

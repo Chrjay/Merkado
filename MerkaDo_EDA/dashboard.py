@@ -155,7 +155,13 @@ with st.sidebar:
         st.markdown('<div class="sb-divider"></div>', unsafe_allow_html=True)
         filter_badge_slot = st.empty()
         dmin, dmax = open_df['Date'].min().date(), open_df['Date'].max().date()
-        date_range = st.date_input('Petsa' if tl else 'Date range', value=(dmin, dmax), min_value=dmin, max_value=dmax)
+        date_range = st.date_input(
+            'Petsa' if tl else 'Date range',
+            value=(dmin, dmax),
+            min_value=dmin,
+            max_value=dmax,
+            key=f'sb_date_{selected_run}',
+        )
         if isinstance(date_range, tuple) and len(date_range) == 2:
             if date_range != (dmin, dmax):
                 active_filters += 1
@@ -166,14 +172,26 @@ with st.sidebar:
 
         if 'Category' in open_df.columns:
             all_cats = sorted(open_df['Category'].dropna().unique().tolist())
-            sel_cats = st.multiselect('Kategorya' if tl else 'Categories', all_cats, default=[], placeholder='Lahat ng kategorya' if tl else 'All categories')
+            sel_cats = st.multiselect(
+                'Kategorya' if tl else 'Categories',
+                all_cats,
+                default=[],
+                placeholder='Lahat ng kategorya' if tl else 'All categories',
+                key=f'sb_cats_{selected_run}',
+            )
             if sel_cats:
                 active_filters += 1
                 open_df = open_df[open_df['Category'].isin(sel_cats)]
 
         if 'PaymentType' in open_df.columns:
             all_pay = sorted(open_df['PaymentType'].dropna().unique().tolist())
-            sel_pay = st.multiselect('Paraan ng bayad' if tl else 'Payment method', all_pay, default=[], placeholder='Lahat ng bayad' if tl else 'All payment methods')
+            sel_pay = st.multiselect(
+                'Paraan ng bayad' if tl else 'Payment method',
+                all_pay,
+                default=[],
+                placeholder='Lahat ng bayad' if tl else 'All payment methods',
+                key=f'sb_pay_{selected_run}',
+            )
             if sel_pay:
                 active_filters += 1
                 open_df = open_df[open_df['PaymentType'].isin(sel_pay)]
@@ -213,6 +231,7 @@ ctx = DashboardContext(
     open_df=open_df,
     d_start=d_start,
     d_end=d_end,
+    active_filters=active_filters,
     **load_artifacts(out_dir),
 )
 

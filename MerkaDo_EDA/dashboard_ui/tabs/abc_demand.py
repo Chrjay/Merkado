@@ -5,6 +5,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import streamlit as st
 
+from dashboard_ui.analytics import compute_abc_and_demand
 from dashboard_ui.components import (
     AMBER, BLUE, PLOT_CONFIG, SURFACE, TEAL,
     card_header, chart_ink, insight_banner, stat_strip, style_fig,
@@ -113,7 +114,12 @@ def _render_tier_pareto(abc_sorted: pd.DataFrame, key_col: str, is_peso: bool, t
 
 
 def render(ctx: DashboardContext) -> None:
-    tl, abc_df, demand_df = ctx.tl, ctx.abc_df, ctx.demand_df
+    tl = ctx.tl
+    is_filtered = ctx.active_filters > 0 and ctx.open_df is not None
+    if is_filtered:
+        abc_df, demand_df = compute_abc_and_demand(ctx.open_df)
+    else:
+        abc_df, demand_df = ctx.abc_df, ctx.demand_df
 
     if abc_df is not None and demand_df is not None and len(abc_df):
         kcol = 'Sales' if 'Sales' in abc_df.columns else 'Units'
@@ -126,11 +132,14 @@ def render(ctx: DashboardContext) -> None:
         n_nonsteady = int(demand_df['Demand_type'].isin(['intermittent', 'lumpy']).sum())
         nonsteady_pct = n_nonsteady / max(n_dt, 1) * 100
         fmt = (lambda v: f'₱{v:,.0f}') if kcol == 'Sales' else (lambda v: f'{v:,.0f}')
+        pills = [f'{len(abc_df)} ranked SKUs', f'{n_nonsteady}/{n_dt} intermittent or lumpy']
+        if is_filtered:
+            pills.insert(0, 'Base sa filter' if tl else 'Live filtered view')
         insight_banner(
             'KEY TAKEAWAY',
             f'<b>Class A ({len(ca)} SKUs)</b> drives <b>{ca_pct:.1f}%</b> of store value (<b>{fmt(ca_avg)}/SKU</b> vs. '
             f'<b>{fmt(cc_avg)}/SKU</b> in Class C), while <b>{nonsteady_pct:.0f}%</b> of items show intermittent/lumpy demand.',
-            [f'{len(abc_df)} ranked SKUs', f'{n_nonsteady}/{n_dt} intermittent or lumpy'],
+            pills,
         )
 
     c_left, c_right = st.columns([1.3, 1.0])

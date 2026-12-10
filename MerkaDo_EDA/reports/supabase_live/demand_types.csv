@@ -1,175 +1,180 @@
 Product,ADI,CV2,Demand_type,Zero_sale_days_%,ABC,Suggested_model
-Egg Medium,1.16,0.46,smooth,14.0,A,Holt-Winters / regression
-Pandesal 1 pc,1.2,0.67,erratic,17.0,A,Moving average / regression
-Lucky Me Pancit Canton Chilimansi,1.26,1.33,erratic,20.0,A,Moving average / regression
-Nescafe Creamy White 3-in-1,1.34,0.36,intermittent,25.0,A,Croston / moving average
-Maggi Magic Sarap 8g,1.34,0.53,lumpy,25.0,A,Croston + safety buffer
-Downy Fabric Cond Sachet,1.44,0.37,intermittent,31.0,A,Croston / moving average
-Coke Mismo 295ml,1.51,0.22,intermittent,34.0,A,Croston / moving average
-Sunsilk Shampoo Sachet,1.59,0.46,intermittent,37.0,A,Croston / moving average
-Kopiko Brown 3-in-1 Sachet,1.64,0.53,lumpy,39.0,A,Croston + safety buffer
-SkyFlakes Crackers Single,1.69,0.62,lumpy,41.0,A,Croston + safety buffer
-Lucky Me Pancit Canton Original,1.84,0.29,intermittent,46.0,A,Croston / moving average
-Surf Powder Sachet,1.9,0.63,lumpy,47.0,A,Croston + safety buffer
-Ice Candy,1.97,0.51,lumpy,49.0,A,Croston + safety buffer
-Safeguard Soap 60g,1.97,0.15,intermittent,49.0,A,Croston / moving average
-Ice Bag,2.27,0.46,intermittent,56.0,A,Croston / moving average
-Knorr Chicken Cubes 1 pc,2.27,0.25,intermittent,56.0,A,Croston / moving average
-Milo Sachet 24g,2.36,0.45,intermittent,58.0,A,Croston / moving average
-Energen Cereal Drink,2.36,0.28,intermittent,58.0,A,Croston / moving average
-UFC Banana Catsup 100g,2.46,0.3,intermittent,59.0,A,Croston / moving average
-Royal Mismo 295ml,2.68,0.39,intermittent,63.0,A,Croston / moving average
-Oishi Prawn Crackers Small,2.68,0.28,intermittent,63.0,A,Croston / moving average
-Colgate Toothpaste Sachet,2.68,0.22,intermittent,63.0,A,Croston / moving average
-Hansel Mocha,2.68,0.4,intermittent,63.0,A,Croston / moving average
-Head & Shoulders Sachet,2.68,0.49,lumpy,63.0,A,Croston + safety buffer
-Great Taste White 3-in-1,2.81,0.2,intermittent,64.0,A,Croston / moving average
-Iodized Salt Pack,2.81,0.3,intermittent,64.0,A,Croston / moving average
-Ajinomoto Ginisa Mix,2.81,0.2,intermittent,64.0,A,Croston / moving average
-Chippy BBQ Small,2.81,0.41,intermittent,64.0,A,Croston / moving average
-Kopiko Black 3-in-1 Twin,2.81,0.29,intermittent,64.0,A,Croston / moving average
-Palmolive Shampoo Sachet,2.81,0.31,intermittent,64.0,A,Croston / moving average
-Frabelle Hotdog King Size 1 pc,2.95,0.35,intermittent,66.0,A,Croston / moving average
-C2 Solo 230ml,3.11,0.12,intermittent,68.0,A,Croston / moving average
-Knorr Pork Cubes 1 pc,3.11,0.44,intermittent,68.0,A,Croston / moving average
-Frabelle Chicken Franks 1 pc,3.11,0.14,intermittent,68.0,A,Croston / moving average
-Lucky Me Instant Mami Beef,3.28,0.33,intermittent,69.0,A,Croston / moving average
-Maxx Candy 1 pc,3.28,0.26,intermittent,69.0,B,Croston / moving average
-Ajinomoto Vetsin Small,3.28,0.37,intermittent,69.0,B,Croston / moving average
-Tang Powdered Juice,3.28,0.33,intermittent,69.0,A,Croston / moving average
-Piattos Cheese Small,3.28,0.19,intermittent,69.0,A,Croston / moving average
-Ligo Sardines Green 155g,3.28,0.19,intermittent,69.0,A,Croston / moving average
-Payless Xtra Big Canton,3.47,0.21,intermittent,71.0,A,Croston / moving average
+Egg Medium,1.14,0.46,smooth,12.0,A,Holt-Winters / regression
+Pandesal 1 pc,1.22,0.63,erratic,18.0,A,Moving average / regression
+Lucky Me Pancit Canton Chilimansi,1.29,1.3,erratic,23.0,A,Moving average / regression
+Nescafe Creamy White 3-in-1,1.32,0.33,intermittent,24.0,A,Croston / moving average
+Maggi Magic Sarap 8g,1.38,0.5,lumpy,27.0,A,Croston + safety buffer
+Downy Fabric Cond Sachet,1.47,0.35,intermittent,32.0,A,Croston / moving average
+Coke Mismo 295ml,1.57,0.27,intermittent,36.0,A,Croston / moving average
+Sunsilk Shampoo Sachet,1.65,0.43,intermittent,39.0,A,Croston / moving average
+SkyFlakes Crackers Single,1.78,0.64,lumpy,44.0,A,Croston + safety buffer
+Kopiko Brown 3-in-1 Sachet,1.78,0.55,lumpy,44.0,A,Croston + safety buffer
+Surf Powder Sachet,1.83,0.65,lumpy,45.0,A,Croston + safety buffer
+Lucky Me Pancit Canton Original,1.89,0.27,intermittent,47.0,A,Croston / moving average
+Safeguard Soap 60g,2.0,0.15,intermittent,50.0,A,Croston / moving average
+Ice Candy,2.06,0.49,lumpy,52.0,A,Croston + safety buffer
+Ice Bag,2.06,0.43,intermittent,52.0,A,Croston / moving average
+Energen Cereal Drink,2.44,0.28,intermittent,59.0,A,Croston / moving average
+Knorr Chicken Cubes 1 pc,2.44,0.27,intermittent,59.0,A,Croston / moving average
+UFC Banana Catsup 100g,2.44,0.29,intermittent,59.0,A,Croston / moving average
+Milo Sachet 24g,2.54,0.45,intermittent,61.0,A,Croston / moving average
+Palmolive Shampoo Sachet,2.64,0.28,intermittent,62.0,A,Croston / moving average
+Colgate Toothpaste Sachet,2.64,0.24,intermittent,62.0,A,Croston / moving average
+Kopiko Black 3-in-1 Twin,2.75,0.28,intermittent,64.0,A,Croston / moving average
+Oishi Prawn Crackers Small,2.75,0.29,intermittent,64.0,A,Croston / moving average
+Royal Mismo 295ml,2.75,0.38,intermittent,64.0,A,Croston / moving average
+Head & Shoulders Sachet,2.87,0.44,intermittent,65.0,A,Croston / moving average
+Great Taste White 3-in-1,2.87,0.18,intermittent,65.0,A,Croston / moving average
+Hansel Mocha,2.87,0.38,intermittent,65.0,A,Croston / moving average
+Iodized Salt Pack,2.87,0.29,intermittent,65.0,A,Croston / moving average
+Ajinomoto Ginisa Mix,2.87,0.19,intermittent,65.0,A,Croston / moving average
+Tang Powdered Juice,3.0,0.3,intermittent,67.0,A,Croston / moving average
+Lucky Me Instant Mami Beef,3.0,0.33,intermittent,67.0,A,Croston / moving average
+Chippy BBQ Small,3.14,0.43,intermittent,68.0,A,Croston / moving average
+Ligo Sardines Green 155g,3.14,0.18,intermittent,68.0,A,Croston / moving average
+Maxx Candy 1 pc,3.14,0.24,intermittent,68.0,B,Croston / moving average
+Frabelle Hotdog King Size 1 pc,3.14,0.33,intermittent,68.0,A,Croston / moving average
+C2 Solo 230ml,3.14,0.12,intermittent,68.0,A,Croston / moving average
+Frabelle Chicken Franks 1 pc,3.14,0.15,intermittent,68.0,A,Croston / moving average
+Payless Xtra Big Canton,3.3,0.2,intermittent,70.0,A,Croston / moving average
+Knorr Pork Cubes 1 pc,3.3,0.44,intermittent,70.0,A,Croston / moving average
+Piattos Cheese Small,3.3,0.18,intermittent,70.0,A,Croston / moving average
+Ajinomoto Vetsin Small,3.3,0.36,intermittent,70.0,B,Croston / moving average
 Joy Dishwashing Sachet,3.47,0.24,intermittent,71.0,A,Croston / moving average
-Tide Powder Sachet,3.47,0.32,intermittent,71.0,A,Croston / moving average
-Zonrox Bleach 100ml,3.69,0.28,intermittent,73.0,A,Croston / moving average
-Rice Sinandomeng 1kg,3.69,0.05,intermittent,73.0,A,Croston / moving average
-Silver Swan / Datu Puti Vinegar 200ml,3.69,0.54,lumpy,73.0,A,Croston + safety buffer
-Fita Crackers Single,3.69,0.24,intermittent,73.0,A,Croston / moving average
-Sting Energy Drink,3.93,0.12,intermittent,75.0,A,Croston / moving average
-Nature's Spring Water 500ml,3.93,0.3,intermittent,75.0,A,Croston / moving average
-Nescafe Original Twin,3.93,0.35,intermittent,75.0,A,Croston / moving average
-Cellphone Load 20,3.93,0.2,intermittent,75.0,A,Croston / moving average
-Cooking Oil Refill 100ml,3.93,0.3,intermittent,75.0,A,Croston / moving average
-Rebisco Cream Crackers,3.93,0.5,lumpy,75.0,A,Croston + safety buffer
-White Sugar 1/4kg,3.93,0.11,intermittent,75.0,A,Croston / moving average
-Lucky Me Instant Mami Chicken,4.21,0.48,intermittent,76.0,A,Croston / moving average
-Bear Brand Swak 33g,4.21,0.33,intermittent,76.0,A,Croston / moving average
-Sprite Mismo 295ml,4.21,0.09,intermittent,76.0,A,Croston / moving average
-Silver Swan / Datu Puti Vinegar 100ml,4.21,0.21,intermittent,76.0,B,Croston / moving average
-Knorr Sinigang Sampalok 22g,4.54,0.12,intermittent,78.0,A,Croston / moving average
-Ariel Powder Sachet,4.54,0.52,lumpy,78.0,A,Croston + safety buffer
-Rice Regular 1kg,4.92,0.1,intermittent,80.0,A,Croston / moving average
-Silka Papaya Soap 65g,4.92,0.23,intermittent,80.0,A,Croston / moving average
-Silver Swan / Datu Puti Vinegar 350ml,4.92,0.12,intermittent,80.0,A,Croston / moving average
-Eden Cheese Sachet,5.36,0.11,intermittent,81.0,A,Croston / moving average
-Brown Sugar 1/4kg,5.36,0.11,intermittent,81.0,A,Croston / moving average
-Cooking Oil Pouch 250ml,5.36,0.12,intermittent,81.0,A,Croston / moving average
-555 Sardines Tomato 155g,5.36,0.22,intermittent,81.0,A,Croston / moving average
-Silver Swan / Datu Puti Soy Sauce 200ml,5.36,0.43,intermittent,81.0,A,Croston / moving average
-Nova Country Cheddar Small,5.36,0.37,intermittent,81.0,A,Croston / moving average
-Argentina Corned Beef 150g,5.9,0.29,intermittent,83.0,A,Croston / moving average
-Marca Piña Vinegar 200ml,5.9,0.2,intermittent,83.0,B,Croston / moving average
-Jolly Mushroom Whole 100g,5.9,0.11,intermittent,83.0,A,Croston / moving average
-Jolly Mushroom Pcs & Stems 100g,6.56,0.44,intermittent,85.0,A,Croston / moving average
-Argentina Meat Loaf 150g,7.38,0.0,intermittent,86.0,A,Croston / moving average
-Mega Sardines Green 155g,7.38,0.12,intermittent,86.0,A,Croston / moving average
-Temple Black Beans,7.38,0.0,intermittent,86.0,A,Croston / moving average
-UFC Banana Catsup 200g,7.38,0.09,intermittent,86.0,A,Croston / moving average
-UFC Sweet Chili Sauce 100g,7.38,0.09,intermittent,86.0,B,Croston / moving average
-Silver Swan / Datu Puti Soy Sauce 100ml,7.38,0.18,intermittent,86.0,B,Croston / moving average
-Cream Cornstarch 70g,7.38,0.12,intermittent,86.0,B,Croston / moving average
-Nissin Cup Noodles Beef,8.43,0.0,intermittent,88.0,B,Croston / moving average
-Pinoy Tasty Bread,8.43,0.0,intermittent,88.0,A,Croston / moving average
-Cellphone Load 50,8.43,0.09,intermittent,88.0,A,Croston / moving average
-Marca Piña Soy Sauce 200ml,8.43,0.12,intermittent,88.0,B,Croston / moving average
-Mang Tomas All-Around Sarsa 100g,8.43,0.09,intermittent,88.0,B,Croston / moving average
-CDO Karne Norte 150g,9.83,0.0,intermittent,90.0,A,Croston / moving average
-Alaska Condensada Small,9.83,0.1,intermittent,90.0,A,Croston / moving average
-555 Tuna Afritada 155g,9.83,0.0,intermittent,90.0,A,Croston / moving average
-Dip Catsup 1L,9.83,0.1,intermittent,90.0,A,Croston / moving average
-Marca Piña Cane Vinegar 1L,11.8,0.0,intermittent,92.0,A,Croston / moving average
-Marca Piña Vinegar 350ml,11.8,0.0,intermittent,92.0,B,Croston / moving average
-Marca Piña Soy Sauce 350ml,11.8,0.0,intermittent,92.0,B,Croston / moving average
-Datu Puti / Lorins Patis 200ml,11.8,0.11,intermittent,92.0,B,Croston / moving average
-Silver Swan / Datu Puti Soy Sauce 350ml,11.8,0.0,intermittent,92.0,B,Croston / moving average
-UFC Mushroom Small,11.8,0.0,intermittent,92.0,B,Croston / moving average
-UFC Banana Catsup 320g,11.8,0.11,intermittent,92.0,B,Croston / moving average
-Century Tuna Flakes in Oil Small,11.8,0.0,intermittent,92.0,A,Croston / moving average
-Cream All-Purpose Flour 70g,11.8,0.6,lumpy,92.0,B,Croston + safety buffer
-Jolly Green Peas Small,11.8,0.0,intermittent,92.0,B,Croston / moving average
-Cowbell Condensada Small,14.75,0.0,intermittent,93.0,B,Croston / moving average
-Del Monte Spaghetti Sauce - Sweet Style 250g,14.75,0.0,intermittent,93.0,B,Croston / moving average
-Alaska Evaporada Big,14.75,0.0,intermittent,93.0,B,Croston / moving average
-Del Monte Tomato Sauce 200g,14.75,0.0,intermittent,93.0,B,Croston / moving average
-Del Monte Tomato Sauce 250g,14.75,0.0,intermittent,93.0,B,Croston / moving average
-UFC Banana Catsup 550g,14.75,0.0,intermittent,93.0,A,Croston / moving average
-Coke 1.5L,14.75,0.0,intermittent,93.0,A,Croston / moving average
-Del Monte Spaghetti Sauce - Italian 250g,14.75,0.0,intermittent,93.0,B,Croston / moving average
-Del Monte Tomato Sauce 115g,14.75,0.0,intermittent,93.0,C,Croston / moving average
-Alaska Crema 125ml,19.67,0.13,intermittent,95.0,B,Croston / moving average
-Jolly Garbanzos Small,19.67,0.13,intermittent,95.0,B,Croston / moving average
-Eden Cheese 165g,19.67,0.0,intermittent,95.0,B,Croston / moving average
-Jolly Mushroom Sliced Big,19.67,0.0,intermittent,95.0,B,Croston / moving average
-Cream All-Purpose Flour 200g,19.67,0.0,intermittent,95.0,B,Croston / moving average
-Alaska Classic Condensed Big,19.67,0.0,intermittent,95.0,A,Croston / moving average
-Angel Kremquezo 400ml,19.67,0.0,intermittent,95.0,B,Croston / moving average
-Angel Evaporada 410ml,19.67,0.0,intermittent,95.0,B,Croston / moving average
-Del Monte Tomato Paste 150g,19.67,0.13,intermittent,95.0,B,Croston / moving average
-Daily Quezo 165g,19.67,0.0,intermittent,95.0,B,Croston / moving average
-Angel Kremdensada 400ml,19.67,0.0,intermittent,95.0,A,Croston / moving average
-Del Monte Tomato Paste 70g,19.67,0.0,intermittent,95.0,C,Croston / moving average
-Jolly Mushroom Sliced Small,19.67,0.0,intermittent,95.0,B,Croston / moving average
-Jufran Sweet Chili Sauce 330g,19.67,0.0,intermittent,95.0,B,Croston / moving average
-Cream Cornstarch 200g,19.67,0.0,intermittent,95.0,B,Croston / moving average
-UFC Sweet Chili Sauce 320g,19.67,0.0,intermittent,95.0,B,Croston / moving average
-Bigtime Cheese 500g,29.5,0.0,intermittent,97.0,A,Croston / moving average
-Cream Cornstarch 400g,29.5,0.0,intermittent,97.0,B,Croston / moving average
-Datu Puti / Lorins Patis 350ml,29.5,0.0,intermittent,97.0,C,Croston / moving average
-Bigtime Cheese 200g,29.5,0.0,intermittent,97.0,C,Croston / moving average
-Del Monte Spaghetti Sauce - Italian 500g,29.5,0.0,intermittent,97.0,B,Croston / moving average
-Century Tuna Hot & Spicy Small,29.5,0.0,intermittent,97.0,C,Croston / moving average
-Alpine Evap Big,29.5,0.0,intermittent,97.0,B,Croston / moving average
-Alaska Evaporada Small,29.5,0.0,intermittent,97.0,C,Croston / moving average
-Clara Ole Carbonara Sauce 200g,29.5,0.0,intermittent,97.0,C,Croston / moving average
-UFC Spaghetti Sauce 500g,29.5,0.0,intermittent,97.0,B,Croston / moving average
-Papa Catsup 320g,29.5,0.11,intermittent,97.0,C,Croston / moving average
-Silver Swan / Datu Puti Vinegar 1L,29.5,0.11,intermittent,97.0,B,Croston / moving average
-Doreen Condensada Small,29.5,0.0,intermittent,97.0,B,Croston / moving average
-Hunt's Pork & Beans,29.5,0.0,intermittent,97.0,B,Croston / moving average
-Jolly Mushroom Whole Big,29.5,0.0,intermittent,97.0,B,Croston / moving average
-Jufran Catsup 320g,29.5,0.0,intermittent,97.0,C,Croston / moving average
-Jolly Garbanzos Big,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Dip Hot Sauce 1L,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Jersey Condensada - Chocolate,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Jersey Condensada - Ube,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Century Tuna Hot & Spicy Flat,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Cowbell Evap Big,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Beans Small,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Cellphone Load 100,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Alaska Condensada Big,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Alaska Classic Evap Small,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Alaska Classic Evap Big,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Angel All-Purpose Cream 250ml,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Del Monte Spaghetti Sauce - Filipino 500g,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Datu Puti / Lorins Patis 1L,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Cowbell Condensada Big,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Daily Quezo 500g,59.0,0.0,intermittent,98.0,B,Croston / moving average
-Jolly Mushroom Whole Small,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Jolly Mushroom Pcs & Stems Small,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Del Monte Spaghetti Sauce - Sweet Style 500g,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Del Monte Spaghetti Sauce - Italian 900g,59.0,0.0,intermittent,98.0,B,Croston / moving average
-Nata Big,59.0,0.0,intermittent,98.0,B,Croston / moving average
-Mang Tomas All-Around Sarsa 560g,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Magnolia Quickmelt 200g,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Maling Luncheon Meat Local Chicken,59.0,0.0,intermittent,98.0,C,Croston / moving average
-MJB Hungarian Sausage 1/2kg,59.0,0.0,intermittent,98.0,B,Croston / moving average
-Kaong Small,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Magnolia Cheese 180g,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Jolly Pimiento,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Purefoods Corned Beef 230g,59.0,0.0,intermittent,98.0,B,Croston / moving average
-Purefoods Chinese Luncheon Meat Small,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Purefoods Corned Beef Small,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Nestle All-Purpose Cream 125ml,59.0,0.0,intermittent,98.0,C,Croston / moving average
-Purefoods Corned Beef 380g,59.0,0.0,intermittent,98.0,B,Croston / moving average
-UFC Banana Catsup 1L,59.0,0.0,intermittent,98.0,C,Croston / moving average
+Nescafe Original Twin,3.67,0.33,intermittent,73.0,A,Croston / moving average
+Tide Powder Sachet,3.67,0.34,intermittent,73.0,A,Croston / moving average
+Silver Swan / Datu Puti Vinegar 200ml,3.67,0.57,lumpy,73.0,A,Croston + safety buffer
+Nature's Spring Water 500ml,3.88,0.33,intermittent,74.0,A,Croston / moving average
+Fita Crackers Single,3.88,0.22,intermittent,74.0,A,Croston / moving average
+Rice Sinandomeng 1kg,3.88,0.05,intermittent,74.0,A,Croston / moving average
+Lucky Me Instant Mami Chicken,4.12,0.45,intermittent,76.0,A,Croston / moving average
+Bear Brand Swak 33g,4.12,0.31,intermittent,76.0,A,Croston / moving average
+White Sugar 1/4kg,4.12,0.11,intermittent,76.0,A,Croston / moving average
+Rebisco Cream Crackers,4.12,0.43,intermittent,76.0,A,Croston / moving average
+Silver Swan / Datu Puti Vinegar 100ml,4.12,0.2,intermittent,76.0,B,Croston / moving average
+Sprite Mismo 295ml,4.12,0.11,intermittent,76.0,A,Croston / moving average
+Sting Energy Drink,4.12,0.12,intermittent,76.0,A,Croston / moving average
+Cooking Oil Refill 100ml,4.12,0.32,intermittent,76.0,A,Croston / moving average
+Cellphone Load 20,4.4,0.2,intermittent,77.0,A,Croston / moving average
+Zonrox Bleach 100ml,4.4,0.27,intermittent,77.0,A,Croston / moving average
+Nova Country Cheddar Small,4.71,0.35,intermittent,79.0,A,Croston / moving average
+Ariel Powder Sachet,4.71,0.48,intermittent,79.0,A,Croston / moving average
+Knorr Sinigang Sampalok 22g,4.71,0.12,intermittent,79.0,A,Croston / moving average
+Brown Sugar 1/4kg,5.08,0.12,intermittent,80.0,A,Croston / moving average
+Rice Regular 1kg,5.08,0.12,intermittent,80.0,A,Croston / moving average
+Marca Piña Vinegar 200ml,5.5,0.2,intermittent,82.0,B,Croston / moving average
+Silka Papaya Soap 65g,5.5,0.23,intermittent,82.0,A,Croston / moving average
+Silver Swan / Datu Puti Vinegar 350ml,5.5,0.12,intermittent,82.0,A,Croston / moving average
+555 Sardines Tomato 155g,6.0,0.22,intermittent,83.0,A,Croston / moving average
+Jolly Mushroom Pcs & Stems 100g,6.0,0.42,intermittent,83.0,A,Croston / moving average
+Silver Swan / Datu Puti Soy Sauce 200ml,6.0,0.43,intermittent,83.0,A,Croston / moving average
+Cooking Oil Pouch 250ml,6.0,0.12,intermittent,83.0,A,Croston / moving average
+Eden Cheese Sachet,6.0,0.11,intermittent,83.0,A,Croston / moving average
+Silver Swan / Datu Puti Soy Sauce 100ml,6.6,0.2,intermittent,85.0,B,Croston / moving average
+Argentina Corned Beef 150g,6.6,0.29,intermittent,85.0,A,Croston / moving average
+Jolly Mushroom Whole 100g,6.6,0.11,intermittent,85.0,A,Croston / moving average
+UFC Banana Catsup 200g,7.33,0.08,intermittent,86.0,A,Croston / moving average
+Nissin Cup Noodles Beef,7.33,0.26,intermittent,86.0,A,Croston / moving average
+Argentina Meat Loaf 150g,7.33,0.0,intermittent,86.0,A,Croston / moving average
+Temple Black Beans,8.25,0.0,intermittent,88.0,A,Croston / moving average
+Mega Sardines Green 155g,8.25,0.12,intermittent,88.0,A,Croston / moving average
+Cellphone Load 50,8.25,0.09,intermittent,88.0,A,Croston / moving average
+Cream Cornstarch 70g,8.25,0.12,intermittent,88.0,B,Croston / moving average
+Datu Puti / Lorins Patis 200ml,8.25,0.09,intermittent,88.0,B,Croston / moving average
+Mang Tomas All-Around Sarsa 100g,8.25,0.09,intermittent,88.0,B,Croston / moving average
+UFC Sweet Chili Sauce 100g,8.25,0.09,intermittent,88.0,B,Croston / moving average
+Jolly Green Peas Small,9.43,0.0,intermittent,89.0,A,Croston / moving average
+Marca Piña Soy Sauce 200ml,9.43,0.12,intermittent,89.0,B,Croston / moving average
+Pinoy Tasty Bread,9.43,0.0,intermittent,89.0,A,Croston / moving average
+CDO Karne Norte 150g,9.43,0.0,intermittent,89.0,A,Croston / moving average
+Dip Catsup 1L,11.0,0.1,intermittent,91.0,A,Croston / moving average
+555 Tuna Afritada 155g,11.0,0.0,intermittent,91.0,B,Croston / moving average
+Alaska Condensada Small,11.0,0.1,intermittent,91.0,A,Croston / moving average
+Del Monte Tomato Sauce 200g,11.0,0.0,intermittent,91.0,B,Croston / moving average
+UFC Banana Catsup 320g,11.0,0.1,intermittent,91.0,A,Croston / moving average
+Silver Swan / Datu Puti Soy Sauce 350ml,13.2,0.0,intermittent,92.0,B,Croston / moving average
+Marca Piña Soy Sauce 350ml,13.2,0.0,intermittent,92.0,B,Croston / moving average
+UFC Mushroom Small,13.2,0.0,intermittent,92.0,B,Croston / moving average
+Marca Piña Cane Vinegar 1L,13.2,0.0,intermittent,92.0,A,Croston / moving average
+Jolly Garbanzos Small,13.2,0.12,intermittent,92.0,A,Croston / moving average
+Coke 1.5L,13.2,0.0,intermittent,92.0,A,Croston / moving average
+Marca Piña Vinegar 350ml,13.2,0.0,intermittent,92.0,B,Croston / moving average
+Century Tuna Flakes in Oil Small,13.2,0.0,intermittent,92.0,B,Croston / moving average
+Cream All-Purpose Flour 70g,13.2,0.6,lumpy,92.0,B,Croston + safety buffer
+Del Monte Spaghetti Sauce - Italian 500g,16.5,0.0,intermittent,94.0,A,Croston / moving average
+Alaska Evaporada Big,16.5,0.0,intermittent,94.0,B,Croston / moving average
+Del Monte Tomato Sauce 250g,16.5,0.0,intermittent,94.0,B,Croston / moving average
+Del Monte Tomato Sauce 115g,16.5,0.0,intermittent,94.0,C,Croston / moving average
+UFC Banana Catsup 550g,16.5,0.0,intermittent,94.0,A,Croston / moving average
+Del Monte Spaghetti Sauce - Sweet Style 250g,16.5,0.0,intermittent,94.0,B,Croston / moving average
+Del Monte Spaghetti Sauce - Italian 250g,16.5,0.0,intermittent,94.0,B,Croston / moving average
+Cowbell Condensada Small,16.5,0.0,intermittent,94.0,B,Croston / moving average
+Del Monte Tomato Paste 70g,16.5,0.0,intermittent,94.0,C,Croston / moving average
+Del Monte Tomato Paste 150g,16.5,0.12,intermittent,94.0,B,Croston / moving average
+Alaska Crema 125ml,22.0,0.13,intermittent,95.0,B,Croston / moving average
+Alaska Classic Condensed Big,22.0,0.0,intermittent,95.0,A,Croston / moving average
+Bigtime Cheese 200g,22.0,0.0,intermittent,95.0,B,Croston / moving average
+Cream All-Purpose Flour 200g,22.0,0.0,intermittent,95.0,B,Croston / moving average
+Cream Cornstarch 200g,22.0,0.0,intermittent,95.0,B,Croston / moving average
+Angel Evaporada 410ml,22.0,0.0,intermittent,95.0,B,Croston / moving average
+Angel Kremdensada 400ml,22.0,0.0,intermittent,95.0,B,Croston / moving average
+Angel Kremquezo 400ml,22.0,0.0,intermittent,95.0,B,Croston / moving average
+Jufran Sweet Chili Sauce 330g,22.0,0.0,intermittent,95.0,B,Croston / moving average
+UFC Sweet Chili Sauce 320g,22.0,0.0,intermittent,95.0,B,Croston / moving average
+Jolly Mushroom Sliced Big,22.0,0.0,intermittent,95.0,B,Croston / moving average
+Jolly Mushroom Whole Big,22.0,0.0,intermittent,95.0,B,Croston / moving average
+Jolly Mushroom Sliced Small,22.0,0.0,intermittent,95.0,B,Croston / moving average
+Daily Quezo 165g,22.0,0.0,intermittent,95.0,B,Croston / moving average
+Eden Cheese 165g,22.0,0.0,intermittent,95.0,B,Croston / moving average
+Bigtime Cheese 500g,33.0,0.0,intermittent,97.0,B,Croston / moving average
+Del Monte Spaghetti Sauce - Italian 900g,33.0,0.0,intermittent,97.0,B,Croston / moving average
+Datu Puti / Lorins Patis 350ml,33.0,0.0,intermittent,97.0,C,Croston / moving average
+Cream Cornstarch 400g,33.0,0.0,intermittent,97.0,B,Croston / moving average
+Alaska Evaporada Small,33.0,0.0,intermittent,97.0,C,Croston / moving average
+Alpine Evap Big,33.0,0.0,intermittent,97.0,B,Croston / moving average
+Century Tuna Hot & Spicy Small,33.0,0.0,intermittent,97.0,C,Croston / moving average
+Clara Ole Carbonara Sauce 200g,33.0,0.0,intermittent,97.0,C,Croston / moving average
+UFC Spaghetti Sauce 500g,33.0,0.0,intermittent,97.0,B,Croston / moving average
+Papa Catsup 320g,33.0,0.11,intermittent,97.0,C,Croston / moving average
+Silver Swan / Datu Puti Vinegar 1L,33.0,0.11,intermittent,97.0,B,Croston / moving average
+Purefoods Corned Beef Small,33.0,0.0,intermittent,97.0,B,Croston / moving average
+Hunt's Pork & Beans,33.0,0.0,intermittent,97.0,B,Croston / moving average
+Jersey Condensada - Ube,33.0,0.0,intermittent,97.0,B,Croston / moving average
+Doreen Condensada Small,33.0,0.0,intermittent,97.0,B,Croston / moving average
+Jufran Catsup 320g,33.0,0.0,intermittent,97.0,C,Croston / moving average
+Magnolia Cheese 180g,33.0,0.0,intermittent,97.0,C,Croston / moving average
+Century Tuna Hot & Spicy Flat,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Cellphone Load 100,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Cowbell Condensada Big,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Beans Small,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Alaska Condensada Big,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Alaska Classic Evap Small,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Alaska Classic Evap Big,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Angel All-Purpose Cream 250ml,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Cream All-Purpose Flour 400g,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Datu Puti / Lorins Patis 1L,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Cowbell Evap Big,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Jersey Condensada - Buko Pandan,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Jolly Mushroom Pcs & Stems Small,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Jersey Condensada - Chocolate,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Daily Quezo 500g,66.0,0.0,intermittent,98.0,B,Croston / moving average
+Del Monte Spaghetti Sauce - Sweet Style 500g,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Nata Big,66.0,0.0,intermittent,98.0,B,Croston / moving average
+Magnolia Quickmelt 200g,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Maling Luncheon Meat Local Chicken,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Mang Tomas All-Around Sarsa 560g,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Kaong Small,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Jolly Pimiento,66.0,0.0,intermittent,98.0,C,Croston / moving average
+MJB Hungarian Sausage 1/2kg,66.0,0.0,intermittent,98.0,B,Croston / moving average
+Jolly Mushroom Whole Small,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Jolly Garbanzos Big,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Dip Hot Sauce 1L,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Doreen Condensada Big,66.0,0.0,intermittent,98.0,B,Croston / moving average
+Purefoods Chinese Luncheon Meat Small,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Nestle All-Purpose Cream 125ml,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Papa Catsup 1L,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Purefoods Corned Beef 230g,66.0,0.0,intermittent,98.0,B,Croston / moving average
+Nestle All-Purpose Cream 250ml,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Silver Swan / Datu Puti Soy Sauce 1L,66.0,0.0,intermittent,98.0,C,Croston / moving average
+Purefoods Corned Beef 380g,66.0,0.0,intermittent,98.0,B,Croston / moving average
+UFC Banana Catsup 1L,66.0,0.0,intermittent,98.0,C,Croston / moving average

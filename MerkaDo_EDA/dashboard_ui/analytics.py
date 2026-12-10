@@ -1,0 +1,325 @@
+"""Fast (~20-80ms) live analytics computations for filtered dashboard views.
+
+Used by Tabs 2-5 whenever sidebar filters (Date range, Categories, Payment)
+are active so every tab reacts immediately without re-running the full notebook.
+"""
+from __future__ import annotations
+
+from collections import Counter
+from itertools import combinations
+import math
+import numpy as np
+import pandas as pd
+from scipy.stats import fisher_exact
+
+SUGGESTED_MODEL_MAP = {
+    'smooth': 'Holt-Winters / Linear reg',
+    'erratic': '7-day MA',
+    'intermittent': 'Croston (SBA) / TSB',
+    'lumpy': 'Croston (SBA) + buffer',
+}
+
+SERVICE_Z = [
+    ('70% (Lean)', 1.0364),
+    ('80% (Standard)', 1.2816),
+    ('90% (High)', 1.6449),
+    ('95% (Max Buffer)', 1.9600),
+]
+
+
+def compute_abc_and_demand(open_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Compute ABC/Pareto classification and Syntetos-Boylan demand types from filtered open_df."""
+    if open_df is None or open_df.empty:
+        return pd.DataFrame(), pd.DataFrame()
+
+    n_open = max(1, int(open_df['Date'].nunique()))
+    has_sales = 'Sales' in open_df.columns
+    agg_spec = {'Units': ('Base_Qty', 'sum')}
+    if has_sales:
+        agg_spec['Sales'] = ('Sales', 'sum')
+    key_col = 'Sales' if has_sales else 'Units'
+
+    abc = (
+        open_df.groupby('Product')
+        .agg(**agg_spec)
+        .sort_values(key_col, ascending=False)
+        .reset_index()
+    )
+    tot_val = float(abc[key_col].sum()) or 1.0
+    abc['Share_%'] = abc[key_col] / tot_val * 100.0
+    abc['Cum_%'] = abc['Share_%'].cumsum()
+    abc['ABC'] = np.where(abc['Cum_%'] <= 80.0, 'A', np.where(abc['Cum_%'] <= 95.0, 'B', 'C'))
+
+    all_dates = sorted(open_df['Date'].unique())
+    daily_mat = (
+        open_df.pivot_table(index='Date', columns='Product', values='Base_Qty', aggfunc='sum', fill_value=0.0)
+        .reindex(all_dates, fill_value=0.0)
+    )
+
+    demand_rows = []
+    for prod, abc_cls in zip(abc['Product'], abc['ABC']):
+        vals = daily_mat[prod].values.astype(float)
+        nz = vals[vals > 0]
+        n_nz = len(nz)
+        zero_pct = (1.0 - n_nz / n_open) * 100.0
+        adi = n_open / max(n_nz, 1)
+        cv2 = float((nz.std(ddof=0) / max(nz.mean(), 1e-9)) ** 2) if n_nz >= 2 else 0.0
+        if adi < 1.32 and cv2 < 0.49:
+            dtype = 'smooth'
+        elif adi < 1.32:
+            dtype = 'erratic'
+        elif cv2 < 0.49:
+            dtype = 'intermittent'
+        else:
+            dtype = 'lumpy'
+        demand_rows.append({
+            'Product': prod,
+            'ABC': abc_cls,
+            'ADI': round(adi, 2),
+            'CV2': round(cv2, 2),
+            'Demand_type': dtype,
+            'Zero_sale_days_%': round(zero_pct, 1),
+            'Suggested_model': SUGGESTED_MODEL_MAP[dtype],
+        })
+
+    return abc, pd.DataFrame(demand_rows)
+
+
+def compute_market_basket(open_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Compute unique co-occurring pairs and directed rules with exact Fisher p-values."""
+    if open_df is None or open_df.empty or 'Trans_ID' not in open_df.columns or not open_df['Trans_ID'].notna().any():
+        return pd.DataFrame(), pd.DataFrame()
+
+    baskets = open_df.groupby('Trans_ID')['Product'].apply(lambda s: sorted(set(s.dropna().astype(str))))
+    n_baskets = len(baskets)
+    if n_baskets < 2:
+        return pd.DataFrame(), pd.DataFrame()
+
+    item_counts: Counter[str] = Counter()
+    pair_counts: Counter[tuple[str, str]] = Counter()
+    for items in baskets:
+        for it in items:
+            item_counts[it] += 1
+        if len(items) >= 2:
+            for a, b in combinations(items, 2):
+                pair_counts[(a, b)] += 1
+
+    min_pair = 2 if n_baskets < 200 else (3 if n_baskets < 500 else 4)
+    pairs_rows, rules_rows = [], []
+
+    for (a, b), ab in pair_counts.items():
+        if ab < min_pair:
+            continue
+        ca, cb = item_counts[a], item_counts[b]
+        sup = ab / n_baskets
+        lift = (ab * n_baskets) / max(ca * cb, 1)
+        if lift < 1.0:
+            continue
+        table = [[ab, ca - ab], [cb - ab, max(0, n_baskets - ca - cb + ab)]]
+        _, p_val = fisher_exact(table, alternative='greater')
+        sig = bool(p_val < 0.05)
+
+        conf_ab = ab / ca
+        conf_ba = ab / cb
+        best_a, best_b, best_conf = (a, b, conf_ab) if conf_ab >= conf_ba else (b, a, conf_ba)
+        pairs_rows.append({
+            'antecedents': best_a,
+            'consequents': best_b,
+            'baskets': int(ab),
+            'support': sup,
+            'confidence': best_conf,
+            'lift': lift,
+            'fisher_p': float(p_val),
+            'significant': sig,
+        })
+        rules_rows.append({
+            'antecedents': a, 'consequents': b, 'baskets': int(ab),
+            'support': sup, 'confidence': conf_ab, 'lift': lift, 'fisher_p': float(p_val), 'significant': sig,
+        })
+        rules_rows.append({
+            'antecedents': b, 'consequents': a, 'baskets': int(ab),
+            'support': sup, 'confidence': conf_ba, 'lift': lift, 'fisher_p': float(p_val), 'significant': sig,
+        })
+
+    pairs_df = pd.DataFrame(pairs_rows)
+    rules_df = pd.DataFrame(rules_rows)
+    if not pairs_df.empty:
+        pairs_df = pairs_df.sort_values(['significant', 'lift', 'baskets'], ascending=[False, False, False]).reset_index(drop=True)
+    if not rules_df.empty:
+        rules_df = rules_df.sort_values(['significant', 'lift', 'baskets'], ascending=[False, False, False]).reset_index(drop=True)
+    return pairs_df, rules_df
+
+
+def _croston_sba_7d(y: np.ndarray, alpha: float = 0.2) -> float:
+    nz = np.flatnonzero(y > 0)
+    if len(nz) == 0:
+        return 0.0
+    z = float(y[nz[0]])
+    p = float(nz[0] + 1)
+    last = nz[0]
+    for idx in nz[1:]:
+        z = alpha * float(y[idx]) + (1.0 - alpha) * z
+        p = alpha * float(idx - last) + (1.0 - alpha) * p
+        last = idx
+    return 7.0 * (1.0 - alpha / 2.0) * (z / max(p, 1.0))
+
+
+def _tsb_7d(y: np.ndarray, alpha: float = 0.2, beta: float = 0.2) -> float:
+    nz = np.flatnonzero(y > 0)
+    if len(nz) == 0:
+        return 0.0
+    z = float(y[nz[0]])
+    prob = float(len(nz) / max(len(y), 1))
+    for v in y:
+        if v > 0:
+            z = alpha * float(v) + (1.0 - alpha) * z
+            prob = beta * 1.0 + (1.0 - beta) * prob
+        else:
+            prob = (1.0 - beta) * prob
+    return 7.0 * prob * z
+
+
+def _predict_models_7d(hist: np.ndarray) -> dict[str, float]:
+    n = len(hist)
+    naive = float(hist[-7:].sum()) if n >= 7 else float(hist.mean() * 7.0)
+    ma7 = float(hist[-7:].mean() * 7.0) if n >= 1 else 0.0
+    if n >= 3:
+        x = np.arange(n, dtype=float)
+        slope, intercept = np.polyfit(x, hist, 1)
+        fut_x = np.arange(n, n + 7, dtype=float)
+        lin = float(np.clip(slope * fut_x + intercept, 0.0, None).sum())
+    else:
+        lin = ma7
+    crost = _croston_sba_7d(hist)
+    tsb = _tsb_7d(hist)
+    avg = float(np.mean([naive, ma7, lin, crost, tsb]))
+    return {
+        'Naive (last week)': max(0.0, naive),
+        '7-day MA': max(0.0, ma7),
+        'Linear regression': max(0.0, lin),
+        'Croston (SBA)': max(0.0, crost),
+        'TSB': max(0.0, tsb),
+        'Average': max(0.0, avg),
+    }
+
+
+def compute_filtered_forecast(
+    open_df: pd.DataFrame,
+    base_restock: pd.DataFrame | None = None,
+    top_n: int = 15,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Fast rolling-origin 7-day backtest & restock planner on filtered open_df.
+
+    Returns (fc7_df, fc7_sd_df, restock_df, sens_df).
+    """
+    if open_df is None or open_df.empty:
+        empty = pd.DataFrame()
+        return empty, empty, empty, empty
+
+    abc_df, demand_df = compute_abc_and_demand(open_df)
+    dtype_map = dict(zip(demand_df['Product'], demand_df['Demand_type'])) if not demand_df.empty else {}
+
+    stock_lookup: dict[str, float] = {}
+    if base_restock is not None and 'Stock on hand' in base_restock.columns:
+        for _, r in base_restock.iterrows():
+            if pd.notna(r['Stock on hand']):
+                stock_lookup[str(r['Series'])] = float(r['Stock on hand'])
+
+    all_dates = sorted(open_df['Date'].unique())
+    n_days = len(all_dates)
+    daily_mat = (
+        open_df.pivot_table(index='Date', columns='Product', values='Base_Qty', aggfunc='sum', fill_value=0.0)
+        .reindex(all_dates, fill_value=0.0)
+    )
+    tot_series = open_df.groupby('Date')['Base_Qty'].sum().reindex(all_dates, fill_value=0.0).values.astype(float)
+
+    series_items: list[tuple[str, np.ndarray, str]] = [('TOTAL (all products)', tot_series, 'aggregate')]
+    for prod in abc_df.head(top_n)['Product'].tolist():
+        if prod in daily_mat.columns:
+            series_items.append((str(prod), daily_mat[prod].values.astype(float), dtype_map.get(prod, 'intermittent')))
+
+    model_names = ['Naive (last week)', '7-day MA', 'Linear regression', 'Croston (SBA)', 'TSB', 'Average']
+    can_backtest = n_days >= 14
+    origins = list(range(7, n_days - 6)) if can_backtest else []
+    if len(origins) > 14:
+        step = max(1, len(origins) // 14)
+        origins = origins[::step][-14:]
+
+    fc7_rows, sd_rows, rs_rows, sens_rows = [], [], [], []
+
+    for name, y, dtype in series_items:
+        preds_next = _predict_models_7d(y)
+
+        if can_backtest and origins:
+            errs = {m: [] for m in model_names}
+            signed = {m: [] for m in model_names}
+            for o in origins:
+                hist = y[:o]
+                actual_7 = float(y[o:o + 7].sum())
+                p_o = _predict_models_7d(hist)
+                for m in model_names:
+                    errs[m].append(abs(actual_7 - p_o[m]))
+                    signed[m].append(p_o[m] - actual_7)
+            maes = {m: float(np.mean(errs[m])) for m in model_names}
+            sds = {m: float(np.std(errs[m], ddof=1)) if len(errs[m]) > 1 else 0.0 for m in model_names}
+            chosen = min(model_names, key=lambda m: maes[m])
+            naive_mae = max(maes['Naive (last week)'], 1e-6)
+            mase = round(maes[chosen] / naive_mae, 2)
+            bias = round(float(np.mean(signed[chosen])), 1)
+            res_sd = float(np.std(signed[chosen], ddof=1)) if len(signed[chosen]) > 1 else max(maes[chosen], 1.0)
+            why = f'lowest filtered backtest MAE ({len(origins)} windows)'
+        else:
+            # Short slice (<14 days): no rolling backtest possible; store each model's next-7d prediction instead of fake 0.0 MAE
+            maes = {m: round(preds_next[m], 1) for m in model_names}
+            sds = {m: 0.0 for m in model_names}
+            chosen = '7-day MA'
+            mase = float('nan')
+            bias = float('nan')
+            sd_d = float(y.std(ddof=1)) if n_days > 1 else math.sqrt(max(float(y.mean()), 0.25))
+            res_sd = max(sd_d, math.sqrt(max(float(y.mean()), 0.25))) * math.sqrt(7.0)
+            why = f'short range ({n_days}d < 14d backtest min): showing next-7-day predictions instead of MAE'
+
+        fc_next = round(preds_next[chosen], 1)
+        half_80 = 1.2816 * max(res_sd, math.sqrt(max(fc_next, 1.0)))
+        lo_80 = max(0, int(math.floor(fc_next - half_80)))
+        hi_80 = max(int(math.ceil(fc_next)), int(math.ceil(fc_next + half_80)))
+        sug = int(hi_80)
+        on_hand = stock_lookup.get(name, np.nan)
+        to_order = max(0, int(sug - round(on_hand))) if pd.notna(on_hand) else np.nan
+        urgent = bool(fc_next > on_hand) if pd.notna(on_hand) else False
+
+        fc_row = {'Series': name, **{m: round(maes[m], 2) for m in model_names},
+                  'Chosen': chosen, 'MAE_SD': round(sds[chosen], 2), 'MASE': mase, 'Bias': bias,
+                  'Backtest_weeks': len(origins),
+                  'Demand type': dtype, 'Why': why}
+        fc7_rows.append(fc_row)
+        sd_rows.append({'Series': name, **{m: round(sds[m], 2) for m in model_names}})
+        rs_rows.append({
+            'Series': name,
+            'Model': chosen,
+            'Forecast next 7 days': fc_next,
+            'Past bias': bias,
+            '80% range': f'{lo_80} to {hi_80}',
+            'Suggested stock (units)': sug,
+            'Backtest weeks': len(origins),
+            'Why this model': why,
+            'Stock on hand': on_hand,
+            'To order (units)': to_order,
+            'Restock soon': urgent,
+        })
+
+        for tier_lbl, z in SERVICE_Z:
+            half_t = z * max(res_sd, math.sqrt(max(fc_next, 1.0)))
+            lo_t = max(0, int(math.floor(fc_next - half_t)))
+            hi_t = max(int(math.ceil(fc_next)), int(math.ceil(fc_next + half_t)))
+            ord_t = max(0, int(hi_t - round(on_hand))) if pd.notna(on_hand) else hi_t
+            sens_rows.append({
+                'Series': name,
+                'Service_Level': tier_lbl,
+                'Low_Unit': lo_t,
+                'High_Unit': hi_t,
+                'Suggested_Stock': hi_t,
+                'To_Order': ord_t,
+            })
+
+    return pd.DataFrame(fc7_rows), pd.DataFrame(sd_rows), pd.DataFrame(rs_rows), pd.DataFrame(sens_rows)
