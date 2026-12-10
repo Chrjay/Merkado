@@ -19,12 +19,13 @@ SUGGESTED_MODEL_MAP = {
     'lumpy': 'Croston (SBA) + buffer',
 }
 
-SERVICE_Z = [
-    ('70% (Lean)', 1.0364),
-    ('80% (Standard)', 1.2816),
-    ('90% (High)', 1.6449),
-    ('95% (Max Buffer)', 1.9600),
+SERVICE_TIERS = [
+    ('70% (Lean)', 1.0364, 0.15, 0.85),
+    ('80% (Standard)', 1.2816, 0.10, 0.90),
+    ('90% (High)', 1.6449, 0.05, 0.95),
+    ('95% (Max Buffer)', 1.9600, 0.025, 0.975),
 ]
+SERVICE_Z = [(lbl, z) for lbl, z, _, _ in SERVICE_TIERS]
 
 
 def compute_abc_and_demand(
@@ -371,12 +372,15 @@ def compute_filtered_forecast(
     model_names = ['Naive (last week)', '7-day MA', 'Holt-Winters', 'Linear regression', 'Croston (SBA)', 'TSB', 'Average']
     can_backtest = n_days >= 14
     min_train = 14 if n_days >= 21 else 7
-    origins = list(range(min_train, n_days - 6)) if can_backtest else []
+    # Match merkado_eda.ipynb HOLDOUT_DAYS=28 rolling window when history is long enough (22 windows)
+    start_origin = max(min_train, n_days - 28) if n_days >= 35 else min_train
+    origins = list(range(start_origin, n_days - 6)) if can_backtest else []
 
     fc7_rows, sd_rows, rs_rows, sens_rows = [], [], [], []
 
     for name, y, dtype in series_items:
         preds_next = _predict_models_7d(y, X_all, X_next)
+        chosen_errs: np.ndarray | None = None
 
         if can_backtest and origins:
             errs = {m: [] for m in model_names}
@@ -398,8 +402,9 @@ def compute_filtered_forecast(
                 mase = float('nan')
             else:
                 mase = round(maes[chosen] / naive_mae, 2)
-            bias = round(float(np.mean(signed[chosen])), 1)
-            res_sd = float(np.std(signed[chosen], ddof=1)) if len(signed[chosen]) > 1 else max(maes[chosen], 1.0)
+            chosen_errs = np.asarray(signed[chosen], dtype=float)
+            bias = round(float(np.mean(chosen_errs)), 1)
+            res_sd = float(np.std(chosen_errs, ddof=1)) if len(chosen_errs) > 1 else max(maes[chosen], 1.0)
             why = f'lowest full 7-model backtest MAE ({len(origins)} windows)'
         else:
             # Short slice (<14 days): no rolling backtest possible; store each model's next-7d prediction instead of fake 0.0 MAE
@@ -413,10 +418,22 @@ def compute_filtered_forecast(
             why = f'short range ({n_days}d < 14d backtest min): showing next-7-day predictions instead of MAE'
 
         fc_next = round(preds_next[chosen], 1)
-        half_80 = 1.2816 * max(res_sd, math.sqrt(max(fc_next, 1.0)))
-        lo_80 = max(0, int(math.floor(fc_next - half_80)))
-        hi_80 = max(int(math.ceil(fc_next)), int(math.ceil(fc_next + half_80)))
-        sug = int(hi_80)
+
+        def _tier_bounds(z_val: float, q_lo: float, q_hi: float) -> tuple[int, int, int]:
+            if chosen_errs is not None and len(chosen_errs) >= 2:
+                # Exact merkado_eda.ipynb asymmetric empirical residual quantile formula
+                lo_f = max(0.0, fc_next - float(np.quantile(chosen_errs, q_hi)))
+                hi_f = max(0.0, fc_next - float(np.quantile(chosen_errs, q_lo)))
+                if hi_f < fc_next or lo_f > fc_next:
+                    lo_f, hi_f = min(lo_f, fc_next), max(hi_f, fc_next)
+                hi_i = int(math.ceil(hi_f))
+                return int(round(lo_f)), hi_i, hi_i
+            half_t = z_val * max(res_sd, math.sqrt(max(fc_next, 1.0)))
+            lo_i = max(0, int(math.floor(fc_next - half_t)))
+            hi_i = max(int(math.ceil(fc_next)), int(math.ceil(fc_next + half_t)))
+            return lo_i, hi_i, hi_i
+
+        lo_80, hi_80, sug = _tier_bounds(1.2816, 0.10, 0.90)
         on_hand = stock_lookup.get(name, np.nan)
         to_order = max(0, int(sug - round(on_hand))) if pd.notna(on_hand) else np.nan
         urgent = bool(fc_next > on_hand) if pd.notna(on_hand) else False
@@ -441,17 +458,15 @@ def compute_filtered_forecast(
             'Restock soon': urgent,
         })
 
-        for tier_lbl, z in SERVICE_Z:
-            half_t = z * max(res_sd, math.sqrt(max(fc_next, 1.0)))
-            lo_t = max(0, int(math.floor(fc_next - half_t)))
-            hi_t = max(int(math.ceil(fc_next)), int(math.ceil(fc_next + half_t)))
-            ord_t = max(0, int(hi_t - round(on_hand))) if pd.notna(on_hand) else hi_t
+        for tier_lbl, z, q_lo, q_hi in SERVICE_TIERS:
+            lo_t, hi_t, sug_t = _tier_bounds(z, q_lo, q_hi)
+            ord_t = max(0, int(sug_t - round(on_hand))) if pd.notna(on_hand) else sug_t
             sens_rows.append({
                 'Series': name,
                 'Service_Level': tier_lbl,
                 'Low_Unit': lo_t,
                 'High_Unit': hi_t,
-                'Suggested_Stock': hi_t,
+                'Suggested_Stock': sug_t,
                 'To_Order': ord_t,
             })
 
