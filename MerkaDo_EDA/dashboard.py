@@ -205,8 +205,14 @@ with st.sidebar:
             unsafe_allow_html=True,
         )
 
+    artifacts = load_artifacts(out_dir)
     snap_open = int(open_df['Date'].nunique()) if (open_df is not None and len(open_df)) else 0
-    snap_skus = int(open_df['Product'].nunique()) if (open_df is not None and len(open_df)) else 0
+    if active_filters == 0 and artifacts.get('demand_df') is not None and len(artifacts['demand_df']):
+        snap_skus = int(len(artifacts['demand_df']))
+    elif active_filters == 0 and artifacts.get('abc_df') is not None and len(artifacts['abc_df']):
+        snap_skus = int(len(artifacts['abc_df']))
+    else:
+        snap_skus = int(open_df['Product'].nunique()) if (open_df is not None and len(open_df)) else 0
     date_span = f'{d_start.strftime("%b %d")} – {d_end.strftime("%b %d, %Y")}' if (d_start is not None and d_end is not None) else ''
     st.markdown(
         f'<div class="sb-snapshot">'
@@ -232,7 +238,7 @@ ctx = DashboardContext(
     d_start=d_start,
     d_end=d_end,
     active_filters=active_filters,
-    **load_artifacts(out_dir),
+    **artifacts,
 )
 
 pill_cls = 'mock' if run_info['is_mock'] else 'live'
