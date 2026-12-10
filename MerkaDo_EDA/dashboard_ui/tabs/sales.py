@@ -197,7 +197,7 @@ def render(ctx: DashboardContext) -> None:
                     hovertemplate='%{label}: ₱%{value:,.0f} (%{percent})<extra></extra>',
                 )
                 fig_pay.update_layout(
-                    height=268, margin=dict(l=4, r=4, t=10, b=36),
+                    height=228, margin=dict(l=4, r=4, t=6, b=28),
                     paper_bgcolor='rgba(0,0,0,0)',
                     font=dict(family='Inter, system-ui, sans-serif', color=chart_ink(), size=11),
                     legend=dict(orientation='h', yanchor='top', y=-0.04, xanchor='center', x=0.5),
@@ -211,7 +211,7 @@ def render(ctx: DashboardContext) -> None:
                     u_pdp = (pdp_df['PaymentType'] == 'Utang').mean() * 100
                     u_pay = (pay_df['PaymentType'] == 'Utang').mean() * 100
                     st.markdown(
-                        f'<div class="bundle-meta" style="margin-top:4px;">'
+                        f'<div class="bundle-meta" style="margin:6px 0 10px 0; justify-content:center; gap:8px; flex-wrap:wrap;">'
                         f'<span class="chip-tag">Petsa de Peligro Utang: <b>{u_pdp:.0f}%</b></span>'
                         f'<span class="chip-tag teal">Payday Utang: <b>{u_pay:.0f}%</b></span>'
                         f'</div>',
