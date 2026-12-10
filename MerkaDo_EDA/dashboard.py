@@ -43,12 +43,23 @@ def _toggle_lang() -> None:
     st.session_state['tl'] = not st.session_state.get('tl', False)
 
 
+def _get_db_url() -> str:
+    url = os.environ.get('MERKADO_DB_URL', '').strip()
+    if url:
+        return url
+    try:
+        return str(st.secrets.get('MERKADO_DB_URL', '')).strip()
+    except Exception:
+        return ''
+
+
 dark_mode: bool = bool(st.session_state['dark_mode'])
 tl: bool = bool(st.session_state['tl'])
 inject_styles(dark=dark_mode)
 
 with st.sidebar:
-    has_db_url = bool(os.environ.get('MERKADO_DB_URL', '').strip())
+    db_url = _get_db_url()
+    has_db_url = bool(db_url)
     conn_cls = 'ok' if has_db_url else 'off'
     lang_code = 'TL' if tl else 'EN'
     st.markdown(
@@ -119,8 +130,9 @@ with st.sidebar:
             if sync_mode == 'quick'
             else ('Nire-recompute ang forecast (~2m)...' if tl else 'Recomputing forecasts (~2m)...')
         )
+        sub_env = {**os.environ, 'MERKADO_DB_URL': db_url}
         with st.spinner(spin_txt):
-            proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, timeout=600)
+            proc = subprocess.run(cmd, cwd=str(ROOT), env=sub_env, capture_output=True, text=True, timeout=600)
         if proc.returncode == 0:
             st.cache_data.clear()
             st.session_state['sync_flash'] = ('ok', proc.stdout.strip() or 'Synced from Supabase.')
