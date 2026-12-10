@@ -9,8 +9,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from dashboard_ui.components import (
-    AMBER, BLUE, CLAY, MUTED, PLOT_CONFIG, SURFACE, TEAL, TEAL_900, TEAL_MID, TEAL_SOFT,
-    card_header, chart_ink, insight_banner, kpi_row, stat_strip, style_fig,
+    AMBER, BLUE, CLAY, PLOT_CONFIG, SURFACE, TEAL, TEAL_900, TEAL_MID, TEAL_SOFT,
+    card_header, chart_ink, chart_muted, insight_banner, kpi_row, stat_strip, style_fig,
 )
 from dashboard_ui.data import PAYDAY_DAYS, DashboardContext
 
@@ -18,18 +18,33 @@ from dashboard_ui.data import PAYDAY_DAYS, DashboardContext
 def render(ctx: DashboardContext) -> None:
     tl, open_df, raw_df = ctx.tl, ctx.open_df, ctx.raw_df
     if open_df is None or open_df.empty:
-        st.info('Walang sales rows para sa napiling filter.' if tl else 'No sales rows match the active filters.')
+        closed_note = ''
+        if raw_df is not None and ctx.d_start is not None and ctx.d_end is not None and 'Store_Open' in raw_df.columns:
+            c_mask = (raw_df['Store_Open'] == 0) & (raw_df['Date'] >= ctx.d_start) & (raw_df['Date'] <= ctx.d_end)
+            n_cl = int(raw_df.loc[c_mask, 'Date'].nunique())
+            if n_cl > 0:
+                closed_note = (
+                    f' ({n_cl} saradong araw sa napiling petsa)' if tl else f' ({n_cl} closed store day{"s" if n_cl != 1 else ""} logged in selected range)'
+                )
+        st.info(
+            f'Walang sales rows para sa napiling filter{closed_note}.'
+            if tl
+            else f'No sales rows match the active filters{closed_note}.'
+        )
         return
 
+    sales_col = 'Sales' if 'Sales' in open_df.columns else 'Base_Qty'
+    has_peso = sales_col == 'Sales'
     n_open = int(open_df['Date'].nunique())
-    total_sales = float(open_df['Sales'].sum()) if 'Sales' in open_df else 0.0
-    total_units = int(open_df['Base_Qty'].sum())
+    total_sales = float(open_df[sales_col].sum())
+    total_units = int(round(float(open_df['Base_Qty'].sum())))
     has_tx = 'Trans_ID' in open_df.columns and open_df['Trans_ID'].notna().any()
     n_tx = int(open_df['Trans_ID'].nunique()) if has_tx else len(open_df)
     has_profit = 'Profit' in open_df.columns
     total_profit = float(open_df['Profit'].sum()) if has_profit else 0.0
     margin_pct = (total_profit / total_sales * 100) if (has_profit and total_sales > 0) else 0.0
-    n_skus = int(open_df['Product'].nunique())
+    valid_prods = open_df['Product'].dropna()
+    n_skus = int(valid_prods[valid_prods.astype(str).str.strip() != ''].nunique())
 
     daily = (
         open_df.groupby('Date')
@@ -73,9 +88,14 @@ def render(ctx: DashboardContext) -> None:
     reg_avg = float(daily.loc[~daily['Payday'], 'Sales'].mean()) if has_reg else 0.0
     pay_lift = (pay_avg - reg_avg) / max(reg_avg, 1) * 100 if (has_pay and has_reg) else 0.0
     pay_title = 'Dagdag-Benta tuwing Payday' if tl else 'Payday Lift (15th / 30th)'
-    pay_head = f'{pay_lift:+.1f}%' if (has_pay and has_reg) else f'₱{pay_avg:,.0f}/d'
+    if has_pay and has_reg:
+        pay_head = f'{pay_lift:+.1f}%'
+    elif has_pay:
+        pay_head = f'₱{pay_avg:,.0f}/d'
+    else:
+        pay_head = 'Walang payday' if tl else 'No paydays'
     pay_meta = f'Paydays ({pay_days_n}d): ₱{pay_avg:,.0f} / day<br>Regular days ({reg_days_n}d): ₱{reg_avg:,.0f} / day'
-    pay_bar = min(100.0, max(15.0, pay_avg / max(pay_avg, reg_avg, 1) * 100))
+    pay_bar = min(100.0, max(15.0, pay_avg / max(pay_avg, reg_avg, 1) * 100)) if has_pay else 12.0
 
     n_rain = int((daily['Rainy'] == 1).sum())
     n_closed = 0
@@ -97,12 +117,20 @@ def render(ctx: DashboardContext) -> None:
 
     top_cat_txt = ''
     if 'Category' in open_df.columns and open_df['Category'].notna().any():
-        top_cat = open_df.groupby('Category')['Sales'].sum().idxmax()
-        top_cat_txt = f' Top category: {escape(str(top_cat))}.'
+        cat_totals = open_df.groupby('Category')[sales_col].sum()
+        if len(cat_totals):
+            top_cat = cat_totals.idxmax()
+            top_cat_txt = f' Top category: {escape(str(top_cat))}.'
+    if has_pay and has_reg:
+        pay_clause = f', with <b>{escape(pay_head)}</b> surges on 15th/30th paydays.'
+    elif has_pay:
+        pay_clause = ' (selected range falls inside the payday window).'
+    else:
+        pay_clause = '.'
     insight_banner(
         'KEY TAKEAWAY',
-        f'Daily revenue averaged <b>₱{total_sales / max(n_open, 1):,.0f}/day</b> ({escape(mom_title)}: <b>{escape(mom_head)}</b>), '
-        f'with <b>{escape(pay_head)}</b> surges on 15th/30th paydays.{top_cat_txt}',
+        f'Daily revenue averaged <b>₱{total_sales / max(n_open, 1):,.0f}/day</b> ({escape(mom_title)}: <b>{escape(mom_head)}</b>)'
+        f'{pay_clause}{top_cat_txt}',
         [f'{n_open} open days', f'{n_tx:,} trips'],
     )
 
@@ -157,7 +185,7 @@ def render(ctx: DashboardContext) -> None:
         stat_strip([
             (mom_title, mom_head, mom_meta, TEAL, TEAL, mom_bar),
             (pay_title, pay_head, pay_meta, AMBER, CLAY, pay_bar),
-            (rain_title, rain_head, rain_meta, BLUE, MUTED, rain_bar),
+            (rain_title, rain_head, rain_meta, BLUE, chart_muted(), rain_bar),
         ])
 
     _render_monthly_breakdown(ctx, open_df, raw_df, has_tx, has_profit)
@@ -179,31 +207,36 @@ def render(ctx: DashboardContext) -> None:
                 hovertemplate='%{x}: ₱%{y:,.0f} avg<extra></extra>',
             ))
             style_fig(fig_dow, height=268, top=20)
-            fig_dow.update_layout(yaxis=dict(title='PHP (₱)', range=[0, float(dow['Sales'].max()) * 1.18]))
+            fig_dow.update_layout(yaxis=dict(title='PHP (₱)' if has_peso else 'Units', range=[0, max(10.0, float(dow['Sales'].max())) * 1.18]))
             st.plotly_chart(fig_dow, width='stretch', config=PLOT_CONFIG)
 
     with col_m:
         with st.container(border=True):
             card_header('Paraan ng Bayad' if tl else 'Payment Mix', 'Share of total revenue')
-            if 'PaymentType' in open_df.columns:
-                pay = open_df.groupby('PaymentType')['Sales'].sum().reset_index()
-                fig_pay = px.pie(
-                    pay, names='PaymentType', values='Sales', hole=0.58,
-                    color='PaymentType', color_discrete_map={'Cash': TEAL, 'GCash': '#0284c7', 'Utang': CLAY},
-                )
-                fig_pay.update_traces(
-                    textposition='inside', textinfo='percent',
-                    textfont=dict(color=SURFACE, size=12, family='Inter'),
-                    hovertemplate='%{label}: ₱%{value:,.0f} (%{percent})<extra></extra>',
-                )
-                fig_pay.update_layout(
-                    height=228, margin=dict(l=4, r=4, t=6, b=28),
-                    paper_bgcolor='rgba(0,0,0,0)',
-                    font=dict(family='Inter, system-ui, sans-serif', color=chart_ink(), size=11),
-                    legend=dict(orientation='h', yanchor='top', y=-0.04, xanchor='center', x=0.5),
-                    annotations=[dict(text=f'<b>₱{total_sales/1000:.1f}k</b>', x=0.5, y=0.5, font_size=15, showarrow=False, font_color=chart_ink())],
-                )
-                st.plotly_chart(fig_pay, width='stretch', config=PLOT_CONFIG)
+            if 'PaymentType' in open_df.columns and open_df['PaymentType'].notna().any():
+                pay = open_df.groupby('PaymentType')[sales_col].sum().reset_index()
+                pay.columns = ['PaymentType', 'Sales']
+                if float(pay['Sales'].sum()) > 0:
+                    fig_pay = px.pie(
+                        pay, names='PaymentType', values='Sales', hole=0.58,
+                        color='PaymentType', color_discrete_map={'Cash': TEAL, 'GCash': '#0284c7', 'Utang': CLAY},
+                    )
+                    fig_pay.update_traces(
+                        textposition='inside', textinfo='percent',
+                        textfont=dict(color=SURFACE, size=12, family='Inter'),
+                        hovertemplate='%{label}: ₱%{value:,.0f} (%{percent})<extra></extra>',
+                    )
+                    center_lbl = f'<b>₱{total_sales/1000:.1f}k</b>' if total_sales >= 1000 else f'<b>₱{total_sales:,.0f}</b>'
+                    fig_pay.update_layout(
+                        height=228, margin=dict(l=4, r=4, t=6, b=28),
+                        paper_bgcolor='rgba(0,0,0,0)',
+                        font=dict(family='Inter, system-ui, sans-serif', color=chart_ink(), size=11),
+                        legend=dict(orientation='h', yanchor='top', y=-0.04, xanchor='center', x=0.5),
+                        annotations=[dict(text=center_lbl, x=0.5, y=0.5, font_size=15, showarrow=False, font_color=chart_ink())],
+                    )
+                    st.plotly_chart(fig_pay, width='stretch', config=PLOT_CONFIG)
+                else:
+                    st.caption('No revenue recorded for payment mix.')
                 day_num = open_df['Date'].dt.day
                 pdp_df = open_df[day_num.isin({10, 11, 12, 13, 25, 26, 27, 28})]
                 pay_df = open_df[day_num.isin(PAYDAY_DAYS)]
@@ -222,11 +255,15 @@ def render(ctx: DashboardContext) -> None:
 
     with col_r:
         with st.container(border=True):
-            if 'Time' in open_df.columns and open_df['Time'].notna().any():
+            hr = (
+                pd.to_datetime(open_df['Time'].astype(str), format='mixed', errors='coerce').dt.hour
+                if ('Time' in open_df.columns and open_df['Time'].notna().any())
+                else pd.Series(dtype=float)
+            )
+            if len(hr) and hr.notna().any():
                 card_header('Benta ayon sa Oras' if tl else 'Sales by Time of Day', 'Morning, midday, afternoon & evening')
-                hr = pd.to_datetime(open_df['Time'].astype(str), format='mixed', errors='coerce').dt.hour
                 dp = pd.cut(hr, [-1, 10, 14, 17, 24], labels=['Morning', 'Midday', 'Afternoon', 'Evening'])
-                td = open_df.groupby(dp, observed=False)['Sales'].sum().reset_index()
+                td = open_df.groupby(dp, observed=False)[sales_col].sum().reset_index()
                 td.columns = ['Daypart', 'Sales']
                 fig_dp = go.Figure(go.Bar(
                     x=td['Daypart'], y=td['Sales'],
@@ -237,28 +274,30 @@ def render(ctx: DashboardContext) -> None:
                     hovertemplate='%{x}: ₱%{y:,.0f}<extra></extra>',
                 ))
                 style_fig(fig_dp, height=268, top=20)
-                fig_dp.update_layout(yaxis=dict(title='PHP (₱)', range=[0, max(10.0, float(td['Sales'].max())) * 1.18]))
+                fig_dp.update_layout(yaxis=dict(title='PHP (₱)' if has_peso else 'Units', range=[0, max(10.0, float(td['Sales'].max())) * 1.18]))
                 st.plotly_chart(fig_dp, width='stretch', config=PLOT_CONFIG)
             else:
                 card_header('Top Products', 'By total revenue')
-                top_p = open_df.groupby('Product')['Sales'].sum().nlargest(6).sort_values().reset_index()
+                top_p = open_df.groupby('Product')[sales_col].sum().nlargest(6).sort_values().reset_index()
+                top_p.columns = ['Product', 'Sales']
                 fig_tp = go.Figure(go.Bar(x=top_p['Sales'], y=top_p['Product'], orientation='h', marker=dict(color=TEAL, cornerradius=5)))
                 style_fig(fig_tp, height=260, top=10)
                 st.plotly_chart(fig_tp, width='stretch', config=PLOT_CONFIG)
 
-    if 'Category' in open_df.columns:
+    if 'Category' in open_df.columns and open_df['Category'].notna().any():
         with st.container(border=True):
             card_header('Benta ayon sa Kategorya' if tl else 'Revenue by Category', 'Ranked from highest to lowest total sales')
-            cat_s = open_df.groupby('Category').agg(Sales=('Sales', 'sum'), Units=('Base_Qty', 'sum')).sort_values('Sales').reset_index()
-            fig_cat = go.Figure(go.Bar(
-                x=cat_s['Sales'], y=cat_s['Category'], orientation='h',
-                marker=dict(color=TEAL, cornerradius=5),
-                customdata=cat_s['Units'],
-                hovertemplate='%{y}<br>Sales: ₱%{x:,.0f} · %{customdata:,} units<extra></extra>',
-            ))
-            style_fig(fig_cat, height=max(260, len(cat_s) * 28 + 50), top=8)
-            fig_cat.update_layout(xaxis_title='PHP (₱)', yaxis=dict(showgrid=False))
-            st.plotly_chart(fig_cat, width='stretch', config=PLOT_CONFIG)
+            cat_s = open_df.groupby('Category').agg(Sales=(sales_col, 'sum'), Units=('Base_Qty', 'sum')).sort_values('Sales').reset_index()
+            if len(cat_s):
+                fig_cat = go.Figure(go.Bar(
+                    x=cat_s['Sales'], y=cat_s['Category'], orientation='h',
+                    marker=dict(color=TEAL, cornerradius=5),
+                    customdata=cat_s['Units'],
+                    hovertemplate='%{y}<br>Sales: ₱%{x:,.0f} · %{customdata:,} units<extra></extra>',
+                ))
+                style_fig(fig_cat, height=max(260, len(cat_s) * 28 + 50), top=8)
+                fig_cat.update_layout(xaxis_title='PHP (₱)' if has_peso else 'Units', yaxis=dict(showgrid=False))
+                st.plotly_chart(fig_cat, width='stretch', config=PLOT_CONFIG)
 
 
 def _render_monthly_breakdown(
@@ -410,6 +449,8 @@ def _render_monthly_breakdown(
                 key=f'monthly_cal_sc_{ctx.selected_run}_{"tl" if tl else "en"}',
             ) or scale_opts[0]
 
+        if sel_m_short not in yr_month_labels:
+            sel_m_short = yr_month_labels[-1]
         sel_m = yr_months[yr_month_labels.index(sel_m_short)]
         sel_label = dt.date(sel_y, sel_m, 1).strftime('%b %Y')
         sel_idx = months.index((sel_y, sel_m))
@@ -447,7 +488,8 @@ def _render_monthly_breakdown(
                 for d in range(1, ndays_sel + 1)
                 if d_start <= dt.date(sel_y, sel_m, d) <= d_end and dt.date(sel_y, sel_m, d) in logged_open_dates
             ]
-        q25, q50, q75 = (np.percentile(scale_vals, [25, 50, 75]) if scale_vals else (0.0, 0.0, 0.0))
+        pos_vals = [v for v in scale_vals if v > 0]
+        q25, q50, q75 = (np.percentile(pos_vals, [25, 50, 75]) if pos_vals else (0.0, 0.0, 0.0))
 
         dow_hdrs = ['Lun', 'Mar', 'Miy', 'Huw', 'Biy', 'Sab', 'Lin'] if tl else ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
         cal_cells = [f'<div class="cal-dow">{h}</div>' for h in dow_hdrs]
@@ -481,7 +523,16 @@ def _render_monthly_breakdown(
                     val = day_sales_map.get(cur_d, 0.0)
                     trips = day_trips_map.get(cur_d, 0)
                     units = day_units_map.get(cur_d, 0)
-                    lvl = 4 if (val >= q75 and val > 0) else (3 if val >= q50 else (2 if val >= q25 else 1))
+                    if val <= 0:
+                        lvl = 1
+                    elif val >= q75:
+                        lvl = 4
+                    elif val >= q50:
+                        lvl = 3
+                    elif val >= q25:
+                        lvl = 2
+                    else:
+                        lvl = 1
                     tip = f'{cur_d.strftime("%b %d, %Y (%a)")} · Logged Open · ₱{val:,.0f} · {trips} trips · {units} units'
                     cal_cells.append(
                         f'<div class="cal-cell open-{lvl}" title="{escape(tip)}">'

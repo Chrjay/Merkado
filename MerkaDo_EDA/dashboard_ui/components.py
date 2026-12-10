@@ -32,6 +32,10 @@ def chart_ink() -> str:
     return '#f2efe9' if is_dark() else INK
 
 
+def chart_muted() -> str:
+    return '#a8a196' if is_dark() else MUTED
+
+
 @st.cache_data
 def _load_css_cached(dark: bool, mtime_base: float, mtime_dark: float) -> str:
     css = CSS_PATH.read_text(encoding='utf-8')
@@ -110,6 +114,7 @@ def stat_strip(cells: list[tuple[str, str, str, str, str, float]]) -> None:
     """
     html_cells = []
     for label, val, meta_html, dot_col, val_col, bar_pct in cells:
+        bar_clamped = min(100.0, max(0.0, float(bar_pct)))
         html_cells.append(
             f'<div class="stat-cell">'
             f'<div class="stat-head">'
@@ -117,7 +122,7 @@ def stat_strip(cells: list[tuple[str, str, str, str, str, float]]) -> None:
             f'<span class="stat-val" style="color:{val_col};">{escape(val)}</span>'
             f'</div>'
             f'<div class="stat-meta">{meta_html}</div>'
-            f'<div class="stat-bar"><span style="width:{bar_pct:.1f}%;background:{dot_col};"></span></div>'
+            f'<div class="stat-bar"><span style="width:{bar_clamped:.1f}%;background:{dot_col};"></span></div>'
             f'</div>'
         )
     st.markdown(f'<div class="stat-strip">{"".join(html_cells)}</div>', unsafe_allow_html=True)

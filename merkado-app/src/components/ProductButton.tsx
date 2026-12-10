@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import type { Product } from '../lib/db';
 import { formatPeso } from './format';
 import { useI18n } from './i18nContext';
@@ -24,6 +24,8 @@ export function ProductButton({ product, qty, onTap, onLongPress }: ProductButto
     window.clearTimeout(timer.current);
     start.current = null;
   }
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   return (
     <button

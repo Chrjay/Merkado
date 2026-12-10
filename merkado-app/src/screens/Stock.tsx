@@ -28,6 +28,7 @@ export function Stock() {
   const isFiltering = query.trim() !== '' || category !== 'all' || onlyFilled;
 
   async function save() {
+    if (filled.length === 0 || saving) return;
     const counts: Record<number, number> = {};
     for (const [id, v] of filled) counts[Number(id)] = Number(v);
     setSaving(true);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, ChevronDown, ChevronUp, ShoppingBasket } from 'lucide-react';
 import { useProducts } from '../hooks/useProducts';
 import { addOne, cartTotal, cartUnits, setQty } from '../lib/cart';
@@ -31,6 +31,23 @@ export function Benta() {
   const [category, setCategory] = useState<CategoryId>('all');
   const [cartOpen, setCartOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  // If a catalog refresh deactivates a product already in the cart, drop it so
+  // the cart never contains hidden/inactive items that the server would reject.
+  useEffect(() => {
+    if (products.length === 0) return;
+    const activeIds = new Set(products.map((p) => p.product_id));
+    setCart((prev) => {
+      const keys = Object.keys(prev);
+      if (keys.every((id) => activeIds.has(Number(id)))) return prev;
+      const next: Record<number, number> = {};
+      for (const id of keys) {
+        const pid = Number(id);
+        if (activeIds.has(pid)) next[pid] = prev[pid];
+      }
+      return next;
+    });
+  }, [products, setCart]);
 
   const categories = availableCategories(products);
   const byCat = filterByCategory(products, category);

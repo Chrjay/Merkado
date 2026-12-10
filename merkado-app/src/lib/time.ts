@@ -3,31 +3,35 @@
 
 const TZ = 'Asia/Manila';
 
-const dateFmt = new Intl.DateTimeFormat('en-CA', {
+const partsFmt = new Intl.DateTimeFormat('en-GB', {
   timeZone: TZ,
   year: 'numeric',
   month: '2-digit',
   day: '2-digit',
-});
-
-const timeFmt = new Intl.DateTimeFormat('en-GB', {
-  timeZone: TZ,
   hour: '2-digit',
   minute: '2-digit',
   second: '2-digit',
   hour12: false,
 });
 
+function manilaParts(now: Date): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const part of partsFmt.formatToParts(now)) {
+    if (part.type !== 'literal') map[part.type] = part.value;
+  }
+  return map;
+}
+
 /** 'YYYY-MM-DD' in Manila local time. */
 export function manilaDate(now: Date = new Date()): string {
-  // en-CA formats as YYYY-MM-DD.
-  return dateFmt.format(now);
+  const p = manilaParts(now);
+  return `${p.year}-${p.month}-${p.day}`;
 }
 
 /** 'HH:MM:SS' in Manila local time. */
 export function manilaTime(now: Date = new Date()): string {
-  // en-GB with hour12:false formats as HH:MM:SS. Some engines emit '24' for
-  // midnight; normalise to '00'.
-  const out = timeFmt.format(now);
-  return out.startsWith('24:') ? out.replace(/^24:/, '00:') : out;
+  const p = manilaParts(now);
+  // Some ICU engines emit '24' for midnight; normalise to '00'.
+  const hour = p.hour === '24' ? '00' : p.hour;
+  return `${hour}:${p.minute}:${p.second}`;
 }

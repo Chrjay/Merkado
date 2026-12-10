@@ -9,7 +9,8 @@ import {
   getDeviceId,
   setDeviceId,
 } from '../../src/lib/events';
-import { appEventSchema } from '../../src/types/events';
+import { appEventSchema, type SubmitResult } from '../../src/types/events';
+import { createSyncEngine } from '../../src/lib/sync';
 import { db } from '../../src/lib/db';
 import type { Product } from '../../src/lib/db';
 import type { Cart } from '../../src/lib/cart';
@@ -134,6 +135,20 @@ describe('saveStockCounts', () => {
     expect(await db.outbox.count()).toBe(2);
     expect(evs.every((e) => e.type === 'stock_count')).toBe(true);
   });
+
+  it('is atomic: rejects without writing partial rows when one count is invalid', async () => {
+    await expect(saveStockCounts({ 1: 10, 2: -1, 3: 5 })).rejects.toThrow();
+    expect(await db.outbox.count()).toBe(0);
+  });
+
+  it('assigns unique ids across a full 175-product stock count burst', async () => {
+    const counts: Record<number, number> = {};
+    for (let i = 1; i <= 175; i++) counts[i] = i % 20;
+    const evs = await saveStockCounts(counts);
+    expect(evs).toHaveLength(175);
+    expect(new Set(evs.map((e) => e.id)).size).toBe(175);
+    expect(new Set(evs.map((e) => `${e.date} ${e.time}`)).size).toBe(1);
+  });
 });
 
 describe('voidSale', () => {
@@ -151,6 +166,38 @@ describe('voidSale', () => {
     expect(rows).toHaveLength(1);
     expect(rows[0].event.type).toBe('void');
     if (rows[0].event.type === 'void') expect(rows[0].event.trans_id).toBe('S-ALREADY-SENT');
+  });
+
+  it('queues a void event instead of deleting when the sale is currently in flight', async () => {
+    const ev = await saveSale({ 1: 1 }, 'Cash', products);
+    let resolveRpc!: (res: SubmitResult) => void;
+    const rpc = () =>
+      new Promise<SubmitResult>((resolve) => {
+        resolveRpc = resolve;
+      });
+    const engine = createSyncEngine({ rpc });
+
+    const syncPromise = engine.syncOnce();
+    // Wait a tick for syncOnce to mark the batch in-flight and invoke rpc.
+    await new Promise((r) => setTimeout(r, 5));
+
+    const result = await voidSale(ev.id);
+    expect(result).toBe('queued');
+
+    resolveRpc({
+      accepted: [ev.id],
+      duplicates: [],
+      rejected: [],
+      server_time: '2026-11-03T06:08:12.000+08:00',
+    });
+    await syncPromise;
+
+    const remaining = await db.outbox.toArray();
+    expect(remaining).toHaveLength(1);
+    expect(remaining[0].event.type).toBe('void');
+    if (remaining[0].event.type === 'void') {
+      expect(remaining[0].event.trans_id).toBe(ev.id);
+    }
   });
 });
 
@@ -173,6 +220,34 @@ describe('cancelDayEvent', () => {
       expect(rows[0].event.event_type).toBe('stockout');
       expect(rows[0].event.product_id).toBe(2);
     }
+  });
+
+  it('queues void_day_event instead of deleting when the day event is currently in flight', async () => {
+    const ev = await saveDayEvent('rainy');
+    let resolveRpc!: (res: SubmitResult) => void;
+    const rpc = () =>
+      new Promise<SubmitResult>((resolve) => {
+        resolveRpc = resolve;
+      });
+    const engine = createSyncEngine({ rpc });
+
+    const syncPromise = engine.syncOnce();
+    await new Promise((r) => setTimeout(r, 5));
+
+    const result = await cancelDayEvent('rainy');
+    expect(result).toBe('queued');
+
+    resolveRpc({
+      accepted: [ev.id],
+      duplicates: [],
+      rejected: [],
+      server_time: '2026-11-03T06:08:12.000+08:00',
+    });
+    await syncPromise;
+
+    const remaining = await db.outbox.toArray();
+    expect(remaining).toHaveLength(1);
+    expect(remaining[0].event.type).toBe('void_day_event');
   });
 });
 

@@ -25,24 +25,21 @@ export function useClockCheck(): ClockCheckState {
     };
   }
 
-  // 2) The newest sale is dated before an already-recorded sale — the clock
-  //    may have gone backwards. Compare the newest local sale to the newest
-  //    known sale timestamp.
-  const saleStamps = [
-    ...serverSales.map((s) => `${s.sale_date} ${s.sale_time}`),
-    ...outbox
-      .filter((r) => r.event.type === 'sale')
-      .map((r) => `${r.event.date} ${r.event.time}`),
-  ].sort();
+  // 2) The most recently created pending sale is dated before an earlier
+  //    recorded sale — the clock may have gone backwards.
+  const pendingSales = outbox
+    .filter((r) => r.status === 'pending' && r.event.type === 'sale')
+    .sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0));
 
-  if (saleStamps.length >= 2) {
-    const newestOutbox = outbox
-      .filter((r) => r.event.type === 'sale')
-      .map((r) => `${r.event.date} ${r.event.time}`)
-      .sort()
-      .at(-1);
-    const newestOverall = saleStamps.at(-1);
-    if (newestOutbox && newestOverall && newestOutbox < newestOverall) {
+  const latestPending = pendingSales.at(-1);
+  if (latestPending) {
+    const latestStamp = `${latestPending.event.date} ${latestPending.event.time}`;
+    const earlierStamps = [
+      ...serverSales.map((s) => `${s.sale_date} ${s.sale_time}`),
+      ...pendingSales.slice(0, -1).map((r) => `${r.event.date} ${r.event.time}`),
+    ].sort();
+    const newestEarlier = earlierStamps.at(-1);
+    if (newestEarlier && latestStamp < newestEarlier) {
       return { warning: t.clock.backwards };
     }
   }

@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Product, type ServerSale } from '../lib/db';
+import { manilaDate } from '../lib/time';
 import type { OutboxRow } from '../types/events';
 
 export interface TodaySale extends ServerSale {
@@ -18,9 +19,9 @@ function salePeso(sale: ServerSale, priceOf: Map<number, number | null>): number
   let total = 0;
   for (const item of sale.items) {
     const price = item.unit_price ?? priceOf.get(item.product_id) ?? null;
-    if (price != null) total += price * item.qty;
+    if (price != null && Number.isFinite(price)) total += price * item.qty;
   }
-  return total;
+  return Math.round(total * 100) / 100;
 }
 
 function saleUnits(sale: ServerSale): number {
@@ -28,6 +29,7 @@ function saleUnits(sale: ServerSale): number {
 }
 
 export function useTodaySales(): TodaySalesState {
+  const today = manilaDate();
   const serverSales =
     useLiveQuery(() => db.todaySales.toArray(), [], [] as ServerSale[]) ?? [];
   const outbox =
@@ -36,11 +38,20 @@ export function useTodaySales(): TodaySalesState {
     useLiveQuery(() => db.products.toArray(), [], [] as Product[]) ?? [];
 
   const priceOf = new Map<number, number | null>(products.map((p) => [p.product_id, p.price]));
-  const serverIds = new Set(serverSales.map((s) => s.trans_id));
 
-  // Pending outbox sales not yet reflected on the server.
+  // Only include today's Manila-date sales (todaySales also caches yesterday per RLS window).
+  const todayServerSales = serverSales.filter((s) => s.sale_date === today);
+  const serverIds = new Set(todayServerSales.map((s) => s.trans_id));
+
+  // Pending (not rejected) outbox sales for today that are not yet reflected on the server.
   const pendingSales: TodaySale[] = outbox
-    .filter((r) => r.event.type === 'sale' && !serverIds.has(r.event.id))
+    .filter(
+      (r) =>
+        r.status === 'pending' &&
+        r.event.type === 'sale' &&
+        r.event.date === today &&
+        !serverIds.has(r.event.id),
+    )
     .map((r) => {
       const ev = r.event as Extract<OutboxRow['event'], { type: 'sale' }>;
       return {
@@ -54,12 +65,14 @@ export function useTodaySales(): TodaySalesState {
       };
     });
 
-  // Voids queued locally should hide the matching pending/server sale from totals.
+  // Pending (not rejected) voids queued locally hide the matching sale from totals.
   const voidedLocally = new Set(
-    outbox.filter((r) => r.event.type === 'void').map((r) => (r.event as Extract<OutboxRow['event'], { type: 'void' }>).trans_id),
+    outbox
+      .filter((r) => r.status === 'pending' && r.event.type === 'void')
+      .map((r) => (r.event as Extract<OutboxRow['event'], { type: 'void' }>).trans_id),
   );
 
-  const syncedSales: TodaySale[] = serverSales.map((s) => ({
+  const syncedSales: TodaySale[] = todayServerSales.map((s) => ({
     ...s,
     voided: s.voided || voidedLocally.has(s.trans_id),
     synced: true,
@@ -77,5 +90,5 @@ export function useTodaySales(): TodaySalesState {
     totalUnits += saleUnits(s);
   }
 
-  return { sales, totalPeso, totalUnits };
+  return { sales, totalPeso: Math.round(totalPeso * 100) / 100, totalUnits };
 }

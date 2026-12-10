@@ -53,10 +53,15 @@ export function Settings() {
 
   async function doRefresh() {
     setRefreshing(true);
-    const res = await refresh();
-    setRefreshing(false);
-    if (res.ok) toast(t.settings.refreshedToast);
-    else toast(t.settings.refreshFailed(res.error ?? t.settings.noSignal), 'error');
+    try {
+      const res = await refresh();
+      if (res.ok) toast(t.settings.refreshedToast);
+      else toast(t.settings.refreshFailed(res.error ?? t.settings.noSignal), 'error');
+    } catch (err) {
+      toast(t.settings.refreshFailed(err instanceof Error ? err.message : t.settings.noSignal), 'error');
+    } finally {
+      setRefreshing(false);
+    }
   }
 
   return (

@@ -211,7 +211,11 @@ begin
     jsonb_build_object('id','B-notype','date',t,'time','08:00:00'),
     jsonb_build_object('id','B-count','type','stock_count','date',t,'time','08:00:00','product_id',p,'count',-1),
     jsonb_build_object('id','B-stockprod','type','stockout','date',t,'time','08:00:00','product_id',999999),
-    jsonb_build_object('id','B-void','type','void','date',t,'time','08:00:00','trans_id','S-NOPE')));
+    jsonb_build_object('id','B-void','type','void','date',t,'time','08:00:00','trans_id','S-NOPE'),
+    base || jsonb_build_object('id','B-negprice','items',jsonb_build_array(line || '{"unit_price":-5}')),
+    base || jsonb_build_object('id','B-strprice','items',jsonb_build_array(line || '{"unit_price":"15"}')),
+    base || jsonb_build_object('id','','items',jsonb_build_array(line)),
+    jsonb_build_object('type','void','date',t,'time','08:00:00','trans_id','S-T1-03')));
   perform merkado_test.ok(r -> 'accepted' = '[]' and r -> 'duplicates' = '[]', 'bad values: nothing accepted');
   perform merkado_test.ok(merkado_test.reason(r,'B-qty0') = 'invalid quantity', 'qty 0 → invalid quantity');
   perform merkado_test.ok(merkado_test.reason(r,'B-qtyneg') = 'invalid quantity', 'qty -2 → invalid quantity');
@@ -228,7 +232,11 @@ begin
   perform merkado_test.ok(merkado_test.reason(r,'B-count') = 'invalid count', 'stock count -1 → invalid count');
   perform merkado_test.ok(merkado_test.reason(r,'B-stockprod') = 'unknown product', 'stockout of unknown product → unknown product');
   perform merkado_test.ok(merkado_test.reason(r,'B-void') = 'sale not found', 'void of unknown sale → sale not found');
-  perform merkado_test.ok(jsonb_array_length(r -> 'rejected') = 15, 'bad values: all 15 rejected');
+  perform merkado_test.ok(merkado_test.reason(r,'B-negprice') = 'invalid price', 'negative unit_price → invalid price');
+  perform merkado_test.ok(merkado_test.reason(r,'B-strprice') = 'invalid price', 'string unit_price → invalid price');
+  perform merkado_test.ok(merkado_test.reason(r,'') = 'invalid id', 'empty id → invalid id');
+  perform merkado_test.ok(exists (select 1 from jsonb_array_elements(r -> 'rejected') x where x -> 'id' = 'null'::jsonb and x ->> 'reason' = 'invalid id'), 'missing id → invalid id');
+  perform merkado_test.ok(jsonb_array_length(r -> 'rejected') = 19, 'bad values: all 19 rejected');
 
   perform merkado_test.ok(merkado_test.errcode_of($q$select public.submit_events('{"id":"x"}'::jsonb)$q$) = '22023', 'non-array p_events → 22023');
   perform merkado_test.ok(merkado_test.errcode_of($q$select public.submit_events(null)$q$) = '22023', 'null p_events → 22023');
@@ -241,7 +249,8 @@ commit;
 
 do $$
 begin
-  perform merkado_test.ok(not exists (select 1 from public.sales where trans_id like 'B-%')
+  perform merkado_test.ok(not exists (select 1 from public.sales where trans_id like 'B-%' or trans_id = '')
+                      and not (select voided from public.sales where trans_id = 'S-T1-03')
                       and not exists (select 1 from public.stock_counts where event_id like 'B-%')
                       and not exists (select 1 from public.day_events where event_id like 'B-%' or event_id like 'X-%'),
                           'bad values: nothing saved');

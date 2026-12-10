@@ -49,7 +49,7 @@ export function Ngayon() {
       (sum, i) => sum + (i.unit_price ?? prices.get(i.product_id) ?? 0) * i.qty,
       0,
     );
-    byPayment[s.payment] += saleTotal;
+    byPayment[s.payment] = Math.round((byPayment[s.payment] + saleTotal) * 100) / 100;
   }
 
   function describe(event: AppEvent): string {
@@ -197,10 +197,10 @@ export function Ngayon() {
                         {sale.items.map((i) => `${i.qty}× ${productName(i.product_id)}`).join(', ')}
                       </span>
                       <span className={styles.status}>
-                        {sale.voided ? (
-                          <>{t.ngayon.voided}</>
-                        ) : queued ? (
+                        {queued ? (
                           <>{t.ngayon.voidQueued}</>
+                        ) : sale.voided ? (
+                          <>{t.ngayon.voided}</>
                         ) : sale.synced ? (
                           <>
                             <CloudCheck size={16} aria-hidden /> {t.ngayon.synced}

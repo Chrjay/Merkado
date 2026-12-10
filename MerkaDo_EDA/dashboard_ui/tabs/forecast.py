@@ -5,7 +5,12 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from dashboard_ui.analytics import compute_filtered_forecast
+from dashboard_ui.analytics import (
+    calendar_design,
+    compute_filtered_forecast,
+    holt_winters_fitted_and_future,
+    ridge_calendar_daily,
+)
 from dashboard_ui.components import (
     AMBER, CLAY, PLOT_CONFIG, SURFACE, TEAL, TEAL_900, TEAL_SOFT,
     card_header, chart_ink, insight_banner, style_fig,
@@ -15,8 +20,96 @@ from dashboard_ui.data import PAYDAY_DAYS, DashboardContext
 MODEL_CANDIDATES = ['Naive (last week)', '7-day MA', 'Holt-Winters', 'Linear regression', 'Croston (SBA)', 'TSB', 'Average']
 
 
-def _build_series_timeline(raw_open: pd.DataFrame, restock_df: pd.DataFrame, series_name: str, chosen_model: str):
-    all_dates = pd.Series(sorted(raw_open['Date'].unique()))
+def _croston_sba_fitted(y: np.ndarray, alpha: float = 0.1) -> np.ndarray:
+    n = len(y)
+    if n == 0:
+        return np.zeros(0, dtype=float)
+    fitted = np.zeros(n, dtype=float)
+    nz = np.flatnonzero(y > 0)
+    if len(nz) == 0:
+        return fitted
+    z = float(y[nz[0]])
+    p = float(nz[0] + 1)
+    last = int(nz[0])
+    rate = (1.0 - alpha / 2.0) * (z / max(p, 1.0))
+    for t in range(n):
+        fitted[t] = rate
+        if t > last and y[t] > 0:
+            z = alpha * float(y[t]) + (1.0 - alpha) * z
+            p = alpha * float(t - last) + (1.0 - alpha) * p
+            last = t
+            rate = (1.0 - alpha / 2.0) * (z / max(p, 1.0))
+    return np.clip(fitted, 0.0, None)
+
+
+def _tsb_fitted(y: np.ndarray, alpha: float = 0.1, beta: float = 0.1) -> np.ndarray:
+    n = len(y)
+    if n == 0:
+        return np.zeros(0, dtype=float)
+    fitted = np.zeros(n, dtype=float)
+    nz = np.flatnonzero(y > 0)
+    if len(nz) == 0:
+        return fitted
+    z = float(y[nz[0]])
+    prob = float(len(nz) / max(n, 1))
+    for t in range(n):
+        fitted[t] = prob * z
+        if y[t] > 0:
+            z = alpha * float(y[t]) + (1.0 - alpha) * z
+            prob = beta * 1.0 + (1.0 - beta) * prob
+        else:
+            prob = (1.0 - beta) * prob
+    return np.clip(fitted, 0.0, None)
+
+
+def _fit_model_daily(s: pd.Series, model_name: str, X_all: np.ndarray) -> pd.Series:
+    n = len(s)
+    if n == 0:
+        return pd.Series(dtype=float)
+    y = s.values.astype(float)
+    if model_name == '7-day MA':
+        return s.shift(1).rolling(7, min_periods=1).mean().bfill().fillna(0.0).clip(lower=0.0)
+    if model_name == 'Naive (last week)':
+        return s.shift(7).fillna(s.shift(1)).bfill().fillna(0.0).clip(lower=0.0)
+    if model_name == 'Linear regression':
+        if n >= 7:
+            return pd.Series(ridge_calendar_daily(y, X_all, X_all, alpha=5.0), index=s.index)
+        if n >= 2:
+            idx_x = np.arange(n, dtype=float)
+            coef = np.polyfit(idx_x, y, 1)
+            return pd.Series(np.clip(np.polyval(coef, idx_x), 0.0, None), index=s.index)
+        return s.clip(lower=0.0).copy()
+    if model_name == 'Holt-Winters':
+        hw_fit, _ = holt_winters_fitted_and_future(y, horizon=7)
+        return pd.Series(hw_fit, index=s.index)
+    if model_name == 'Croston (SBA)':
+        return pd.Series(_croston_sba_fitted(y), index=s.index)
+    if model_name == 'TSB':
+        return pd.Series(_tsb_fitted(y), index=s.index)
+    # Average of all 6 base models
+    base_fits = [
+        _fit_model_daily(s, m, X_all).values
+        for m in ('Naive (last week)', '7-day MA', 'Holt-Winters', 'Linear regression', 'Croston (SBA)', 'TSB')
+    ]
+    return pd.Series(np.mean(base_fits, axis=0), index=s.index)
+
+
+def _build_series_timeline(
+    raw_open: pd.DataFrame,
+    restock_df: pd.DataFrame,
+    series_name: str,
+    chosen_model: str,
+    open_dates: pd.DatetimeIndex | None = None,
+):
+    if open_dates is not None and len(open_dates):
+        all_dates = pd.DatetimeIndex(sorted(pd.to_datetime(open_dates).unique()))
+    elif raw_open is not None and len(raw_open):
+        all_dates = pd.DatetimeIndex(sorted(raw_open['Date'].unique()))
+    else:
+        empty_idx = pd.DatetimeIndex([])
+        empty_s = pd.Series(dtype=float, index=empty_idx)
+        return empty_idx, empty_s, empty_s, empty_idx, np.zeros(0), np.zeros(0), np.zeros(0), 0.0, 0.0, 0.0, 'Units', False
+
     is_php = series_name == 'TOTAL (PHP)'
     unit_lbl = 'PHP (₱)' if is_php else 'Units'
     if is_php and 'Sales' in raw_open.columns:
@@ -27,25 +120,8 @@ def _build_series_timeline(raw_open: pd.DataFrame, restock_df: pd.DataFrame, ser
         sub_raw = raw_open[raw_open['Product'] == series_name]
         day_s = sub_raw.groupby('Date')['Base_Qty'].sum().reindex(all_dates, fill_value=0.0)
     s = day_s.astype(float)
-
-    if chosen_model == '7-day MA':
-        fitted = s.shift(1).rolling(7, min_periods=1).mean().bfill().fillna(0.0)
-    elif chosen_model == 'Naive (last week)':
-        fitted = s.shift(7).fillna(s.shift(1)).bfill().fillna(0.0)
-    elif chosen_model == 'Linear regression' and len(s) >= 2:
-        idx_x = np.arange(len(s), dtype=float)
-        coef = np.polyfit(idx_x, s.values, 1)
-        fitted = pd.Series(np.clip(np.polyval(coef, idx_x), 0.0, None), index=s.index)
-    elif chosen_model in ('Croston (SBA)', 'TSB'):
-        scale = 0.95 if 'SBA' in chosen_model else 1.0
-        fitted = s.shift(1).ewm(alpha=0.2, adjust=False).mean().bfill().fillna(0.0) * scale
-    elif chosen_model == 'Holt-Winters':
-        base_ewm = s.shift(1).ewm(alpha=0.3, adjust=False).mean().bfill().fillna(0.0)
-        dow_s = s.groupby(s.index.dayofweek).transform('mean')
-        mean_s = float(s.mean()) if float(s.mean()) > 0 else 1.0
-        fitted = np.clip(base_ewm * (dow_s / mean_s), 0.0, None)
-    else:
-        fitted = s.shift(1).expanding(min_periods=1).mean().bfill().fillna(0.0)
+    X_all = calendar_design(all_dates)
+    fitted = _fit_model_daily(s, chosen_model, X_all)
 
     rs_match = restock_df[restock_df['Series'] == series_name]
     if len(rs_match):
@@ -59,12 +135,26 @@ def _build_series_timeline(raw_open: pd.DataFrame, restock_df: pd.DataFrame, ser
         lo_7, hi_7 = max(0.0, fc_7 * 0.75), fc_7 * 1.25
 
     fut_dates = pd.date_range(all_dates.max() + pd.Timedelta(days=1), periods=7, freq='D')
-    if chosen_model in ('Holt-Winters', 'Naive (last week)') and float(s.mean()) > 0:
+    X_fut = calendar_design(fut_dates)
+    raw_w = np.ones(7, dtype=float)
+    if chosen_model == 'Linear regression' and len(s) >= 7:
+        cand = ridge_calendar_daily(s.values, X_all, X_fut, alpha=5.0)
+        if float(cand.sum()) > 1e-6:
+            raw_w = np.maximum(cand, 0.01)
+    elif chosen_model == 'Holt-Winters' and len(s) >= 14:
+        _, cand = holt_winters_fitted_and_future(s.values, horizon=7)
+        if float(cand.sum()) > 1e-6:
+            raw_w = np.maximum(cand, 0.01)
+    elif chosen_model == 'Naive (last week)' and float(s.mean()) > 0:
         dow_means = s.groupby(s.index.dayofweek).mean()
         raw_w = np.array([max(float(dow_means.get(d.dayofweek, s.mean())), 0.01) for d in fut_dates])
-        weights = raw_w / raw_w.mean()
-    else:
-        weights = np.ones(7, dtype=float)
+    elif chosen_model == 'Average' and len(s) >= 7:
+        cand_lin = ridge_calendar_daily(s.values, X_all, X_fut, alpha=5.0)
+        _, cand_hw = holt_winters_fitted_and_future(s.values, horizon=7)
+        cand = 0.5 * cand_lin + 0.5 * cand_hw
+        if float(cand.sum()) > 1e-6:
+            raw_w = np.maximum(cand, 0.01)
+    weights = raw_w / max(float(raw_w.mean()), 1e-9)
 
     fc_daily = (fc_7 / 7.0) * weights
     lo_daily = np.clip((lo_7 / 7.0) * weights, 0.0, None)
@@ -88,13 +178,17 @@ def render(ctx: DashboardContext) -> None:
     tl = ctx.tl
     is_filtered = ctx.active_filters > 0 and ctx.open_df is not None
     if is_filtered:
-        fc7_df, fc7_sd_df, restock_df, sens_df = compute_filtered_forecast(ctx.open_df, base_restock=ctx.restock_df)
+        fc7_df, fc7_sd_df, restock_df, sens_df = compute_filtered_forecast(
+            ctx.open_df, base_restock=ctx.restock_df, open_dates=ctx.open_dates
+        )
         tune_df = None
         hist_src = ctx.open_df
+        tl_open_dates = ctx.open_dates
     else:
         fc7_df, fc7_sd_df, restock_df = ctx.fc7_df, ctx.fc7_sd_df, ctx.restock_df
         tune_df, sens_df = ctx.tune_df, ctx.sens_df
         hist_src = ctx.raw_df
+        tl_open_dates = None
 
     if fc7_df is None or fc7_df.empty or restock_df is None or restock_df.empty:
         st.info('Walang sapat na data para sa napiling filter.' if (is_filtered and tl) else 'Forecast outputs not found for the active selection.')
@@ -110,17 +204,20 @@ def render(ctx: DashboardContext) -> None:
     if is_filtered:
         fc_pills.insert(0, 'Base sa filter' if tl else 'Live filtered view')
     if has_backtest:
-        tot_summary = (
-            f'Store-wide winner: <b>{escape(str(tot_row.iloc[0]["Chosen"]))}</b> (MASE {tot_row.iloc[0]["MASE"]}); '
-            if len(tot_row)
-            else ''
-        )
+        if len(tot_row):
+            tot_mase = tot_row.iloc[0]['MASE']
+            mase_str = f' (MASE {tot_mase:.2f})' if pd.notna(tot_mase) else ''
+            tot_summary = f'Store-wide winner: <b>{escape(str(tot_row.iloc[0]["Chosen"]))}</b>{mase_str}; '
+        else:
+            tot_summary = ''
         fc_headline = (
             f'{tot_summary}<b>{mase_ok} of {len(fc7)}</b> series achieve <b>MASE &lt; 1.0</b> across rolling backtests, '
             f'with <b>{tot_sug:,} units</b> recommended across top SKUs next week.'
         )
     else:
-        n_sel_days = int(hist_src['Date'].nunique()) if (hist_src is not None and len(hist_src)) else 0
+        n_sel_days = len(tl_open_dates) if (tl_open_dates is not None and len(tl_open_dates)) else (
+            int(hist_src['Date'].nunique()) if (hist_src is not None and len(hist_src)) else 0
+        )
         fc_headline = (
             f'Short filter window (<b>{n_sel_days} open days</b> — needs ≥14 days for rolling MAE backtest); '
             f'showing <b>7-day rate projections</b> with <b>{tot_sug:,} units</b> suggested across top SKUs.'
@@ -149,16 +246,19 @@ def render(ctx: DashboardContext) -> None:
                         sd_row = sd_match.iloc[0]
                         sd_lookup = {m: float(sd_row[m]) for m in model_cols if m in sd_match.columns}
 
-                win_mae = float(row[row['Chosen']]) if row['Chosen'] in fc7.columns else 0.0
-                win_sd = float(row['MAE_SD']) if 'MAE_SD' in fc7.columns else sd_lookup.get(str(row['Chosen']), 0.0)
+                win_mae = float(row[row['Chosen']]) if (row['Chosen'] in fc7.columns and pd.notna(row[row['Chosen']])) else 0.0
+                raw_sd = row['MAE_SD'] if 'MAE_SD' in fc7.columns else sd_lookup.get(str(row['Chosen']), 0.0)
+                win_sd = float(raw_sd) if pd.notna(raw_sd) else 0.0
                 mae_chip = f'<span class="chip-tag">MAE {win_mae:.1f} ± {win_sd:.1f}</span>' if win_sd > 0 else f'<span class="chip-tag">MAE {win_mae:.1f}</span>'
+                mase_chip = f'<span class="chip-tag">MASE {float(row["MASE"]):.2f}</span>' if ('MASE' in fc7.columns and pd.notna(row['MASE'])) else ''
+                bias_chip = f'<span class="chip-tag">Bias {float(row["Bias"]):+.1f}</span>' if ('Bias' in fc7.columns and pd.notna(row['Bias'])) else ''
 
                 st.markdown(
                     f'<div class="bundle-meta" style="margin: 6px 0 12px 0;">'
                     f'<span class="chip-tag teal">Winner: {escape(str(row["Chosen"]))}</span>'
                     f'{mae_chip}'
-                    f'<span class="chip-tag">MASE {row["MASE"]}</span>'
-                    f'<span class="chip-tag">Bias {row["Bias"]:+.1f}</span>'
+                    f'{mase_chip}'
+                    f'{bias_chip}'
                     f'<span class="chip-tag">{escape(str(row["Demand type"]))}</span>'
                     f'</div>',
                     unsafe_allow_html=True,
@@ -231,124 +331,134 @@ def render(ctx: DashboardContext) -> None:
                 'Bar = point forecast · Dot = 80% low (slow week) · Diamond = suggested stock (low–high range)',
             )
             skus_rs = restock_df[~restock_df['Series'].str.startswith('TOTAL')].copy()
-            lo_vals, hi_vals = [], []
-            for rng_str in skus_rs['80% range']:
-                parts = str(rng_str).split(' to ')
-                lo_vals.append(float(parts[0]))
-                hi_vals.append(float(parts[1]))
-            skus_rs['lo'], skus_rs['hi'] = lo_vals, hi_vals
-            skus_rs = skus_rs.sort_values('Suggested stock (units)')
+            if skus_rs.empty:
+                st.info('No individual SKU forecasts available for the active filters.')
+            else:
+                lo_vals, hi_vals = [], []
+                for rng_str, fc_v in zip(skus_rs['80% range'], skus_rs['Forecast next 7 days']):
+                    parts = str(rng_str).split(' to ')
+                    if len(parts) == 2:
+                        lo_vals.append(float(parts[0]))
+                        hi_vals.append(float(parts[1]))
+                    else:
+                        lo_vals.append(max(0.0, float(fc_v) * 0.75))
+                        hi_vals.append(float(fc_v) * 1.25)
+                skus_rs['lo'], skus_rs['hi'] = lo_vals, hi_vals
+                skus_rs = skus_rs.sort_values('Suggested stock (units)')
 
-            fig_rs = go.Figure()
-            fig_rs.add_trace(go.Bar(
-                y=skus_rs['Series'], x=skus_rs['Forecast next 7 days'],
-                orientation='h', name='Point Forecast',
-                marker=dict(color=TEAL_SOFT, cornerradius=5),
-                error_x=dict(
-                    type='data', symmetric=False,
-                    array=(skus_rs['hi'] - skus_rs['Forecast next 7 days']).clip(lower=0),
-                    arrayminus=(skus_rs['Forecast next 7 days'] - skus_rs['lo']).clip(lower=0),
-                    color=TEAL_900, thickness=2, width=4,
-                ),
-                hovertemplate='%{y}<br>Forecast: %{x:.1f} units<extra></extra>',
-            ))
-            fig_rs.add_trace(go.Scatter(
-                y=skus_rs['Series'], x=skus_rs['lo'],
-                mode='markers', name='80% Low (Slow Week)',
-                marker=dict(color=TEAL_900, size=7, symbol='circle', line=dict(color=SURFACE, width=1.2)),
-                hovertemplate='%{y}<br>80% low (slow week): %{x:.0f} units<extra></extra>',
-            ))
-            fig_rs.add_trace(go.Scatter(
-                y=skus_rs['Series'], x=skus_rs['Suggested stock (units)'],
-                mode='markers+text', name='Suggested Stock',
-                marker=dict(color=CLAY, size=9, symbol='diamond'),
-                text=[f'  {int(sug)}  ({lo:.0f}–{hi:.0f})' for sug, lo, hi in zip(skus_rs['Suggested stock (units)'], skus_rs['lo'], skus_rs['hi'])],
-                textposition='middle right', cliponaxis=False,
-                textfont=dict(color=chart_ink(), size=11, family='Inter'),
-                customdata=np.column_stack([skus_rs['lo'], skus_rs['hi']]),
-                hovertemplate='%{y}<br>Suggested stock: %{x} units<br>80% range: %{customdata[0]:.0f} to %{customdata[1]:.0f} units<extra></extra>',
-            ))
-            max_sug = float(skus_rs['Suggested stock (units)'].max()) if len(skus_rs) else 10.0
-            style_fig(fig_rs, height=max(395, len(skus_rs) * 26 + 90), top=36, right=84)
-            fig_rs.update_layout(
-                xaxis=dict(title='Units (next 7 days)', range=[0, max(10.0, max_sug) * 1.28]),
-                yaxis=dict(showgrid=False),
-                legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1.0, font=dict(size=11)),
-            )
-            st.plotly_chart(fig_rs, width='stretch', config=PLOT_CONFIG)
+                fig_rs = go.Figure()
+                fig_rs.add_trace(go.Bar(
+                    y=skus_rs['Series'], x=skus_rs['Forecast next 7 days'],
+                    orientation='h', name='Point Forecast',
+                    marker=dict(color=TEAL_SOFT, cornerradius=5),
+                    error_x=dict(
+                        type='data', symmetric=False,
+                        array=(skus_rs['hi'] - skus_rs['Forecast next 7 days']).clip(lower=0),
+                        arrayminus=(skus_rs['Forecast next 7 days'] - skus_rs['lo']).clip(lower=0),
+                        color=TEAL_900, thickness=2, width=4,
+                    ),
+                    hovertemplate='%{y}<br>Forecast: %{x:.1f} units<extra></extra>',
+                ))
+                fig_rs.add_trace(go.Scatter(
+                    y=skus_rs['Series'], x=skus_rs['lo'],
+                    mode='markers', name='80% Low (Slow Week)',
+                    marker=dict(color=TEAL_900, size=7, symbol='circle', line=dict(color=SURFACE, width=1.2)),
+                    hovertemplate='%{y}<br>80% low (slow week): %{x:.0f} units<extra></extra>',
+                ))
+                fig_rs.add_trace(go.Scatter(
+                    y=skus_rs['Series'], x=skus_rs['Suggested stock (units)'],
+                    mode='markers+text', name='Suggested Stock',
+                    marker=dict(color=CLAY, size=9, symbol='diamond'),
+                    text=[f'  {int(sug)}  ({lo:.0f}–{hi:.0f})' for sug, lo, hi in zip(skus_rs['Suggested stock (units)'], skus_rs['lo'], skus_rs['hi'])],
+                    textposition='middle right', cliponaxis=False,
+                    textfont=dict(color=chart_ink(), size=11, family='Inter'),
+                    customdata=np.column_stack([skus_rs['lo'], skus_rs['hi']]),
+                    hovertemplate='%{y}<br>Suggested stock: %{x} units<br>80% range: %{customdata[0]:.0f} to %{customdata[1]:.0f} units<extra></extra>',
+                ))
+                max_sug = float(skus_rs['Suggested stock (units)'].max()) if len(skus_rs) else 10.0
+                style_fig(fig_rs, height=max(395, len(skus_rs) * 26 + 90), top=36, right=84)
+                fig_rs.update_layout(
+                    xaxis=dict(title='Units (next 7 days)', range=[0, max(10.0, max_sug) * 1.28]),
+                    yaxis=dict(showgrid=False),
+                    legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1.0, font=dict(size=11)),
+                )
+                st.plotly_chart(fig_rs, width='stretch', config=PLOT_CONFIG)
 
     if hist_src is not None and len(hist_src):
         raw_open = hist_src[hist_src['Store_Open'] != 0].copy() if 'Store_Open' in hist_src.columns else hist_src.copy()
-        chosen_model = str(row['Chosen'])
-        all_d, act_s, fit_s, fut_d, fc_d, lo_d, hi_d, fc_7, lo_7, hi_7, unit_lbl, is_php = _build_series_timeline(
-            raw_open, restock_df, chosen_series, chosen_model
-        )
-
-        with st.container(border=True):
-            card_header(
-                f'Aktwal na Benta vs. {chosen_model} at 7-Day Forecast · {chosen_series}'
-                if tl
-                else f'Actual History vs. {chosen_model} & Next-7-Day Forecast · {chosen_series}',
-                'Shows how well the winning model tracks daily demand over 2 months and highlights peak spike days',
-            )
-            hist_total = float(act_s.sum())
-            active_days, n_days_hist = int((act_s > 0).sum()), len(act_s)
-            resid = act_s - fit_s
-            spikes = resid[resid > 0].nlargest(3)
-            peak_idx = act_s.idxmax()
-            peak_val = float(act_s.loc[peak_idx]) if len(act_s) else 0.0
-            peak_tag = ' (Payday)' if peak_idx.day in PAYDAY_DAYS else ''
-            val_fmt = (lambda v: f'₱{v:,.0f}') if is_php else (lambda v: f'{v:,.0f} units')
-
-            st.markdown(
-                f'<div class="bundle-meta" style="margin: 2px 0 10px 0;">'
-                f'<span class="chip-tag teal">History Total: {val_fmt(hist_total)}</span>'
-                f'<span class="chip-tag">Active Sale Days: {active_days} / {n_days_hist}d</span>'
-                f'<span class="chip-tag">Next 7d: {fc_7:,.1f} ({lo_7:,.0f}–{hi_7:,.0f} 80% range)</span>'
-                f'<span class="chip-tag">Peak Day: {peak_idx.strftime("%b %d")} · {val_fmt(peak_val)}{peak_tag}</span>'
-                f'</div>',
-                unsafe_allow_html=True,
+        if len(raw_open):
+            chosen_model = str(row['Chosen'])
+            all_d, act_s, fit_s, fut_d, fc_d, lo_d, hi_d, fc_7, lo_7, hi_7, unit_lbl, is_php = _build_series_timeline(
+                raw_open, restock_df, chosen_series, chosen_model, open_dates=tl_open_dates
             )
 
-            fig_tl = go.Figure()
-            fig_tl.add_trace(go.Scatter(
-                x=act_s.index, y=act_s.values, mode='lines+markers', name='Actual Daily',
-                line=dict(color='#94a3b8', width=1.6), marker=dict(size=4.5, color='#64748b'),
-                hovertemplate='%{x|%b %d (%a)}<br>Actual: %{y:,.1f}<extra></extra>',
-            ))
-            fig_tl.add_trace(go.Scatter(
-                x=fit_s.index, y=fit_s.values, mode='lines', name=f'{chosen_model} Fit',
-                line=dict(color=TEAL, width=2.4),
-                hovertemplate='%{x|%b %d}<br>Model fit: %{y:,.1f}<extra></extra>',
-            ))
-            if len(spikes):
-                sp_tags = ['Payday window' if d.day in PAYDAY_DAYS else 'Demand surge' for d in spikes.index]
-                fig_tl.add_trace(go.Scatter(
-                    x=spikes.index, y=act_s.loc[spikes.index].values, mode='markers', name='Peak / Spike Error',
-                    marker=dict(color=CLAY, size=9, symbol='diamond', line=dict(color=SURFACE, width=1.2)),
-                    customdata=np.column_stack([spikes.values, sp_tags]),
-                    hovertemplate='%{x|%b %d (%a)} · %{customdata[1]}<br>Actual: %{y:,.1f} (+%{customdata[0]:,.1f} above fit)<extra></extra>',
-                ))
-            fig_tl.add_trace(go.Scatter(x=fut_d, y=hi_d, mode='lines', line=dict(width=0), showlegend=False, hoverinfo='skip'))
-            fig_tl.add_trace(go.Scatter(
-                x=fut_d, y=lo_d, mode='lines', line=dict(width=0),
-                fill='tonexty', fillcolor='rgba(217, 119, 6, 0.18)', name='80% Interval',
-                customdata=np.column_stack([lo_d, hi_d]),
-                hovertemplate='%{x|%b %d (%a)}<br>80% range: %{customdata[0]:.1f} – %{customdata[1]:.1f} / day<extra></extra>',
-            ))
-            fig_tl.add_trace(go.Scatter(
-                x=fut_d, y=fc_d, mode='lines+markers', name='Next 7d Forecast',
-                line=dict(color=AMBER, width=2.6, dash='dash'), marker=dict(size=6, color=AMBER),
-                hovertemplate=f'%{{x|%b %d (%a)}}<br>Forecast: %{{y:,.1f}} / day (7d total: {fc_7:,.1f})<extra></extra>',
-            ))
-            cut_x = all_d.max().strftime('%Y-%m-%d')
-            fig_tl.add_shape(type='line', x0=cut_x, x1=cut_x, y0=0, y1=1, yref='paper', line=dict(color='#a8a29e', width=1.3, dash='dot'))
-            style_fig(fig_tl, height=310, top=36, bottom=18)
-            fig_tl.update_layout(
-                yaxis_title=f'{unit_lbl} / day',
-                legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1.0, font=dict(size=11)),
-            )
-            st.plotly_chart(fig_tl, width='stretch', config=PLOT_CONFIG)
+            if len(act_s):
+                with st.container(border=True):
+                    n_days_hist = len(act_s)
+                    card_header(
+                        f'Aktwal na Benta vs. {chosen_model} at 7-Day Forecast · {chosen_series}'
+                        if tl
+                        else f'Actual History vs. {chosen_model} & Next-7-Day Forecast · {chosen_series}',
+                        f'Tracks daily demand across {n_days_hist} open days and highlights peak spike days',
+                    )
+                    hist_total = float(act_s.sum())
+                    active_days = int((act_s > 0).sum())
+                    resid = act_s - fit_s
+                    spikes = resid[resid > 0].nlargest(3)
+                    peak_idx = act_s.idxmax()
+                    peak_val = float(act_s.loc[peak_idx])
+                    peak_tag = ' (Payday)' if peak_idx.day in PAYDAY_DAYS else ''
+                    val_fmt = (lambda v: f'₱{v:,.0f}') if is_php else (lambda v: f'{v:,.0f} units')
+
+                    st.markdown(
+                        f'<div class="bundle-meta" style="margin: 2px 0 10px 0;">'
+                        f'<span class="chip-tag teal">History Total: {val_fmt(hist_total)}</span>'
+                        f'<span class="chip-tag">Active Sale Days: {active_days} / {n_days_hist}d</span>'
+                        f'<span class="chip-tag">Next 7d: {fc_7:,.1f} ({lo_7:,.0f}–{hi_7:,.0f} 80% range)</span>'
+                        f'<span class="chip-tag">Peak Day: {peak_idx.strftime("%b %d")} · {val_fmt(peak_val)}{peak_tag}</span>'
+                        f'</div>',
+                        unsafe_allow_html=True,
+                    )
+
+                    fig_tl = go.Figure()
+                    fig_tl.add_trace(go.Scatter(
+                        x=act_s.index, y=act_s.values, mode='lines+markers', name='Actual Daily',
+                        line=dict(color='#94a3b8', width=1.6), marker=dict(size=4.5, color='#64748b'),
+                        hovertemplate='%{x|%b %d (%a)}<br>Actual: %{y:,.1f}<extra></extra>',
+                    ))
+                    fig_tl.add_trace(go.Scatter(
+                        x=fit_s.index, y=fit_s.values, mode='lines', name=f'{chosen_model} Fit',
+                        line=dict(color=TEAL, width=2.4),
+                        hovertemplate='%{x|%b %d}<br>Model fit: %{y:,.1f}<extra></extra>',
+                    ))
+                    if len(spikes):
+                        sp_tags = ['Payday window' if d.day in PAYDAY_DAYS else 'Demand surge' for d in spikes.index]
+                        fig_tl.add_trace(go.Scatter(
+                            x=spikes.index, y=act_s.loc[spikes.index].values, mode='markers', name='Peak / Spike Error',
+                            marker=dict(color=CLAY, size=9, symbol='diamond', line=dict(color=SURFACE, width=1.2)),
+                            customdata=np.column_stack([spikes.values, sp_tags]),
+                            hovertemplate='%{x|%b %d (%a)} · %{customdata[1]}<br>Actual: %{y:,.1f} (+%{customdata[0]:,.1f} above fit)<extra></extra>',
+                        ))
+                    fig_tl.add_trace(go.Scatter(x=fut_d, y=hi_d, mode='lines', line=dict(width=0), showlegend=False, hoverinfo='skip'))
+                    fig_tl.add_trace(go.Scatter(
+                        x=fut_d, y=lo_d, mode='lines', line=dict(width=0),
+                        fill='tonexty', fillcolor='rgba(217, 119, 6, 0.18)', name='80% Interval',
+                        customdata=np.column_stack([lo_d, hi_d]),
+                        hovertemplate='%{x|%b %d (%a)}<br>80% range: %{customdata[0]:.1f} – %{customdata[1]:.1f} / day<extra></extra>',
+                    ))
+                    fig_tl.add_trace(go.Scatter(
+                        x=fut_d, y=fc_d, mode='lines+markers', name='Next 7d Forecast',
+                        line=dict(color=AMBER, width=2.6, dash='dash'), marker=dict(size=6, color=AMBER),
+                        hovertemplate=f'%{{x|%b %d (%a)}}<br>Forecast: %{{y:,.1f}} / day (7d total: {fc_7:,.1f})<extra></extra>',
+                    ))
+                    cut_x = all_d.max().strftime('%Y-%m-%d')
+                    fig_tl.add_shape(type='line', x0=cut_x, x1=cut_x, y0=0, y1=1, yref='paper', line=dict(color='#a8a29e', width=1.3, dash='dot'))
+                    style_fig(fig_tl, height=310, top=36, bottom=18)
+                    fig_tl.update_layout(
+                        yaxis_title=f'{unit_lbl} / day',
+                        legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1.0, font=dict(size=11)),
+                    )
+                    st.plotly_chart(fig_tl, width='stretch', config=PLOT_CONFIG)
 
     with st.container(border=True):
         card_header(
@@ -365,10 +475,12 @@ def render(ctx: DashboardContext) -> None:
             tier_opts = ['70% (Lean)', '80% (Standard)', '90% (High)', '95% (Max Buffer)']
             avail_tiers = [t for t in tier_opts if t in sens_df['Service_Level'].values]
             if avail_tiers:
+                default_tier = '80% (Standard)' if '80% (Standard)' in avail_tiers else avail_tiers[0]
                 active_tier = st.segmented_control(
                     'Service-Level Buffer', avail_tiers,
-                    default='80% (Standard)' if '80% (Standard)' in avail_tiers else avail_tiers[0],
-                )
+                    default=default_tier,
+                    key=f'fc_tier_{ctx.selected_run}',
+                ) or default_tier
                 t_sub = sens_df[sens_df['Service_Level'] == active_tier].set_index('Series')
                 plan_df['Suggested stock (units)'] = [
                     int(t_sub.loc[s, 'Suggested_Stock']) if s in t_sub.index else int(orig)
@@ -471,27 +583,30 @@ def render(ctx: DashboardContext) -> None:
             if sens_df is not None and not sens_df.empty:
                 with v_tabs[v_idx]:
                     sk_sens = sens_df[~sens_df['Series'].str.startswith('TOTAL')].copy()
-                    tier_agg = (
-                        sk_sens.groupby('Service_Level', sort=False)
-                        .agg(Total_Suggested=('Suggested_Stock', 'sum'), Total_To_Order=('To_Order', 'sum'))
-                        .reset_index()
-                    )
-                    fig_sens = go.Figure()
-                    fig_sens.add_trace(go.Bar(
-                        x=tier_agg['Service_Level'], y=tier_agg['Total_Suggested'], name='Target Shelf Stock (units)',
-                        marker=dict(color=TEAL_SOFT, cornerradius=6),
-                        text=[f'{int(v):,}' for v in tier_agg['Total_Suggested']], textposition='outside', cliponaxis=False,
-                    ))
-                    fig_sens.add_trace(go.Bar(
-                        x=tier_agg['Service_Level'], y=tier_agg['Total_To_Order'], name='Net Purchase Order (units)',
-                        marker=dict(color=TEAL, cornerradius=6),
-                        text=[f'{int(v):,}' for v in tier_agg['Total_To_Order']], textposition='outside', cliponaxis=False,
-                    ))
-                    max_bar = float(tier_agg['Total_Suggested'].max()) if len(tier_agg) else 100.0
-                    style_fig(fig_sens, height=270, top=36, bottom=16)
-                    fig_sens.update_layout(
-                        barmode='group',
-                        yaxis=dict(title='Total Units Across Tracked SKUs', range=[0, max(20.0, max_bar) * 1.2]),
-                        legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1.0),
-                    )
-                    st.plotly_chart(fig_sens, width='stretch', config=PLOT_CONFIG)
+                    if sk_sens.empty:
+                        st.info('No individual SKU sensitivity rows available for the active filters.')
+                    else:
+                        tier_agg = (
+                            sk_sens.groupby('Service_Level', sort=False)
+                            .agg(Total_Suggested=('Suggested_Stock', 'sum'), Total_To_Order=('To_Order', 'sum'))
+                            .reset_index()
+                        )
+                        fig_sens = go.Figure()
+                        fig_sens.add_trace(go.Bar(
+                            x=tier_agg['Service_Level'], y=tier_agg['Total_Suggested'], name='Target Shelf Stock (units)',
+                            marker=dict(color=TEAL_SOFT, cornerradius=6),
+                            text=[f'{int(v):,}' for v in tier_agg['Total_Suggested']], textposition='outside', cliponaxis=False,
+                        ))
+                        fig_sens.add_trace(go.Bar(
+                            x=tier_agg['Service_Level'], y=tier_agg['Total_To_Order'], name='Net Purchase Order (units)',
+                            marker=dict(color=TEAL, cornerradius=6),
+                            text=[f'{int(v):,}' for v in tier_agg['Total_To_Order']], textposition='outside', cliponaxis=False,
+                        ))
+                        max_bar = float(tier_agg['Total_Suggested'].max()) if len(tier_agg) else 100.0
+                        style_fig(fig_sens, height=270, top=36, bottom=16)
+                        fig_sens.update_layout(
+                            barmode='group',
+                            yaxis=dict(title='Total Units Across Tracked SKUs', range=[0, max(20.0, max_bar) * 1.2]),
+                            legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1.0),
+                        )
+                        st.plotly_chart(fig_sens, width='stretch', config=PLOT_CONFIG)

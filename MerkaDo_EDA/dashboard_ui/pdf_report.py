@@ -75,18 +75,20 @@ def _render_pdf_cached(
 
     # Header logo + title
     _draw_box(ax, left, 0.908, 0.044, 0.032, TEAL, TEAL, lw=0, pad=0.007)
-    ax.text(left + 0.022, 0.924, 'M', color=WHITE, fontsize=13, fontweight='bold', ha='center', va='center', family='DejaVu Sans')
+    ax.text(left + 0.022, 0.924, 'M', color=WHITE, fontsize=13, fontweight='bold', ha='center', va='center', family='DejaVu Sans', parse_math=False)
 
-    ax.text(left + 0.058, 0.933, title, color=INK, fontsize=16, fontweight='bold', ha='left', va='center', family='DejaVu Sans')
-    sub_parts = [dataset_label, f'Generated {today_str}']
+    title_safe = _trunc(str(title), width=38, max_lines=1)
+    ax.text(left + 0.058, 0.933, title_safe, color=INK, fontsize=15.5, fontweight='bold', ha='left', va='center', family='DejaVu Sans', parse_math=False)
+    sub_parts = [str(dataset_label), f'Generated {today_str}']
     if stats_line:
-        sub_parts.append(stats_line)
-    ax.text(left + 0.058, 0.910, '  ·  '.join(sub_parts), color=MUTED, fontsize=8.3, ha='left', va='center', family='DejaVu Sans')
+        sub_parts.append(str(stats_line))
+    sub_line = _trunc('  ·  '.join(sub_parts), width=86, max_lines=1)
+    ax.text(left + 0.058, 0.910, sub_line, color=MUTED, fontsize=8.0, ha='left', va='center', family='DejaVu Sans', parse_math=False)
 
     # Top-right Action Sheet pill
     pill_w = 0.19
     _draw_box(ax, right - pill_w, 0.916, pill_w, 0.024, TEAL_BG, TEAL_BORDER, lw=0.8, pad=0.010)
-    ax.text(right - pill_w / 2, 0.928, 'MerkaDo Action Sheet', color=TEAL_900, fontsize=8.0, fontweight='bold', ha='center', va='center', family='DejaVu Sans')
+    ax.text(right - pill_w / 2, 0.928, 'MerkaDo Action Sheet', color=TEAL_900, fontsize=8.0, fontweight='bold', ha='center', va='center', family='DejaVu Sans', parse_math=False)
 
     # Header divider
     ax.plot([left, right], [0.892, 0.892], color=BORDER, linewidth=1.0)
@@ -100,12 +102,12 @@ def _render_pdf_cached(
     kpi_units = ['SKUs', 'pairs', 'SKUs']
     gap = 0.014
     cell_w = (full_w - 2 * gap) / 3
-    for i, ((_, items), lbl, unit) in enumerate(zip(sections, kpi_labels, kpi_units)):
+    for i, ((_, items), lbl, unit) in enumerate(zip(sections[:3], kpi_labels, kpi_units)):
         cx = left + i * (cell_w + gap)
         fc = TEAL_BG if i == 0 else CARD_BG
         ec = TEAL_BORDER if i == 0 else BORDER
         _draw_box(ax, cx, 0.824, cell_w, 0.054, fc, ec, lw=0.8, pad=0.009)
-        ax.text(cx + 0.014, 0.863, lbl, color=MUTED, fontsize=6.8, fontweight='bold', ha='left', va='center', family='DejaVu Sans')
+        ax.text(cx + 0.014, 0.863, lbl, color=MUTED, fontsize=6.8, fontweight='bold', ha='left', va='center', family='DejaVu Sans', parse_math=False)
         ax.text(
             cx + 0.014,
             0.840,
@@ -116,6 +118,7 @@ def _render_pdf_cached(
             ha='left',
             va='center',
             family='DejaVu Sans',
+            parse_math=False,
         )
 
     # Render the 3 sections vertically, each with a 2-column card grid
@@ -124,17 +127,20 @@ def _render_pdf_cached(
     card_w = (full_w - col_gap) / 2
     row_gap = 0.010
     card_heights = [0.068, 0.066, 0.056]
+    max_items_per_sec = [6, 4, 6]
 
-    for sec_idx, (sec_title, items) in enumerate(sections):
+    for sec_idx, (sec_title, raw_items) in enumerate(sections[:3]):
+        cap = max_items_per_sec[sec_idx] if sec_idx < len(max_items_per_sec) else 6
+        items = raw_items[:cap]
         # Section heading bar
         _draw_box(ax, left, y_cursor - 0.024, full_w, 0.024, TEAL_BG, TEAL_BORDER, lw=0.6, pad=0.006)
-        ax.text(left + 0.012, y_cursor - 0.012, sec_title.upper(), color=TEAL_900, fontsize=8.4, fontweight='bold', ha='left', va='center', family='DejaVu Sans')
+        ax.text(left + 0.012, y_cursor - 0.012, str(sec_title).upper(), color=TEAL_900, fontsize=8.4, fontweight='bold', ha='left', va='center', family='DejaVu Sans', parse_math=False)
         y_cursor -= 0.034
 
         card_h = card_heights[sec_idx] if sec_idx < len(card_heights) else 0.060
         if not items:
             _draw_box(ax, left, y_cursor - 0.036, full_w, 0.036, CARD_BG, BORDER, lw=0.7, pad=0.008)
-            ax.text(left + 0.014, y_cursor - 0.018, 'Walang nakitang item.' if tl else 'No items for this section.', color=MUTED, fontsize=8.5, ha='left', va='center', family='DejaVu Sans')
+            ax.text(left + 0.014, y_cursor - 0.018, 'Walang nakitang item.' if tl else 'No items for this section.', color=MUTED, fontsize=8.5, ha='left', va='center', family='DejaVu Sans', parse_math=False)
             y_cursor -= 0.054
             continue
 
@@ -152,8 +158,8 @@ def _render_pdf_cached(
                 fc, ec, accent = CARD_BG, BORDER, INK
 
             _draw_box(ax, cx, cy, card_w, card_h, fc, ec, lw=0.8, pad=0.008)
-            head_wrapped = _trunc(head, width=44, max_lines=2)
-            sub_wrapped = _trunc(sub, width=54, max_lines=1)
+            head_wrapped = _trunc(str(head), width=44, max_lines=2)
+            sub_wrapped = _trunc(str(sub), width=54, max_lines=1)
             ax.text(
                 cx + 0.012,
                 cy + card_h - 0.011,
@@ -165,6 +171,7 @@ def _render_pdf_cached(
                 va='top',
                 linespacing=1.22,
                 family='DejaVu Sans',
+                parse_math=False,
             )
             ax.text(
                 cx + 0.012,
@@ -175,6 +182,7 @@ def _render_pdf_cached(
                 ha='left',
                 va='bottom',
                 family='DejaVu Sans',
+                parse_math=False,
             )
 
         n_rows = (len(items) + 1) // 2
@@ -182,8 +190,8 @@ def _render_pdf_cached(
 
     # Footer
     ax.plot([left, right], [0.052, 0.052], color=BORDER, linewidth=0.8)
-    ax.text(left, 0.036, 'MerkaDo Store Analytics  ·  1-Page Printable Owner Action Sheet', color=MUTED, fontsize=7.4, ha='left', va='center', family='DejaVu Sans')
-    ax.text(right, 0.036, f'{today_str}  ·  Page 1 of 1', color=MUTED, fontsize=7.4, ha='right', va='center', family='DejaVu Sans')
+    ax.text(left, 0.036, 'MerkaDo Store Analytics  ·  1-Page Printable Owner Action Sheet', color=MUTED, fontsize=7.4, ha='left', va='center', family='DejaVu Sans', parse_math=False)
+    ax.text(right, 0.036, f'{today_str}  ·  Page 1 of 1', color=MUTED, fontsize=7.4, ha='right', va='center', family='DejaVu Sans', parse_math=False)
 
     buf = io.BytesIO()
     canvas.print_pdf(buf)

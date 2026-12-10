@@ -11,14 +11,14 @@ export interface OutboxState {
 export function useOutbox(): OutboxState {
   const pending =
     useLiveQuery(
-      () => db.outbox.where('status').equals('pending').sortBy('created_at'),
+      () => db.outbox.where('status').equals('pending').sortBy('seq'),
       [],
       [] as OutboxRow[],
     ) ?? [];
 
   const rejected =
     useLiveQuery(
-      () => db.outbox.where('status').equals('rejected').sortBy('created_at'),
+      () => db.outbox.where('status').equals('rejected').sortBy('seq'),
       [],
       [] as OutboxRow[],
     ) ?? [];

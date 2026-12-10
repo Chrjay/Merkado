@@ -38,26 +38,44 @@ def render(ctx: DashboardContext) -> None:
     else:
         mb_headline = f'Found <b>{len(mb_src)} candidate co-occurring pairs</b> across multi-item trips.'
 
+    has_tx = open_df is not None and 'Trans_ID' in open_df.columns and open_df['Trans_ID'].notna().any()
     mb_pills = [f'{len(mb_src)} total rules']
     if is_filtered:
         mb_pills.insert(0, 'Base sa filter' if tl else 'Live filtered view')
-    if open_df is not None and 'Trans_ID' in open_df.columns and open_df['Trans_ID'].notna().any():
+    if has_tx and open_df is not None and len(open_df):
         avg_items = len(open_df) / max(int(open_df['Trans_ID'].nunique()), 1)
         mb_pills.append(f'{avg_items:.1f} lines / trip')
+    elif open_df is not None and len(open_df):
+        mb_pills.append('Day-level baskets (no Trans_ID)')
     insight_banner('KEY TAKEAWAY', mb_headline, mb_pills)
 
     with st.container(border=True):
         card_header('Market Basket Controls', 'Filter Apriori rules by Fisher significance, lift, and basket count')
         f1, f2, f3, f4 = st.columns([1.2, 0.9, 1.1, 1.1])
         both = pairs_df is not None and not pairs_df.empty and rules_df is not None and not rules_df.empty
-        view_mode = f1.segmented_control('View', ['Unique Pairs', 'All Directions'] if both else ['Rules'], default='Unique Pairs' if both else 'Rules') or ('Unique Pairs' if both else 'Rules')
-        base_rules = (pairs_df if (view_mode == 'Unique Pairs' and pairs_df is not None and not pairs_df.empty) else mb_src).copy()
-        sig_only = f2.toggle('Fisher p < 0.05 only', value=bool((base_rules['significant'] == True).any()))  # noqa: E712
+        default_view = 'Unique Pairs' if both else 'Rules'
+        view_mode = f1.segmented_control(
+            'View', ['Unique Pairs', 'All Directions'] if both else ['Rules'],
+            default=default_view,
+            key=f'mb_view_{ctx.selected_run}_{is_filtered}',
+        ) or default_view
+        if view_mode == 'All Directions' and rules_df is not None and not rules_df.empty:
+            base_rules = rules_df.copy()
+        elif pairs_df is not None and not pairs_df.empty:
+            base_rules = pairs_df.copy()
+        else:
+            base_rules = mb_src.copy()
+
+        has_any_sig = bool((base_rules['significant'] == True).any())  # noqa: E712
+        actual_max_bask = max(1, int(base_rules['baskets'].max()))
         max_lift = float(max(2.0, round(float(base_rules['lift'].max()), 1)))
-        min_lift = f3.slider('Min Lift', 1.0, max_lift, 1.0, 0.2)
-        max_bask = int(max(3, int(base_rules['baskets'].max())))
-        default_bask = min(5 if not is_filtered else 3, max_bask)
-        min_bask = f4.slider('Min Baskets', 1, max_bask, default_bask, 1)
+        max_bask = int(max(2, actual_max_bask))
+        default_bask = max(1, min(5 if not is_filtered else 3, actual_max_bask))
+        scope_key = f'{ctx.selected_run}_{view_mode}_{ctx.d_start}_{ctx.d_end}_{ctx.active_filters}_{actual_max_bask}'
+
+        sig_only = f2.toggle('Fisher p < 0.05 only', value=has_any_sig, key=f'mb_sig_{scope_key}')
+        min_lift = f3.slider('Min Lift', 1.0, max_lift, 1.0, 0.2, key=f'mb_lift_{scope_key}')
+        min_bask = f4.slider('Min Baskets', 1, max_bask, default_bask, 1, key=f'mb_bask_{scope_key}')
 
     filt = base_rules[(base_rules['lift'] >= min_lift) & (base_rules['baskets'] >= min_bask)]
     if sig_only:
@@ -68,7 +86,8 @@ def render(ctx: DashboardContext) -> None:
         return
 
     filt = filt.copy()
-    filt['Pair'] = filt['antecedents'] + '  ↔  ' + filt['consequents']
+    sep = '  →  ' if view_mode == 'All Directions' else '  ↔  '
+    filt['Pair'] = filt['antecedents'].astype(str) + sep + filt['consequents'].astype(str)
 
     with st.container(border=True):
         card_header(
@@ -128,7 +147,8 @@ def render(ctx: DashboardContext) -> None:
             'How surviving rule count varies across Min Baskets (Fisher p < 0.05 filter vs. unfiltered lift)',
         )
         max_b_sweep = max(12, min(40, int(base_rules['baskets'].max()) + 2))
-        b_grid = list(range(3, max_b_sweep + 1))
+        b_start = 2 if is_filtered else 3
+        b_grid = list(range(b_start, max_b_sweep + 1))
         sens_mb = pd.DataFrame({
             'Min_Baskets': b_grid,
             'All_Lift': [int(((base_rules['baskets'] >= b) & (base_rules['lift'] >= min_lift)).sum()) for b in b_grid],

@@ -47,9 +47,14 @@ export function Login() {
           if (disabled) return;
           setBusy(true);
           setRawError(null);
-          const res = await signIn(email.trim(), password);
-          setBusy(false);
-          if (res.error) setRawError(res.error);
+          try {
+            const res = await signIn(email.trim(), password);
+            if (res.error) setRawError(res.error);
+          } catch (err) {
+            setRawError(err instanceof Error ? err.message : String(err));
+          } finally {
+            setBusy(false);
+          }
         }}
       >
         <label className={ui.field}>

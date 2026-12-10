@@ -145,16 +145,19 @@ with st.sidebar:
     out_dir: Path = run_info['out']
     csv_path: Path | None = run_info['csv']
 
-    raw_df = load_sales_log(csv_path) if csv_path else None
-    open_df = raw_df[raw_df['Store_Open'] != 0].copy() if raw_df is not None else None
+    raw_df = load_sales_log(csv_path, out_dir=out_dir) if csv_path else None
+    base_open_df = raw_df[raw_df['Store_Open'] != 0].copy() if raw_df is not None else None
+    open_df = base_open_df.copy() if base_open_df is not None else None
 
     active_filters = 0
     d_start: pd.Timestamp | None = None
     d_end: pd.Timestamp | None = None
-    if open_df is not None and len(open_df):
+    open_dates: pd.DatetimeIndex | None = None
+    if base_open_df is not None and len(base_open_df):
         st.markdown('<div class="sb-divider"></div>', unsafe_allow_html=True)
         filter_badge_slot = st.empty()
-        dmin, dmax = open_df['Date'].min().date(), open_df['Date'].max().date()
+        dmin = raw_df['Date'].min().date() if (raw_df is not None and len(raw_df)) else base_open_df['Date'].min().date()
+        dmax = raw_df['Date'].max().date() if (raw_df is not None and len(raw_df)) else base_open_df['Date'].max().date()
         date_range = st.date_input(
             'Petsa' if tl else 'Date range',
             value=(dmin, dmax),
@@ -163,15 +166,22 @@ with st.sidebar:
             key=f'sb_date_{selected_run}',
         )
         if isinstance(date_range, tuple) and len(date_range) == 2:
-            if date_range != (dmin, dmax):
+            d0, d1 = date_range[0], date_range[1]
+            if d0 > d1:
+                d0, d1 = d1, d0
+            if (d0, d1) != (dmin, dmax):
                 active_filters += 1
-            d_start, d_end = pd.Timestamp(date_range[0]), pd.Timestamp(date_range[1])
+            d_start, d_end = pd.Timestamp(d0), pd.Timestamp(d1)
             open_df = open_df[(open_df['Date'] >= d_start) & (open_df['Date'] <= d_end)]
         else:
             d_start, d_end = pd.Timestamp(dmin), pd.Timestamp(dmax)
 
-        if 'Category' in open_df.columns:
-            all_cats = sorted(open_df['Category'].dropna().unique().tolist())
+        open_dates = pd.DatetimeIndex(
+            sorted(base_open_df.loc[(base_open_df['Date'] >= d_start) & (base_open_df['Date'] <= d_end), 'Date'].unique())
+        )
+
+        if 'Category' in base_open_df.columns:
+            all_cats = sorted(base_open_df['Category'].dropna().unique().tolist())
             sel_cats = st.multiselect(
                 'Kategorya' if tl else 'Categories',
                 all_cats,
@@ -183,8 +193,8 @@ with st.sidebar:
                 active_filters += 1
                 open_df = open_df[open_df['Category'].isin(sel_cats)]
 
-        if 'PaymentType' in open_df.columns:
-            all_pay = sorted(open_df['PaymentType'].dropna().unique().tolist())
+        if 'PaymentType' in base_open_df.columns:
+            all_pay = sorted(base_open_df['PaymentType'].dropna().unique().tolist())
             sel_pay = st.multiselect(
                 'Paraan ng bayad' if tl else 'Payment method',
                 all_pay,
@@ -207,12 +217,15 @@ with st.sidebar:
 
     artifacts = load_artifacts(out_dir)
     snap_open = int(open_df['Date'].nunique()) if (open_df is not None and len(open_df)) else 0
-    if active_filters == 0 and artifacts.get('demand_df') is not None and len(artifacts['demand_df']):
+    if open_df is not None:
+        valid_prods = open_df['Product'].dropna()
+        snap_skus = int(valid_prods[valid_prods.astype(str).str.strip() != ''].nunique())
+    elif artifacts.get('demand_df') is not None and len(artifacts['demand_df']):
         snap_skus = int(len(artifacts['demand_df']))
-    elif active_filters == 0 and artifacts.get('abc_df') is not None and len(artifacts['abc_df']):
+    elif artifacts.get('abc_df') is not None and len(artifacts['abc_df']):
         snap_skus = int(len(artifacts['abc_df']))
     else:
-        snap_skus = int(open_df['Product'].nunique()) if (open_df is not None and len(open_df)) else 0
+        snap_skus = 0
     date_span = f'{d_start.strftime("%b %d")} – {d_end.strftime("%b %d, %Y")}' if (d_start is not None and d_end is not None) else ''
     st.markdown(
         f'<div class="sb-snapshot">'
@@ -238,6 +251,7 @@ ctx = DashboardContext(
     d_start=d_start,
     d_end=d_end,
     active_filters=active_filters,
+    open_dates=open_dates,
     **artifacts,
 )
 

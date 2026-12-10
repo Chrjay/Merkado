@@ -34,7 +34,7 @@ create table if not exists public.sale_items (
   line_no smallint not null,
   product_id int not null references public.products,
   qty int not null check (qty > 0),
-  unit_price numeric(8,2),
+  unit_price numeric(8,2) check (unit_price >= 0),
   primary key (trans_id, line_no)
 );
 
@@ -164,6 +164,10 @@ begin
     v_id := e ->> 'id';
     v_type := e ->> 'type';
     begin
+      if jsonb_typeof(e -> 'id') is distinct from 'string' or btrim(coalesce(v_id, '')) = '' then
+        raise exception 'invalid id';
+      end if;
+
       if v_type is null or v_type not in ('sale','stockout','rainy','closed','stock_count','void','void_day_event') then
         raise exception 'unknown event type';
       end if;
@@ -214,6 +218,12 @@ begin
             if jsonb_typeof(item -> 'qty') is distinct from 'number'
                or (item ->> 'qty') !~ '^\d{1,9}$' or (item ->> 'qty')::int <= 0 then
               raise exception 'invalid quantity';
+            end if;
+            if (item ? 'unit_price') and jsonb_typeof(item -> 'unit_price') <> 'null' then
+              if jsonb_typeof(item -> 'unit_price') <> 'number'
+                 or (item ->> 'unit_price')::numeric < 0 then
+                raise exception 'invalid price';
+              end if;
             end if;
             v_qty := (item ->> 'qty')::int;
             insert into public.sale_items (trans_id, line_no, product_id, qty, unit_price)

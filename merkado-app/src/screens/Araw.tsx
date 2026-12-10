@@ -29,7 +29,15 @@ export function Araw() {
   const local = useLoggedToday(today);
 
   const logged = new Set(local);
-  for (const row of [...pending, ...rejected]) {
+  // If a day event was rejected by the server, don't claim it was logged unless
+  // a newer pending event re-queued it below.
+  for (const row of rejected) {
+    const e = row.event;
+    if (e.date !== today) continue;
+    if (e.type === 'rainy' || e.type === 'closed') logged.delete(e.type);
+    if (e.type === 'stockout') logged.delete(`stockout:${e.product_id}`);
+  }
+  for (const row of pending) {
     const e = row.event;
     if (e.date !== today) continue;
     if (e.type === 'rainy' || e.type === 'closed') logged.add(e.type);
@@ -96,8 +104,8 @@ export function Araw() {
   const saveStockouts = () =>
     run(async () => {
       for (const id of ticked) {
-        await saveDayEvent('stockout', id);
-        markLogged(today, `stockout:${id}`);
+        const ev = await saveDayEvent('stockout', id);
+        markLogged(ev.date, `stockout:${id}`);
       }
       setTicked(new Set());
       setQuery('');
@@ -125,8 +133,8 @@ export function Araw() {
               return;
             }
             void run(async () => {
-              await saveDayEvent('rainy');
-              markLogged(today, 'rainy');
+              const ev = await saveDayEvent('rainy');
+              markLogged(ev.date, 'rainy');
             }, t.araw.rainyToast);
           }}
         >
@@ -270,8 +278,8 @@ export function Araw() {
         onConfirm={async () => {
           setConfirmClosed(false);
           await run(async () => {
-            await saveDayEvent('closed');
-            markLogged(today, 'closed');
+            const ev = await saveDayEvent('closed');
+            markLogged(ev.date, 'closed');
           }, t.araw.closedToast);
         }}
       />

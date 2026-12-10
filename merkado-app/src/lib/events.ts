@@ -2,6 +2,7 @@ import { db } from './db';
 import type { Product } from './db';
 import type { Cart } from './cart';
 import { makeId } from './ids';
+import { isEventInFlight } from './sync';
 import { manilaDate, manilaTime } from './time';
 import { appEventSchema, type AppEvent, type Payment, type SaleLine } from '../types/events';
 
@@ -95,35 +96,50 @@ export async function saveDayEvent(
 }
 
 export async function saveStockCounts(counts: Record<number, number>): Promise<AppEvent[]> {
+  const entries = Object.entries(counts);
+  if (entries.length === 0) return [];
+
   const device_id = await getDeviceId();
+  const now = new Date();
+  const date = manilaDate(now);
+  const time = manilaTime(now);
+
+  // Build and validate every event first so a bad entry never leaves partial writes.
   const events: AppEvent[] = [];
-  for (const [id, count] of Object.entries(counts)) {
-    const now = new Date();
+  for (const [id, count] of entries) {
     const event: AppEvent = {
       id: makeId('E', now),
       type: 'stock_count',
-      date: manilaDate(now),
-      time: manilaTime(now),
+      date,
+      time,
       device_id,
       product_id: Number(id),
       count,
     };
-    await enqueue(event);
+    const parsed = appEventSchema.safeParse(event);
+    if (!parsed.success) {
+      throw new Error(`invalid ${event.type} event: ${parsed.error.message}`);
+    }
     events.push(event);
   }
-  if (events.length) fireSync();
+
+  const createdAt = Date.now();
+  await db.outbox.bulkAdd(
+    events.map((event) => ({ event, status: 'pending' as const, attempts: 0, created_at: createdAt })),
+  );
+  fireSync();
   return events;
 }
 
 export async function voidSale(trans_id: string): Promise<'removed-from-outbox' | 'queued'> {
-  // Unsent sale still pending in the outbox → just delete it.
+  // Unsent sale still pending in the outbox (and not currently in flight) → just delete it.
   const pending = await db.outbox
     .where('status')
     .equals('pending')
     .filter((r) => r.event.type === 'sale' && r.event.id === trans_id)
     .first();
 
-  if (pending?.seq != null) {
+  if (pending?.seq != null && !isEventInFlight(trans_id)) {
     await db.outbox.delete(pending.seq);
     return 'removed-from-outbox';
   }
@@ -159,7 +175,8 @@ export async function cancelDayEvent(
     .toArray();
 
   const seqs = matching.map((r) => r.seq).filter((s): s is number => s != null);
-  if (seqs.length > 0) {
+  const anyInFlight = matching.some((r) => isEventInFlight(r.event.id));
+  if (seqs.length > 0 && !anyInFlight) {
     await db.outbox.bulkDelete(seqs);
     return 'removed-from-outbox';
   }

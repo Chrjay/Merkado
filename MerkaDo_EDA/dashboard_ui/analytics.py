@@ -27,20 +27,31 @@ SERVICE_Z = [
 ]
 
 
-def compute_abc_and_demand(open_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+def compute_abc_and_demand(
+    open_df: pd.DataFrame,
+    open_dates: pd.DatetimeIndex | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Compute ABC/Pareto classification and Syntetos-Boylan demand types from filtered open_df."""
     if open_df is None or open_df.empty:
         return pd.DataFrame(), pd.DataFrame()
 
-    n_open = max(1, int(open_df['Date'].nunique()))
-    has_sales = 'Sales' in open_df.columns
+    valid = open_df[open_df['Product'].notna() & (open_df['Product'].astype(str).str.strip() != '')]
+    if valid.empty:
+        return pd.DataFrame(), pd.DataFrame()
+
+    if open_dates is not None and len(open_dates):
+        all_dates = pd.DatetimeIndex(sorted(pd.to_datetime(open_dates).unique()))
+    else:
+        all_dates = pd.DatetimeIndex(sorted(valid['Date'].unique()))
+    n_open = max(1, len(all_dates))
+    has_sales = 'Sales' in valid.columns
     agg_spec = {'Units': ('Base_Qty', 'sum')}
     if has_sales:
         agg_spec['Sales'] = ('Sales', 'sum')
     key_col = 'Sales' if has_sales else 'Units'
 
     abc = (
-        open_df.groupby('Product')
+        valid.groupby('Product')
         .agg(**agg_spec)
         .sort_values(key_col, ascending=False)
         .reset_index()
@@ -48,11 +59,12 @@ def compute_abc_and_demand(open_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Data
     tot_val = float(abc[key_col].sum()) or 1.0
     abc['Share_%'] = abc[key_col] / tot_val * 100.0
     abc['Cum_%'] = abc['Share_%'].cumsum()
-    abc['ABC'] = np.where(abc['Cum_%'] <= 80.0, 'A', np.where(abc['Cum_%'] <= 95.0, 'B', 'C'))
+    prev_cum = abc['Cum_%'] - abc['Share_%']
+    abc['ABC'] = np.where(prev_cum < 80.0, 'A', np.where(prev_cum < 95.0, 'B', 'C'))
 
-    all_dates = sorted(open_df['Date'].unique())
     daily_mat = (
-        open_df.pivot_table(index='Date', columns='Product', values='Base_Qty', aggfunc='sum', fill_value=0.0)
+        valid.assign(_qty_f=valid['Base_Qty'].astype(float))
+        .pivot_table(index='Date', columns='Product', values='_qty_f', aggfunc='sum', fill_value=0.0)
         .reindex(all_dates, fill_value=0.0)
     )
 
@@ -86,11 +98,25 @@ def compute_abc_and_demand(open_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Data
 
 
 def compute_market_basket(open_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Compute unique co-occurring pairs and directed rules with exact Fisher p-values."""
-    if open_df is None or open_df.empty or 'Trans_ID' not in open_df.columns or not open_df['Trans_ID'].notna().any():
+    """Compute unique co-occurring pairs and directed rules with exact Fisher p-values.
+
+    Groups by Trans_ID when available, falling back to Date (day-level baskets)
+    for datasets without transaction IDs (such as the Aling Nena proxy log).
+    """
+    if open_df is None or open_df.empty:
         return pd.DataFrame(), pd.DataFrame()
 
-    baskets = open_df.groupby('Trans_ID')['Product'].apply(lambda s: sorted(set(s.dropna().astype(str))))
+    valid = open_df[open_df['Product'].notna() & (open_df['Product'].astype(str).str.strip() != '')]
+    if valid.empty:
+        return pd.DataFrame(), pd.DataFrame()
+
+    has_tx = 'Trans_ID' in valid.columns and valid['Trans_ID'].notna().any()
+    group_col = 'Trans_ID' if has_tx else 'Date'
+    raw_baskets = valid.groupby(group_col)['Product'].apply(lambda s: sorted(set(s.dropna().astype(str))))
+    # Match merkado_eda.ipynb: compute Apriori & Fisher's exact test strictly over multi-item
+    # baskets (>= 2 distinct items) so single-item visits do not artificially inflate lift or
+    # Fisher's "neither" cell when sidebar filters are active.
+    baskets = [items for items in raw_baskets if len(items) >= 2]
     n_baskets = len(baskets)
     if n_baskets < 2:
         return pd.DataFrame(), pd.DataFrame()
@@ -100,11 +126,11 @@ def compute_market_basket(open_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataF
     for items in baskets:
         for it in items:
             item_counts[it] += 1
-        if len(items) >= 2:
-            for a, b in combinations(items, 2):
-                pair_counts[(a, b)] += 1
+        for a, b in combinations(items, 2):
+            pair_counts[(a, b)] += 1
 
-    min_pair = 2 if n_baskets < 200 else (3 if n_baskets < 500 else 4)
+    # Match notebook min_support=0.01 of multi-item baskets (floor 2 for small filtered slices)
+    min_pair = max(2, math.ceil(0.01 * n_baskets))
     pairs_rows, rules_rows = [], []
 
     for (a, b), ab in pair_counts.items():
@@ -182,30 +208,45 @@ def _tsb_7d(y: np.ndarray, alpha: float = 0.1, beta: float = 0.1) -> float:
     return 7.0 * prob * z
 
 
-def _holt_winters_7d(y: np.ndarray, alpha: float = 0.2, beta: float = 0.05, gamma: float = 0.2) -> float:
+def holt_winters_fitted_and_future(
+    y: np.ndarray,
+    horizon: int = 7,
+    alpha: float = 0.2,
+    gamma: float = 0.2,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Additive seasonal exponential smoothing (trend=None, period=7), matching notebook HW."""
     n = len(y)
     if n == 0:
-        return 0.0
+        return np.zeros(0, dtype=float), np.zeros(horizon, dtype=float)
     if n < 14:
+        fitted = np.empty(n, dtype=float)
         lvl = float(y[0])
-        for v in y[1:]:
-            lvl = alpha * float(v) + (1.0 - alpha) * lvl
-        return max(0.0, 7.0 * lvl)
+        fitted[0] = max(0.0, lvl)
+        for t in range(1, n):
+            fitted[t] = max(0.0, lvl)
+            lvl = alpha * float(y[t]) + (1.0 - alpha) * lvl
+        return fitted, np.full(horizon, max(0.0, lvl), dtype=float)
     s = 7
     lvl = float(np.mean(y[:s]))
-    trend = float((np.mean(y[s:2 * s]) - lvl) / s)
     season = [float(y[i] - lvl) for i in range(s)]
+    fitted = np.empty(n, dtype=float)
+    for i in range(s):
+        fitted[i] = max(0.0, lvl + season[i])
     for t in range(s, n):
         si = t % s
-        prev_lvl = lvl
-        lvl = alpha * (float(y[t]) - season[si]) + (1.0 - alpha) * (lvl + trend)
-        trend = beta * (lvl - prev_lvl) + (1.0 - beta) * trend
+        fitted[t] = max(0.0, lvl + season[si])
+        lvl = alpha * (float(y[t]) - season[si]) + (1.0 - alpha) * lvl
         season[si] = gamma * (float(y[t]) - lvl) + (1.0 - gamma) * season[si]
-    preds = [max(0.0, lvl + (h + 1) * trend + season[(n + h) % s]) for h in range(7)]
-    return float(sum(preds))
+    fut = np.array([max(0.0, lvl + season[(n + h) % s]) for h in range(horizon)], dtype=float)
+    return fitted, fut
 
 
-def _calendar_design(dates: pd.DatetimeIndex) -> np.ndarray:
+def _holt_winters_7d(y: np.ndarray, alpha: float = 0.2, gamma: float = 0.2) -> float:
+    _, fut = holt_winters_fitted_and_future(y, horizon=7, alpha=alpha, gamma=gamma)
+    return float(fut.sum())
+
+
+def calendar_design(dates: pd.DatetimeIndex) -> np.ndarray:
     n = len(dates)
     X = np.zeros((n, 9), dtype=float)
     X[:, 0] = 1.0  # intercept
@@ -215,13 +256,33 @@ def _calendar_design(dates: pd.DatetimeIndex) -> np.ndarray:
     return X
 
 
-def _ridge_calendar_7d(hist: np.ndarray, X_hist: np.ndarray, X_fut: np.ndarray, alpha: float = 5.0) -> float:
+_calendar_design = calendar_design
+
+
+def ridge_calendar_daily(
+    hist: np.ndarray,
+    X_hist: np.ndarray,
+    X_pred: np.ndarray,
+    alpha: float = 5.0,
+) -> np.ndarray:
+    """Fit Calendar Ridge (intercept + weekday dummies + payday) and predict daily values."""
+    if len(hist) == 0:
+        return np.zeros(len(X_pred), dtype=float)
     if len(hist) < 7:
-        return float(hist.mean() * 7.0) if len(hist) else 0.0
+        return np.full(len(X_pred), max(0.0, float(hist.mean())), dtype=float)
     reg = np.eye(X_hist.shape[1], dtype=float) * alpha
     reg[0, 0] = 0.0  # never penalize intercept
-    w = np.linalg.solve(X_hist.T @ X_hist + reg, X_hist.T @ hist)
-    return float(np.clip(X_fut @ w, 0.0, None).sum())
+    a_mat = X_hist.T @ X_hist + reg
+    b_vec = X_hist.T @ hist
+    try:
+        w = np.linalg.solve(a_mat, b_vec)
+    except np.linalg.LinAlgError:
+        w, *_ = np.linalg.lstsq(a_mat, b_vec, rcond=None)
+    return np.clip(X_pred @ w, 0.0, None)
+
+
+def _ridge_calendar_7d(hist: np.ndarray, X_hist: np.ndarray, X_fut: np.ndarray, alpha: float = 5.0) -> float:
+    return float(ridge_calendar_daily(hist, X_hist, X_fut, alpha=alpha).sum())
 
 
 def _predict_models_7d(
@@ -260,6 +321,7 @@ def compute_filtered_forecast(
     open_df: pd.DataFrame,
     base_restock: pd.DataFrame | None = None,
     top_n: int = 15,
+    open_dates: pd.DatetimeIndex | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Full 7-model rolling-origin 7-day backtest & restock planner on filtered open_df.
 
@@ -271,7 +333,12 @@ def compute_filtered_forecast(
         empty = pd.DataFrame()
         return empty, empty, empty, empty
 
-    abc_df, demand_df = compute_abc_and_demand(open_df)
+    valid = open_df[open_df['Product'].notna() & (open_df['Product'].astype(str).str.strip() != '')]
+    if valid.empty:
+        empty = pd.DataFrame()
+        return empty, empty, empty, empty
+
+    abc_df, demand_df = compute_abc_and_demand(valid, open_dates=open_dates)
     dtype_map = dict(zip(demand_df['Product'], demand_df['Demand_type'])) if not demand_df.empty else {}
 
     stock_lookup: dict[str, float] = {}
@@ -280,17 +347,21 @@ def compute_filtered_forecast(
             if pd.notna(r['Stock on hand']):
                 stock_lookup[str(r['Series'])] = float(r['Stock on hand'])
 
-    all_dates = pd.DatetimeIndex(sorted(open_df['Date'].unique()))
+    if open_dates is not None and len(open_dates):
+        all_dates = pd.DatetimeIndex(sorted(pd.to_datetime(open_dates).unique()))
+    else:
+        all_dates = pd.DatetimeIndex(sorted(valid['Date'].unique()))
     n_days = len(all_dates)
     fut_dates = pd.date_range(all_dates.max() + pd.Timedelta(days=1), periods=7, freq='D')
-    X_all = _calendar_design(all_dates)
-    X_next = _calendar_design(fut_dates)
+    X_all = calendar_design(all_dates)
+    X_next = calendar_design(fut_dates)
 
     daily_mat = (
-        open_df.pivot_table(index='Date', columns='Product', values='Base_Qty', aggfunc='sum', fill_value=0.0)
+        valid.assign(_qty_f=valid['Base_Qty'].astype(float))
+        .pivot_table(index='Date', columns='Product', values='_qty_f', aggfunc='sum', fill_value=0.0)
         .reindex(all_dates, fill_value=0.0)
     )
-    tot_series = open_df.groupby('Date')['Base_Qty'].sum().reindex(all_dates, fill_value=0.0).values.astype(float)
+    tot_series = valid.groupby('Date')['Base_Qty'].sum().reindex(all_dates, fill_value=0.0).values.astype(float)
 
     series_items: list[tuple[str, np.ndarray, str]] = [('TOTAL (all products)', tot_series, 'aggregate')]
     for prod in abc_df.head(top_n)['Product'].tolist():
@@ -320,8 +391,13 @@ def compute_filtered_forecast(
             maes = {m: float(np.mean(errs[m])) for m in model_names}
             sds = {m: float(np.std(errs[m], ddof=1)) if len(errs[m]) > 1 else 0.0 for m in model_names}
             chosen = min(model_names, key=lambda m: maes[m])
-            naive_mae = max(maes['Naive (last week)'], 1e-6)
-            mase = round(maes[chosen] / naive_mae, 2)
+            naive_mae = maes['Naive (last week)']
+            if maes[chosen] < 1e-9:
+                mase = 0.0
+            elif naive_mae < 1e-9:
+                mase = float('nan')
+            else:
+                mase = round(maes[chosen] / naive_mae, 2)
             bias = round(float(np.mean(signed[chosen])), 1)
             res_sd = float(np.std(signed[chosen], ddof=1)) if len(signed[chosen]) > 1 else max(maes[chosen], 1.0)
             why = f'lowest full 7-model backtest MAE ({len(origins)} windows)'

@@ -29,4 +29,10 @@ describe('makeId', () => {
   it('defaults to the current time', () => {
     expect(makeId('S')).toMatch(/^S-\d{8}-\d{6}-[0-9A-F]{4}$/);
   });
+
+  it('never collides during a same-second burst (e.g. 500 stock counts)', () => {
+    const d = new Date('2026-11-02T22:08:12.000Z');
+    const ids = new Set(Array.from({ length: 500 }, () => makeId('E', d)));
+    expect(ids.size).toBe(500);
+  });
 });

@@ -87,7 +87,8 @@ section[data-testid="stSidebar"] button[kind="secondary"] span[data-testid="stIc
   font-size: 1.15rem !important;
   margin: 0 !important;
 }
-section[data-testid="stSidebar"] button[kind="primary"] {
+section[data-testid="stSidebar"] button[kind="primary"],
+[data-testid="stMain"] button[kind="primary"] {
   background: #0f766e !important;
   border: 1px solid #0d645d !important;
   color: #fdfcfa !important;
@@ -99,7 +100,8 @@ section[data-testid="stSidebar"] button[kind="secondary"] {
   color: #1c1915 !important;
 }
 @media (hover: hover) {
-  section[data-testid="stSidebar"] button[kind="primary"]:not(:disabled):hover {
+  section[data-testid="stSidebar"] button[kind="primary"]:not(:disabled):hover,
+  [data-testid="stMain"] button[kind="primary"]:not(:disabled):hover {
     background: #115e59 !important;
     border-color: #115e59 !important;
   }
@@ -460,6 +462,7 @@ div[data-baseweb="tab-border"] {
 }
 @media (max-width: 1024px) {
   .kpi-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell { border-bottom: 1px solid #ece6da; }
 }
 .kpi-cell {
   padding: 16px 18px 15px 18px;

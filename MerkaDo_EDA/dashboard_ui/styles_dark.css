@@ -52,7 +52,8 @@ section[data-testid="stSidebar"] [data-baseweb="input"],
   background-color: #2e2a24 !important;
 }
 
-section[data-testid="stSidebar"] button[kind="primary"] {
+section[data-testid="stSidebar"] button[kind="primary"],
+[data-testid="stMain"] button[kind="primary"] {
   background: #0f766e !important;
   border-color: #14b8a6 !important;
   color: #f8fafc !important;
@@ -64,7 +65,8 @@ section[data-testid="stSidebar"] button[kind="secondary"],
   color: #f2efe9 !important;
 }
 @media (hover: hover) {
-  section[data-testid="stSidebar"] button[kind="primary"]:not(:disabled):hover {
+  section[data-testid="stSidebar"] button[kind="primary"]:not(:disabled):hover,
+  [data-testid="stMain"] button[kind="primary"]:not(:disabled):hover {
     background: #14b8a6 !important;
     border-color: #2dd4bf !important;
     color: #0b1615 !important;
@@ -307,6 +309,16 @@ label[data-testid="stWidgetLabel"] p {
 [data-testid="stExpander"] {
   background: #1f1d19 !important;
   border-color: #332f28 !important;
+}
+@media (max-width: 1024px) {
+  .kpi-cell { border-bottom-color: #2e2a24; }
+}
+[data-testid="stAlert"] {
+  background-color: #1f1d19 !important;
+  border-color: #3a352d !important;
+}
+[data-testid="stAlert"] p {
+  color: #f2efe9 !important;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

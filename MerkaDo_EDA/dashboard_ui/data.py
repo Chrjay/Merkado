@@ -28,6 +28,7 @@ class DashboardContext:
     sens_df: pd.DataFrame | None
     summary_txt: str
     active_filters: int = 0
+    open_dates: pd.DatetimeIndex | None = None
 
 
 def discover_runs() -> dict[str, dict]:
@@ -79,24 +80,40 @@ def load_csv(path: str | Path) -> pd.DataFrame | None:
 
 
 @st.cache_data
-def _load_sales_log_cached(path: str, mtime: float) -> pd.DataFrame:
+def _load_sales_log_cached(path: str, mtime: float, map_path: str = '', map_mtime: float = 0.0) -> pd.DataFrame:
     df = pd.read_csv(path, encoding='utf-8-sig')
     df['Date'] = pd.to_datetime(df['Date'])
     if 'Store_Open' not in df.columns:
         df['Store_Open'] = 1
     if 'Pack_Multiplier' not in df.columns:
         df['Pack_Multiplier'] = 1
-    df['Base_Qty'] = df['Qty'] * df['Pack_Multiplier']
+    qty = pd.to_numeric(df['Qty'], errors='coerce').fillna(0.0)
+    pm = pd.to_numeric(df['Pack_Multiplier'], errors='coerce').fillna(1.0)
+    df['Base_Qty'] = qty * pm
     if 'UnitPrice' in df.columns:
-        df['Sales'] = df['Qty'] * df['UnitPrice']
+        up = pd.to_numeric(df['UnitPrice'], errors='coerce').fillna(0.0)
+        df['Sales'] = qty * up
     if {'UnitPrice', 'UnitCost'} <= set(df.columns):
-        df['Profit'] = df['Qty'] * (df['UnitPrice'] - df['UnitCost'])
+        up = pd.to_numeric(df['UnitPrice'], errors='coerce').fillna(0.0)
+        uc = pd.to_numeric(df['UnitCost'], errors='coerce').fillna(0.0)
+        df['Profit'] = qty * (up - uc)
+    if map_path and 'Product' in df.columns:
+        nm = pd.read_csv(map_path, encoding='utf-8-sig')
+        if {'Raw name', 'Standard name'} <= set(nm.columns):
+            lookup = dict(zip(nm['Raw name'].astype(str), nm['Standard name'].astype(str)))
+            mask = df['Product'].notna() & (df['Product'].astype(str).str.strip() != '')
+            df.loc[mask, 'Product'] = df.loc[mask, 'Product'].astype(str).map(lookup).fillna(df.loc[mask, 'Product'])
     return df
 
 
-def load_sales_log(path: str | Path) -> pd.DataFrame:
+def load_sales_log(path: str | Path, out_dir: str | Path | None = None) -> pd.DataFrame:
     p = Path(path)
-    return _load_sales_log_cached(str(p), p.stat().st_mtime)
+    map_path, map_mtime = '', 0.0
+    if out_dir is not None:
+        mp = Path(out_dir) / 'name_mapping.csv'
+        if mp.exists():
+            map_path, map_mtime = str(mp), mp.stat().st_mtime
+    return _load_sales_log_cached(str(p), p.stat().st_mtime, map_path, map_mtime)
 
 
 @st.cache_data

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Product } from '../lib/db';
 import { supabase, configError } from '../lib/supabase';
@@ -12,7 +12,8 @@ export interface ProductsState {
 const LAST_REFRESHED_KEY = 'products_refreshed_at';
 
 export function useProducts(): ProductsState {
-  const [lastRefreshed, setLastRefreshed] = useState<number | null>(null);
+  const refreshedVal = useLiveQuery(() => db.meta.get(LAST_REFRESHED_KEY), [], undefined)?.value;
+  const lastRefreshed = typeof refreshedVal === 'number' ? refreshedVal : null;
 
   // The grid always reads from Dexie so it works offline.
   const products =
@@ -38,7 +39,6 @@ export function useProducts(): ProductsState {
     });
     const now = Date.now();
     await db.meta.put({ key: LAST_REFRESHED_KEY, value: now });
-    setLastRefreshed(now);
     return { ok: true };
   }, []);
 

@@ -16,9 +16,8 @@
    - **Use for:** Internet reliability constraints, digital skill gaps, and micro-enterprise transition to mobile/online tools in the Philippines.
 3. **Gabay, P. J. V., & Agustin, N. B. (2025).** Sari-sari stores readiness for GCash adoption as digital payment system. *Journal of Information Systems Engineering and Management*, *10*(20s), 683–691. https://doi.org/10.52783/jisem.v10i20s.3208
    - **Use for:** Domain context on Filipino sari-sari stores adopting mobile e-wallets (GCash) alongside cash and *utang*, justifying multi-payment tracking in MerkaDo.
-4. **Gesta, B. A. C., Cabulong, L. W. T., Dela Cruz, J., Kaling, S. K. M., Gantes, J., Ampoloquio, S. B., Suello, J. E. L., & [et al. — verify 8th author on paper]. (2025).** Factors influencing sari-sari stores in adopting electronic payments at Barangay Bucana, Davao City: A descriptive analysis. *International Journal of Research and Innovation in Social Science*, *9*(2), 2928–2942. https://doi.org/10.47772/IJRISS.2025.9020227
+4. **Gesta, B. A. C., Cabulong, L. W. T., Dela Cruz, J., Kaling, S. K. M., Gantes, J., Ampoloquio, S. B., Suello, J. E. L., & Pondang, K. A. (2025).** Factors influencing sari-sari stores in adopting electronic payments at Barangay Bucana, Davao City: A descriptive analysis. *International Journal of Research and Innovation in Social Science*, *9*(2), 2928–2942. https://doi.org/10.47772/IJRISS.2025.9020227
    - **Use for:** Empirical local evidence on sari-sari store adoption drivers (ease of use, perceived usefulness, low friction).
-   - *Note:* Verify the 8th author's full name directly on the PDF before finalizing the APA 7th reference entry.
 5. **Nugraha, N., Somantri, S., & Rofiqi, A. (2026).** Implementation of an offline-first Progressive Web App architecture for transactional system resilience. *bit-Tech*, *9*(1), 1059–1070. https://doi.org/10.32877/bt.v9i1.4044
    - **Use for:** Directly justifying MerkaDo's Service Worker + IndexedDB outbox + background sync POS architecture for unstable retail connectivity.
 
@@ -77,12 +76,12 @@
 
 ---
 
-## Direct Mapping to Section 4.5 Placeholders in `Chapter_4_and_5_MerkaDo.pdf`
+## Verified Section 4.5 In-Text Citation Mapping (`Chapter_4_and_5_MerkaDo.md` — APA 7th Alphabetical Order)
 
-You can plug these directly into the 3 highlighted slots in Section 4.5:
-1. **`[INSERT CITATION FROM SECTION II: intermittent demand / small-retail forecasting]`**  
-   → `(Fildes et al., 2022; Svetunkov & Boylan, 2023; Sanguri et al., 2024)`
-2. **`[INSERT CITATION FROM SECTION II: Apriori / Fisher basket analysis]`**  
-   → `(Bartuś et al., 2025; Prasetio et al., 2025; Verda & Muselli, 2025)`
-3. **`[INSERT CITATION FROM SECTION II: MSME POS / cloud analytics]`**  
-   → `(Cueto et al., 2022; Cordova et al., 2025; Nugraha et al., 2026)`
+All 9 Section 4.5 in-text citations match reference entries above in strict APA 7th alphabetical order:
+1. **Intermittent demand / small-retail forecasting:**  
+   `(Fildes et al., 2022; Sanguri et al., 2024; Svetunkov & Boylan, 2023)`
+2. **Apriori / Fisher basket analysis:**  
+   `(Bartuś et al., 2025; Prasetio et al., 2025; Verda & Muselli, 2025)`
+3. **MSME POS / cloud analytics:**  
+   `(Cordova et al., 2025; Cueto et al., 2022; Nugraha et al., 2026)`

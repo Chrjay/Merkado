@@ -118,6 +118,8 @@ export interface Database {
           product_id: number | null;
           device_id: string | null;
           received_at: string;
+          voided: boolean;
+          voided_at: string | null;
         };
         Insert: {
           event_id: string;
@@ -127,6 +129,8 @@ export interface Database {
           product_id?: number | null;
           device_id?: string | null;
           received_at?: string;
+          voided?: boolean;
+          voided_at?: string | null;
         };
         Update: {
           event_id?: string;
@@ -136,6 +140,8 @@ export interface Database {
           product_id?: number | null;
           device_id?: string | null;
           received_at?: string;
+          voided?: boolean;
+          voided_at?: string | null;
         };
         Relationships: [];
       };

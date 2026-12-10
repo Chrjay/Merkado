@@ -42,7 +42,7 @@
 
 ### Slide 6 — Plot Twist #1: Demand Isn't Smooth *(2:55 – 3:55 | 60s)*
 > *[PAUSE 1 second — point to Figure 1]*
-> "Here is our **first plot twist**. Most textbooks assume smooth daily retail sales. In Sta. Mesa, **98.3% of SKUs are non-smooth** — 94% are intermittent, selling in sporadic bursts.
+> "Here is our **first plot twist**. Most textbooks assume smooth daily retail sales. In Sta. Mesa, **99.4% of SKUs are non-smooth** — **98.3%** are intermittent or lumpy, with **94.4%** selling in sporadic bursts.
 > Look at panel A: **Class A items drive 80.1% of revenue** — just the top 20% of SKUs generate over half of all sales.
 > Now look at panels B and C: Saturdays jump to **95 units**, and Philippine **payday windows** — the 15th and 30th — surge by **+39.9 units per day**, statistically significant at *p* < 0.001. Any forecaster blind to the calendar will miss these spikes."
 
@@ -58,7 +58,7 @@
 ### Slide 8 — The Winner: Calendar Beats Smoothing *(4:25 – 5:10 | 45s)*
 > *[Point to the top teal bar, then tap the Glass-Box Explainability card]*
 > "And the winner was clear. **Ridge Regression** slashed whole-store weekly error by **59.7%** — dropping from **110.9 units** under Naive down to **44.7 units**, with a **MASE of 0.44**, winning **10/16** series and beating Naive on **14/16**.
-> **Holt-Winters** placed second at **65.8** because it captures weekly rhythms, while **TSB** (`77.7`) and **Croston** (`81.0`) led sparse SKUs — yet only Ridge anticipates irregular 15th/30th paydays. **Best of all, Ridge isn't a black box** — its linear weights directly explain every restock jump: **+39.9 units on paydays**, **+38.1 on Saturdays**, and **+14.9 on Sundays**."
+> **Holt-Winters** placed second at **65.8** because it captures weekly rhythms, while **TSB** (`77.7`) and **Croston** (`81.0`) led sparse SKUs — yet only Ridge anticipates irregular 15th/30th paydays. **Best of all, Ridge isn't a black box** — it models the exact same interpretable calendar drivers proven by our OLS regression (**+39.9 units on paydays**, **+38.1 on Saturdays**, and **+14.9 on Sundays**) with L2 shrinkage to prevent overfitting."
 
 ### Slide 9 — Tuning & Honest Wildcards *(5:10 – 5:45 | 35s)*
 > "Next, we ran hyperparameter grid search. Widening Rolling MA from 7 to 14 days cut its error by **40%**, while tuning TSB and Croston trimmed another **12%**. Even after tuning every rival, **tuned Ridge stayed #1**.
@@ -85,7 +85,7 @@
 
 ### Slide 13 — From Code to Counter *(7:35 – 8:05 | 30s)*
 > "Analytics only matters if a busy owner can act on it in thirty seconds. Our **bilingual English–Filipino dashboard** updates live in half a second, tracks missed logging days on a **Monthly Calendar**, and exports a **one-page printable shopping list** for the wholesaler.
-> Behind the scenes, the entire stack is backed by **239 automated tests — 100% passing** across the POS app, Supabase database, and Python pipeline."
+> Behind the scenes, the entire stack is backed by **292 automated tests — 100% passing** across the POS app, Supabase database, E2E flows, and Python pipeline."
 
 ---
 

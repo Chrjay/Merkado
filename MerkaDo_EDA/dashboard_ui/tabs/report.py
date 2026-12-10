@@ -18,9 +18,11 @@ def render(ctx: DashboardContext) -> None:
     is_filtered = ctx.active_filters > 0 and ctx.open_df is not None
 
     if is_filtered:
-        abc_df, demand_df = compute_abc_and_demand(ctx.open_df)
+        abc_df, demand_df = compute_abc_and_demand(ctx.open_df, open_dates=ctx.open_dates)
         pairs_df, rules_df = compute_market_basket(ctx.open_df)
-        _, _, restock_df, _ = compute_filtered_forecast(ctx.open_df, base_restock=ctx.restock_df)
+        _, _, restock_df, _ = compute_filtered_forecast(
+            ctx.open_df, base_restock=ctx.restock_df, open_dates=ctx.open_dates
+        )
         min_bask_report = 2 if len(ctx.open_df) < 350 else (3 if len(ctx.open_df) < 700 else 5)
     else:
         restock_df, pairs_df, rules_df = ctx.restock_df, ctx.pairs_df, ctx.rules_df
@@ -64,7 +66,8 @@ def render(ctx: DashboardContext) -> None:
                     if tl else f'- Check shelf: **{s_name}** · CHECK SHELF (Target: {sug} units needed, stock on hand unrecorded, forecast: {fc:.1f}).'
                 )
             elif 'To order (units)' in rs_pick.columns and pd.notna(r.get('To order (units)')):
-                ord_u, on_h = int(r['To order (units)']), int(r['Stock on hand'])
+                ord_u = int(round(float(r['To order (units)'])))
+                on_h = int(round(float(r['Stock on hand']))) if pd.notna(r.get('Stock on hand')) else 0
                 is_urgent = on_h == 0 or bool(r.get('Restock soon'))
                 urgent_txt = (' · UBOS NA (0)' if tl else ' · OUT OF STOCK (0)') if on_h == 0 else (' · URGENT' if bool(r.get('Restock soon')) else '')
                 head_plain = f'{"Bumili ng" if tl else "Order"} +{ord_u} {s_name}{urgent_txt}'
@@ -109,11 +112,12 @@ def render(ctx: DashboardContext) -> None:
         for _, r in m_slow[(m_slow['ABC'] == 'C') & (m_slow['Demand_type'].isin(['intermittent', 'lumpy']))].head(6).iterrows():
             p_name = str(r['Product'])
             zero_lbl = 'araw walang benta' if tl else 'zero-sale days'
-            sub = f'Class C · {r["Demand_type"]} · {int(r["Zero_sale_days_%"])}% {zero_lbl}'
+            z_pct = int(round(float(r['Zero_sale_days_%']))) if pd.notna(r.get('Zero_sale_days_%')) else 0
+            sub = f'Class C · {r["Demand_type"]} · {z_pct}% {zero_lbl}'
             slow_items.append(_item_card(f'<strong>{escape(p_name)}</strong>', escape(sub)))
             slow_pdf.append((p_name, sub, ''))
             slow_md.append(
-                f'- **{p_name}**: {"mabagal ang benta" if tl else "slow-moving"} (Class C, {r["Demand_type"]}, {int(r["Zero_sale_days_%"])}% {zero_lbl}).'
+                f'- **{p_name}**: {"mabagal ang benta" if tl else "slow-moving"} (Class C, {r["Demand_type"]}, {z_pct}% {zero_lbl}).'
             )
 
     h1 = 'Lingguhang Ulat sa May-ari' if tl else 'Weekly Store Owner Report'

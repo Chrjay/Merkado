@@ -33,6 +33,14 @@ export interface SyncEngine {
 
 const BACKOFF = [10_000, 30_000, 120_000, 300_000];
 
+// Event IDs currently being sent to the server. Prevents voidSale/cancelDayEvent
+// from silently deleting an outbox row while its RPC upload is already in flight.
+const inFlightIds = new Set<string>();
+
+export function isEventInFlight(id: string): boolean {
+  return inFlightIds.has(id);
+}
+
 export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
   const now = opts.now ?? (() => Date.now());
   const batchSize = opts.batchSize ?? 50;
@@ -50,12 +58,13 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
       return { sent: 0, accepted: 0, duplicates: 0, rejected: 0 };
     }
     running = true;
+    const batchIds: string[] = [];
     try {
-      // Oldest-first batch of pending rows (rejected rows are never resent).
+      // Oldest-first batch of pending rows in strict insertion order (rejected rows are never resent).
       const batch = await db.outbox
         .where('status')
         .equals('pending')
-        .sortBy('created_at')
+        .sortBy('seq')
         .then((rows) => rows.slice(0, batchSize));
 
       if (batch.length === 0) {
@@ -63,6 +72,11 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
       }
 
       const events = batch.map((r) => r.event);
+      for (const ev of events) {
+        batchIds.push(ev.id);
+        inFlightIds.add(ev.id);
+      }
+
       let result: SubmitResult;
       try {
         result = await opts.rpc(events);
@@ -84,22 +98,28 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
         };
       }
 
-      const bySeq = new Map<string, OutboxRow>();
-      for (const row of batch) bySeq.set(row.event.id, row);
+      const byEventId = new Map<string, OutboxRow[]>();
+      for (const row of batch) {
+        const list = byEventId.get(row.event.id);
+        if (list) list.push(row);
+        else byEventId.set(row.event.id, [row]);
+      }
 
       const removeIds = new Set<string>([...result.accepted, ...result.duplicates]);
 
       await db.transaction('rw', db.outbox, async () => {
         // Accepted + duplicates leave the outbox.
         for (const id of removeIds) {
-          const row = bySeq.get(id);
-          if (row?.seq != null) await db.outbox.delete(row.seq);
+          for (const row of byEventId.get(id) ?? []) {
+            if (row.seq != null) await db.outbox.delete(row.seq);
+          }
         }
         // Rejected rows stay, marked with the server's reason, not resent.
         for (const rej of result.rejected) {
-          const row = bySeq.get(rej.id);
-          if (row?.seq != null) {
-            await db.outbox.update(row.seq, { status: 'rejected', reason: rej.reason });
+          for (const row of byEventId.get(rej.id) ?? []) {
+            if (row.seq != null) {
+              await db.outbox.update(row.seq, { status: 'rejected', reason: rej.reason });
+            }
           }
         }
       });
@@ -113,9 +133,13 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
         }
       }
 
-      // If any accepted event was a sale, refresh the todaySales cache.
-      const acceptedSale = result.accepted.some((id) => bySeq.get(id)?.event.type === 'sale');
-      if (acceptedSale && opts.refreshTodaySales) {
+      // Refresh todaySales cache whenever a sale or void was accepted or already present on server.
+      const needsSalesRefresh = [...removeIds].some((id) =>
+        (byEventId.get(id) ?? []).some(
+          (row) => row.event.type === 'sale' || row.event.type === 'void',
+        ),
+      );
+      if (needsSalesRefresh && opts.refreshTodaySales) {
         try {
           const sales = await opts.refreshTodaySales();
           await db.transaction('rw', db.todaySales, async () => {
@@ -135,6 +159,7 @@ export function createSyncEngine(opts: SyncEngineOptions): SyncEngine {
         serverTime: result.server_time,
       };
     } finally {
+      for (const id of batchIds) inFlightIds.delete(id);
       running = false;
     }
   }

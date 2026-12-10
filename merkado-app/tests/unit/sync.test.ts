@@ -166,4 +166,102 @@ describe('createSyncEngine.syncOnce', () => {
     // server is 12s ahead of our clock
     expect(skew).toBe(12_000);
   });
+
+  it('refreshes todaySales when a void event is accepted', async () => {
+    await db.todaySales.put({
+      trans_id: 'S-1',
+      sale_date: '2026-11-03',
+      sale_time: '06:00:00',
+      payment: 'Cash',
+      voided: false,
+      items: [{ product_id: 1, qty: 1, unit_price: 8 }],
+    });
+    await db.outbox.add({
+      event: {
+        id: 'E-VOID-1',
+        type: 'void',
+        date: '2026-11-03',
+        time: '06:05:00',
+        device_id: 'phone-1',
+        trans_id: 'S-1',
+      },
+      status: 'pending',
+      attempts: 0,
+      created_at: 2000,
+    });
+
+    const refreshTodaySales = vi.fn(async () => [
+      {
+        trans_id: 'S-1',
+        sale_date: '2026-11-03',
+        sale_time: '06:00:00',
+        payment: 'Cash' as const,
+        voided: true,
+        items: [{ product_id: 1, qty: 1, unit_price: 8 }],
+      },
+    ]);
+    const engine = createSyncEngine({
+      rpc: async (events) => ({
+        accepted: events.map((e) => e.id),
+        duplicates: [],
+        rejected: [],
+        server_time: '2026-11-03T06:05:01.000+08:00',
+      }),
+      refreshTodaySales,
+    });
+
+    await engine.syncOnce();
+    expect(refreshTodaySales).toHaveBeenCalledTimes(1);
+    const updated = await db.todaySales.get('S-1');
+    expect(updated?.voided).toBe(true);
+  });
+
+  it('refreshes todaySales when a retried sale returns as duplicate', async () => {
+    await seedOutbox(1);
+    const refreshTodaySales = vi.fn(async () => [
+      {
+        trans_id: 'S-0000',
+        sale_date: '2026-11-03',
+        sale_time: '06:08:12',
+        payment: 'Cash' as const,
+        voided: false,
+        items: [{ product_id: 1, qty: 1, unit_price: 8 }],
+      },
+    ]);
+    const engine = createSyncEngine({
+      rpc: async (events) => ({
+        accepted: [],
+        duplicates: events.map((e) => e.id),
+        rejected: [],
+        server_time: '2026-11-03T06:08:15.000+08:00',
+      }),
+      refreshTodaySales,
+    });
+
+    await engine.syncOnce();
+    expect(refreshTodaySales).toHaveBeenCalledTimes(1);
+    expect(await db.todaySales.get('S-0000')).toBeDefined();
+  });
+
+  it('preserves FIFO insertion order by seq when created_at timestamps tie', async () => {
+    await db.outbox.bulkAdd([
+      { event: saleEvent('S-FIRST'), status: 'pending', attempts: 0, created_at: 5000 },
+      { event: saleEvent('S-SECOND'), status: 'pending', attempts: 0, created_at: 5000 },
+      { event: saleEvent('S-THIRD'), status: 'pending', attempts: 0, created_at: 5000 },
+    ]);
+    const sentOrder: string[] = [];
+    const engine = createSyncEngine({
+      rpc: async (events) => {
+        sentOrder.push(...events.map((e) => e.id));
+        return {
+          accepted: events.map((e) => e.id),
+          duplicates: [],
+          rejected: [],
+          server_time: '2026-11-03T06:08:12.000+08:00',
+        };
+      },
+    });
+    await engine.syncOnce();
+    expect(sentOrder).toEqual(['S-FIRST', 'S-SECOND', 'S-THIRD']);
+  });
 });

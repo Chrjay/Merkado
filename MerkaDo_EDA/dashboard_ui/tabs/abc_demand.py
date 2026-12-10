@@ -8,7 +8,7 @@ import streamlit as st
 from dashboard_ui.analytics import compute_abc_and_demand
 from dashboard_ui.components import (
     AMBER, BLUE, PLOT_CONFIG, SURFACE, TEAL,
-    card_header, chart_ink, insight_banner, stat_strip, style_fig,
+    card_header, chart_ink, chart_muted, insight_banner, stat_strip, style_fig,
 )
 from dashboard_ui.data import DashboardContext
 
@@ -48,7 +48,10 @@ def _render_tier_pareto(abc_sorted: pd.DataFrame, key_col: str, is_peso: bool, t
     if sub_n > 20:
         all_opt = f'All {sub_n} (ranked)'
         opts = ['Top 20', 'Slowest 20', all_opt] if code == 'C' else ['Top 20', all_opt]
-        scope = st.segmented_control(f'Scope {code}', opts, default='Top 20', label_visibility='collapsed', key=f'abc_scope_{code}')
+        scope = st.segmented_control(
+            f'Scope {code}', opts, default='Top 20',
+            label_visibility='collapsed', key=f'abc_scope_{code}_{sub_n}',
+        ) or 'Top 20'
         if scope == all_opt:
             use_ranks = True
         elif scope == 'Slowest 20':
@@ -117,9 +120,20 @@ def render(ctx: DashboardContext) -> None:
     tl = ctx.tl
     is_filtered = ctx.active_filters > 0 and ctx.open_df is not None
     if is_filtered:
-        abc_df, demand_df = compute_abc_and_demand(ctx.open_df)
+        if ctx.open_df.empty:
+            st.info('Walang sales rows para sa napiling filter.' if tl else 'No sales rows match the active filters.')
+            return
+        abc_df, demand_df = compute_abc_and_demand(ctx.open_df, open_dates=ctx.open_dates)
     else:
         abc_df, demand_df = ctx.abc_df, ctx.demand_df
+
+    if (abc_df is None or abc_df.empty) and (demand_df is None or demand_df.empty):
+        st.info(
+            'Walang sales rows para sa napiling filter.'
+            if (is_filtered and tl)
+            else ('No sales rows match the active filters.' if is_filtered else 'ABC and demand outputs not found.')
+        )
+        return
 
     if abc_df is not None and demand_df is not None and len(abc_df):
         kcol = 'Sales' if 'Sales' in abc_df.columns else 'Units'
@@ -224,7 +238,11 @@ def render(ctx: DashboardContext) -> None:
                     st.plotly_chart(fig_all, width='stretch', config=PLOT_CONFIG)
 
                     tier_cells = []
-                    for code, dot_col, short_lbl, tag_lbl in [('A', TEAL, 'Class A', 'Priority'), ('B', '#14b8a6', 'Class B', 'Steady'), ('C', '#94a3b8', 'Class C', 'Slow')]:
+                    for code, dot_col, val_col, short_lbl, tag_lbl in [
+                        ('A', TEAL, TEAL, 'Class A', 'Priority'),
+                        ('B', '#14b8a6', '#14b8a6', 'Class B', 'Steady'),
+                        ('C', '#94a3b8', chart_muted(), 'Class C', 'Slow'),
+                    ]:
                         part = abc_sorted[abc_sorted['ABC'] == code]
                         n_i, v_i = len(part), float(part[key_col].sum())
                         pct_sales = v_i / max(total_val, 1) * 100
@@ -233,7 +251,7 @@ def render(ctx: DashboardContext) -> None:
                         tier_cells.append((
                             short_lbl, f'{pct_sales:.1f}%',
                             f'{tag_lbl} · {fmt_val(v_i)} · {n_i} SKUs ({pct_items:.0f}%)<br>Avg {fmt_val(avg_i)} / SKU',
-                            dot_col, dot_col, min(100.0, max(3.0, pct_sales)),
+                            dot_col, val_col, min(100.0, max(3.0, pct_sales)),
                         ))
                     stat_strip(tier_cells)
 
@@ -249,7 +267,7 @@ def render(ctx: DashboardContext) -> None:
     with c_right:
         with st.container(border=True):
             card_header('Demand Pattern Classification', 'Syntetos–Boylan ADI vs. CV²: dictates the best forecasting model')
-            if demand_df is not None:
+            if demand_df is not None and not demand_df.empty:
                 dt_counts = demand_df['Demand_type'].value_counts().to_dict()
                 st.markdown(
                     f'<div class="bundle-meta" style="margin: 2px 0 6px 0;">'
@@ -307,11 +325,11 @@ def render(ctx: DashboardContext) -> None:
             else:
                 st.info('`demand_types.csv` not found.')
 
-    if abc_df is not None and demand_df is not None:
+    if abc_df is not None and demand_df is not None and not abc_df.empty and not demand_df.empty:
         with st.container(border=True):
             card_header('Inventory Classification Table', 'Filter by ABC tier to spot Class C slow-movers')
             merged = abc_df.merge(demand_df[['Product', 'ADI', 'CV2', 'Demand_type', 'Zero_sale_days_%']], on='Product', how='left')
-            tier = st.segmented_control('ABC tier', ['All', 'Class A', 'Class B', 'Class C (Slow-Moving)'], default='All', label_visibility='collapsed')
+            tier = st.segmented_control('ABC tier', ['All', 'Class A', 'Class B', 'Class C (Slow-Moving)'], default='All', label_visibility='collapsed') or 'All'
             if tier == 'Class A':
                 view = merged[merged['ABC'] == 'A']
             elif tier == 'Class B':
@@ -320,9 +338,10 @@ def render(ctx: DashboardContext) -> None:
                 view = merged[(merged['ABC'] == 'C') & (merged['Demand_type'].isin(['intermittent', 'lumpy']))]
             else:
                 view = merged
+            max_share = float(merged['Share_%'].max()) if (len(merged) and merged['Share_%'].notna().any()) else 10.0
             inv_cfg = {
                 'Units': st.column_config.NumberColumn('Units Sold', format='%d'),
-                'Share_%': st.column_config.ProgressColumn('Store Share', format='%.1f%%', min_value=0, max_value=float(max(10.0, merged['Share_%'].max()))),
+                'Share_%': st.column_config.ProgressColumn('Store Share', format='%.1f%%', min_value=0, max_value=float(max(10.0, max_share))),
                 'Cum_%': st.column_config.NumberColumn('Cum. Share', format='%.1f%%'),
                 'Zero_sale_days_%': st.column_config.ProgressColumn('Zero-Sale Days', format='%.0f%%', min_value=0, max_value=100),
                 'ADI': st.column_config.NumberColumn('ADI', format='%.2f'),

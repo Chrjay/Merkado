@@ -42,4 +42,31 @@ describe('cart', () => {
     expect(cartUnits({ 1: 2, 2: 3 })).toBe(5);
     expect(cartUnits({})).toBe(0);
   });
+
+  it('setQty guards against NaN, Infinity, and fractional quantities', () => {
+    expect(setQty({ 1: 2 }, 1, Number.NaN)).toEqual({});
+    expect(setQty({ 1: 2 }, 1, Number.POSITIVE_INFINITY)).toEqual({});
+    expect(setQty({ 1: 2 }, 1, 0.5)).toEqual({});
+    expect(setQty({}, 1, 2.9)).toEqual({ 1: 2 });
+  });
+
+  it('addOne recovers safely from corrupted cart quantities', () => {
+    expect(addOne({ 1: Number.NaN }, 1)).toEqual({ 1: 1 });
+    expect(addOne({ 1: -5 }, 1)).toEqual({ 1: 1 });
+  });
+
+  it('cartTotal avoids floating-point drift and uses pack price directly (not * pack_multiplier)', () => {
+    const floatProducts: Product[] = [
+      { product_id: 10, product: 'Candy', unit: 'pc', pack_multiplier: 1, price: 0.1, sort_order: 1, active: true },
+      { product_id: 11, product: 'Sachet', unit: 'pc', pack_multiplier: 1, price: 0.2, sort_order: 2, active: true },
+      { product_id: 12, product: 'Shampoo', unit: 'banig', pack_multiplier: 12, price: 96, sort_order: 3, active: true },
+    ];
+    expect(cartTotal({ 10: 1, 11: 1 }, floatProducts)).toBe(0.3);
+    expect(cartTotal({ 10: 3 }, floatProducts)).toBe(0.3);
+    // 1 banig at ₱96.00 = ₱96.00 (pack_multiplier is for downstream piece analytics, not checkout multiplication)
+    expect(cartTotal({ 12: 2 }, floatProducts)).toBe(192);
+    // Defensive guard against corrupted negative/NaN quantities
+    expect(cartTotal({ 12: -2, 10: Number.NaN }, floatProducts)).toBe(0);
+    expect(cartUnits({ 12: -2, 10: Number.NaN, 11: 3 })).toBe(3);
+  });
 });
